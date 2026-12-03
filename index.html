@@ -71,18 +71,15 @@
       text-decoration: none;
       color: #fff;
     }
+    /* REVISI 1: Wadah logo transparan tanpa kotak background putih */
     .brand-mark {
       width: 42px;
       height: 42px;
-      border-radius: 11px;
-      background: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      display: grid;
-      place-items: center;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      padding: 4px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
     }
     .brand-mark img {
       width: 100%;
@@ -91,7 +88,12 @@
       display: block;
     }
     .brand-mark-fallback {
-      color: var(--primary);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
       display: none;
       align-items: center;
       justify-content: center;
@@ -888,14 +890,42 @@
       return { teks, tahunAngka: d.getFullYear(), umurTahun: thn };
     }
 
+    // REVISI 2: Bedakan titik desimal dari Google Sheets (88415266.07) vs pemisah ribuan (88.415.266,07)
     function parseAngkaRupiah(val) {
-      if (val === null || val === undefined) return 0;
+      if (val === null || val === undefined || val === "") return 0;
       if (typeof val === "number") return isNaN(val) ? 0 : val;
-      const bersih = String(val).replace(/[^0-9,.-]/g, "");
-      if (!bersih) return 0;
-      const tanpaRibuan = bersih.replace(/\./g, "").replace(",", ".");
-      const n = parseFloat(tanpaRibuan);
-      return isNaN(n) ? 0 : n;
+      const s = String(val).replace(/[^0-9,.-]/g, "");
+      if (!s) return 0;
+
+      const lastComma = s.lastIndexOf(",");
+      const lastDot = s.lastIndexOf(".");
+
+      if (lastComma !== -1 && lastDot !== -1) {
+        if (lastComma > lastDot) {
+          return parseFloat(s.replace(/\./g, "").replace(",", ".")) || 0;
+        }
+        return parseFloat(s.replace(/,/g, "")) || 0;
+      }
+
+      if (lastComma !== -1) {
+        const jmlKoma = (s.match(/,/g) || []).length;
+        const digitAkhir = s.length - lastComma - 1;
+        if (jmlKoma === 1 && (digitAkhir === 1 || digitAkhir === 2)) {
+          return parseFloat(s.replace(",", ".")) || 0;
+        }
+        return parseFloat(s.replace(/,/g, "")) || 0;
+      }
+
+      if (lastDot !== -1) {
+        const jmlTitik = (s.match(/\./g) || []).length;
+        const digitAkhir = s.length - lastDot - 1;
+        if (jmlTitik === 1 && (digitAkhir === 1 || digitAkhir === 2)) {
+          return parseFloat(s) || 0;
+        }
+        return parseFloat(s.replace(/\./g, "")) || 0;
+      }
+
+      return parseFloat(s) || 0;
     }
 
     function formatRupiah(angka, desimal = 0) {
@@ -903,6 +933,11 @@
         minimumFractionDigits: desimal,
         maximumFractionDigits: desimal
       }).format(angka);
+    }
+
+    function formatHargaSmart(angka) {
+      const adaDesimal = Math.abs(angka - Math.round(angka)) > 0.001;
+      return formatRupiah(angka, adaDesimal ? 2 : 0);
     }
 
     function formatDayaVA(val) {
@@ -919,7 +954,7 @@
 
     function formatWaLink(nomor) {
       const digits = String(nomor || "").replace(/[^0-9]/g, "");
-      if (!digits) return "";
+      if (!digits || digits.length < 8) return "";
       if (digits.startsWith("0")) return "https://wa.me/62" + digits.slice(1);
       return "https://wa.me/" + digits;
     }
@@ -958,7 +993,6 @@
       return { key: "PREVENTIF", label: "Preventif", color: "#114c9c", bg: "#eff6ff", korektif: false, external: false };
     }
 
-    // REVISI 2: Last Calibration selalu = 1 tahun sebelum Exp. Kalibrasi
     function cariTanggalKalibrasiInfo() {
       const a = stateAlat;
       const expMentah = (a.tgl_kalibrasi || "").trim();
@@ -975,11 +1009,7 @@
         const hari = (bulan === 1 && dExp.getDate() === 29) ? 28 : dExp.getDate();
         lastCal = formatTanggalDash(new Date(tahunLalu, bulan, hari));
       }
-      return {
-        lastCal: lastCal,
-        expCal: expCal,
-        nextCal: expCal
-      };
+      return { lastCal: lastCal, expCal: expCal, nextCal: expCal };
     }
 
     function tampilkanSkeleton() {
@@ -1062,9 +1092,9 @@
       document.getElementById("lightboxImg").src = "";
     }
 
-    function pilihFoto(idx) { fotoIndexAktif = idx; renderApp(); }
-    function pilihTab(tab) { tabAktif = tab; renderApp(); }
-    function pilihFilter(key) { filterAktif = key; renderApp(); }
+    function pilihFoto(idx) { fotoIndexAktif = idx; renderApp(false); }
+    function pilihTab(tab) { tabAktif = tab; renderApp(true); }
+    function pilihFilter(key) { filterAktif = key; renderApp(false, true); }
 
     // === SHORTCUT POPUPS (SOP, KALIBRASI SHEET 5, BERKAS) ===
     function bukaPopupSop() {
@@ -1088,15 +1118,12 @@
       document.getElementById("detailModal").classList.add("open");
     }
 
-    // REVISI 1: Tombol Kalibrasi HANYA menampilkan sertifikat dari Sheet 5 (dokumen_kalibrasi)
     function bukaPopupKalibrasi() {
       document.getElementById("modalTitle").textContent = "Sertifikat Kalibrasi";
 
       if (!stateKalibrasi || stateKalibrasi.length === 0) {
         document.getElementById("modalBody").innerHTML = `
-          <div class="empty-box">
-            Belum ada sertifikat kalibrasi untuk alat ini.
-          </div>
+          <div class="empty-box">Belum ada sertifikat kalibrasi untuk alat ini.</div>
         `;
       } else {
         document.getElementById("modalBody").innerHTML = stateKalibrasi.map((k, idx) => {
@@ -1261,7 +1288,7 @@
       const a = stateAlat;
       const umur = hitungUmurAlat(a.tgl_beli, a.tahun);
       const hargaNum = parseAngkaRupiah(a.harga);
-      const hargaTampil = hargaNum > 0 ? `Rp. ${formatRupiah(hargaNum, 0)}` : (a.harga || "-");
+      const hargaTampil = hargaNum > 0 ? `Rp. ${formatHargaSmart(hargaNum)}` : (a.harga || "-");
       const waUrl = formatWaLink(a.kontak_vendor);
 
       return `
@@ -1328,7 +1355,7 @@
 
         <div class="lcc-summary-card">
           <div class="lcc-price-label">Harga Pembelian Alat:</div>
-          <div class="lcc-price-val">Rp ${formatRupiah(hargaNum, 0)}</div>
+          <div class="lcc-price-val">Rp ${formatHargaSmart(hargaNum)}</div>
           <div class="lcc-meta-grid">
             <div>
               <div class="lcc-meta-k">Tahun Pengadaan</div>
@@ -1447,7 +1474,13 @@
       `;
     }
 
-    function renderApp() {
+    // REVISI 4: Pertahankan posisi gulir bar menu & geser mulus ke arah tab yang diklik
+    function renderApp(scrollKeTabAktif = false, scrollKeFilterAktif = false) {
+      const prevNavWrap = document.querySelector(".tab-nav-wrap");
+      const prevNavScroll = prevNavWrap ? prevNavWrap.scrollLeft : 0;
+      const prevFilterBar = document.querySelector(".filter-bar");
+      const prevFilterScroll = prevFilterBar ? prevFilterBar.scrollLeft : 0;
+
       const a = stateAlat;
       stateFotos = [];
       if (a.link_foto1) stateFotos.push({ label: "Foto 1", url: a.link_foto1 });
@@ -1548,6 +1581,27 @@
           <div class="tab-panel">${isiPanel}</div>
         </section>
       `;
+
+      // Pulihkan posisi gulir tab lalu geser mulus ke tab aktif agar tidak mental balik ke kiri
+      const navWrapBaru = document.querySelector(".tab-nav-wrap");
+      if (navWrapBaru) {
+        navWrapBaru.scrollLeft = prevNavScroll;
+        const activeTabEl = navWrapBaru.querySelector(".tab-item.active");
+        if (activeTabEl && scrollKeTabAktif) {
+          const targetX = activeTabEl.offsetLeft - (navWrapBaru.clientWidth / 2) + (activeTabEl.offsetWidth / 2);
+          navWrapBaru.scrollTo({ left: Math.max(0, targetX), behavior: "smooth" });
+        }
+      }
+
+      const filterBarBaru = document.querySelector(".filter-bar");
+      if (filterBarBaru) {
+        filterBarBaru.scrollLeft = prevFilterScroll;
+        const activePill = filterBarBaru.querySelector(".filter-pill.active");
+        if (activePill && scrollKeFilterAktif) {
+          const targetFx = activePill.offsetLeft - (filterBarBaru.clientWidth / 2) + (activePill.offsetWidth / 2);
+          filterBarBaru.scrollTo({ left: Math.max(0, targetFx), behavior: "smooth" });
+        }
+      }
     }
 
     function evaluasiStandar(nilai, jenis) {
@@ -1719,7 +1773,7 @@
     }
 
     async function muatDataAlat(idAlat) {
-      const kunciLokal = "SITRA_PUB_V4_" + idAlat;
+      const kunciLokal = "SITRA_PUB_V5_" + idAlat;
       let sudahTampilDariCache = false;
 
       try {
@@ -1732,7 +1786,7 @@
             stateKalibrasi = Array.isArray(parsed.kalibrasi) ? parsed.kalibrasi : [];
             stateBerkas = Array.isArray(parsed.berkas) ? parsed.berkas : [];
             stateRekam.sort((a, b) => parseTimestamp(b.tanggal) - parseTimestamp(a.tanggal));
-            renderApp();
+            renderApp(false);
             sudahTampilDariCache = true;
           }
         }
@@ -1758,7 +1812,7 @@
               berkas: stateBerkas
             }));
           } catch (_) {}
-          renderApp();
+          renderApp(false);
         } else if (!sudahTampilDariCache) {
           tampilkanBerandaCari(json.pesan || `Data alat dengan ID ${idAlat} tidak ditemukan.`);
         }
