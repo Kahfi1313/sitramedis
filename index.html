@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SITRA-MEDIS • Informasi Alat Medis RSUD Sepaku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0b4a8b;
+      --primary-dark: #072f5f;
+      --primary-soft: #eff6ff;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --purple: #6b21a8;
+      --purple-bg: #f3e8ff;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP HEADER */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #0369a1 100%);
+      color: #fff;
+      padding: 18px 16px 54px;
+      position: relative;
+      overflow: hidden;
+    }
+    .topbar::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+      top: -80px;
+      right: -50px;
+      pointer-events: none;
+    }
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 500;
+    }
+    .readonly-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      white-space: nowrap;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: -38px auto 0;
+      padding: 0 14px 36px;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    /* HERO EQUIPMENT CARD */
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) {
+      .hero-wrap {
+        grid-template-columns: 245px 1fr;
+      }
+    }
+    .photo-box {
+      background: #f8fafc;
+      position: relative;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .photo-box {
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+        min-height: 245px;
+      }
+    }
+    .photo-box img {
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+      cursor: zoom-in;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .photo-box img:hover { transform: scale(1.02); }
+    .photo-empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 24px;
+    }
+    .photo-switcher {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      padding: 4px 6px;
+      border-radius: 999px;
+    }
+    .photo-btn {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .photo-btn.active {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+    .zoom-hint {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.62);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .hero-info {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .id-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .id-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .room-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .equip-name {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      margin-top: 6px;
+    }
+    .equip-sub {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 3px;
+    }
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .b-green { background: var(--green-bg); color: var(--green); }
+    .b-amber { background: var(--amber-bg); color: var(--amber); }
+    .b-red { background: var(--red-bg); color: var(--red); }
+    .b-blue { background: #dbeafe; color: #1d4ed8; }
+    .b-purple { background: var(--purple-bg); color: var(--purple); }
+    .b-teal { background: var(--teal-bg); color: var(--teal); }
+    .b-slate { background: #f1f5f9; color: #475569; }
+
+    .doc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .btn-doc {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+    .btn-doc-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-doc-primary:hover { background: var(--primary-dark); }
+    .btn-doc-outline {
+      background: #f8fafc;
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+    }
+    .btn-doc-outline:hover { background: var(--primary-soft); border-color: #93c5fd; }
+
+    /* TABS */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* SCHEDULE STRIP */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 600px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .kpi-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 4px;
+    }
+    .kpi-val.accent { color: var(--primary); }
+
+    /* SPEC LIST */
+    .section-head {
+      padding: 13px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 600px) {
+      .spec-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .spec-row {
+      padding: 11px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    @media (min-width: 600px) {
+      .spec-row:nth-child(odd) { border-right: 1px solid #f1f5f9; }
+    }
+    .spec-key {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .spec-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* LAST ACTIVITY BOX */
+    .last-act {
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .last-act-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    /* FILTER PILLS */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #475569;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* REKAM MEDIS CARD */
+    .rekam-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      margin-bottom: 10px;
+      display: flex;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .rekam-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+    .rekam-strip {
+      width: 5px;
+      flex-shrink: 0;
+    }
+    .rekam-body {
+      flex: 1;
+      padding: 12px 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .rekam-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .rekam-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rekam-thumb.pdf-box {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
+    }
+    .rekam-content { flex: 1; min-width: 0; }
+    .rekam-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rekam-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .rekam-action {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .rekam-desc {
+      font-size: 12.5px;
+      color: #475569;
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+    .rekam-meta {
+      margin-top: 7px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      font-size: 11.5px;
+      color: #475569;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    .rekam-footer {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .detail-link {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* MODAL DETAIL LAPORAN */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .modal-header {
+      padding: 14px 18px;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-header h3 { font-size: 14.5px; font-weight: 700; }
+    .modal-close {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      background: #f1f5f9;
+    }
+    .paper {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .kop {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #0f172a;
+      margin-bottom: 12px;
+    }
+    .kop-1 { font-size: 10.5px; font-weight: 700; color: #334155; }
+    .kop-2 { font-size: 15px; font-weight: 800; color: #0f172a; }
+    .kop-3 { font-size: 10px; color: #64748b; }
+    .paper-banner {
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid currentColor;
+    }
+    .paper-banner-title { font-size: 12px; font-weight: 800; }
+    .paper-banner-date { font-size: 10.5px; color: #475569; margin-top: 2px; }
+    .sec-bar {
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 6px 6px 0 0;
+      margin-top: 10px;
+    }
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .tbl th, .tbl td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .tbl th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+    }
+    .tbl td.key-col {
+      width: 36%;
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+    }
+    .doc-img-full {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      background: #f8fafc;
+      border-radius: 6px;
+      cursor: zoom-in;
+    }
+    .modal-footer {
+      padding: 12px 16px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* LIGHTBOX ZOOM */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* LANDING / ERROR / SKELETON */
+    .state-card {
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .state-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-grid;
+      place-items: center;
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+    .state-title { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .state-desc { font-size: 13px; color: var(--muted); max-width: 420px; margin: 0 auto 18px; }
+    .search-form {
+      display: flex;
+      gap: 8px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .search-input {
+      flex: 1;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(11, 74, 139, 0.12); }
+    .btn-primary {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* SKELETON SHIMMER */
+    .skel {
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      border-radius: 8px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #modal-paper-print, #modal-paper-print * { visibility: visible; }
+      #modal-paper-print {
+        position: fixed;
+        inset: 0;
+        border: none;
+        padding: 12px;
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20" />
+            <rect x="4" y="4" width="16" height="16" rx="4" stroke-opacity="0.45" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">SITRA-MEDIS</div>
+          <div class="brand-sub">Unit IPSRS • RSUD Sepaku</div>
+        </div>
+      </div>
+      <div class="readonly-pill">Mode Lihat</div>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <footer>
+    Sistem Transformasi Digital Pemeliharaan Alat Medis (SITRA-MEDIS) • RSUD Sepaku
+  </footer>
+
+  <!-- MODAL DETAIL REKAM MEDIS -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) tutupModal()">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modalTitle">Detail Laporan</h3>
+        <button class="modal-close" onclick="tutupModal()">✕ Tutup</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        <button class="btn-primary" onclick="tutupModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX ZOOM FOTO -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) tutupZoom()">
+    <button class="lightbox-close" onclick="tutupZoom()">✕ Tutup</button>
+    <img id="lightboxImg" src="" alt="Perbesar foto" />
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI API READ-ONLY SITRA-MEDIS
+    // =========================================================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbwNF8_mfk0NLjkGshsmZZeT0Hym7s8WL7oJR73x4HyYKzKdAPMjJcs9_-7qgplNyqA3/exec";
+
+    let stateAlat = null;
+    let stateRekam = [];
+    let filterAktif = "SEMUA";
+    let tabAktif = "profil";
+    let fotoIndexAktif = 0;
+
+    function esc(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function ekstrakIdDrive(url) {
+      if (!url) return "";
+      const s = String(url).trim();
+      const mId = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (mId) return mId[1];
+      const mPath = s.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (mPath) return mPath[1];
+      return "";
+    }
+
+    function driveImageUrl(url, size = "s1000") {
+      const id = ekstrakIdDrive(url);
+      if (id) return `https://lh3.googleusercontent.com/d/${id}=${size}`;
+      return url || "";
+    }
+
+    function driveThumbFallback(url, sz = "w900") {
+      const id = ekstrakIdDrive(url);
+      if (id) return `https://drive.google.com/thumbnail?id=${id}&sz=${sz}`;
+      return url || "";
+    }
+
+    function isFilePdf(link, tipe) {
+      const l = (link || "").toLowerCase();
+      const t = (tipe || "").toLowerCase();
+      return t.includes("pdf") || l.includes(".pdf");
+    }
+
+    function ekstrakTahunBersih(val) {
+      if (!val || val === "-") return "-";
+      const s = String(val).trim();
+      const m = s.match(/\b(19|20)\d{2}\b/);
+      return m ? m[0] : s;
+    }
+
+    function formatFrekuensi(val) {
+      if (!val || val === "-") return "-";
+      const s = String(val).trim();
+      if (/^\d+$/.test(s)) return `Setiap ${s} Bulan`;
+      return s;
+    }
+
+    function formatDaya(val) {
+      if (!val || val === "-") return "-";
+      const s = String(val).trim();
+      if (/^\d+([.,]\d+)?$/.test(s)) return `${s} Watt`;
+      return s;
+    }
+
+    function parseTimestamp(tglStr) {
+      if (!tglStr || tglStr === "-") return 0;
+      const s = String(tglStr).trim();
+      const m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s+(\d{1,2})[:.](\d{2}))?/);
+      if (m) {
+        return new Date(
+          Number(m[3]),
+          Number(m[2]) - 1,
+          Number(m[1]),
+          Number(m[4] || 0),
+          Number(m[5] || 0)
+        ).getTime();
+      }
+      const t = Date.parse(s);
+      return isNaN(t) ? 0 : t;
+    }
+
+    function formatTanggalIndo(tglStr, sertakanJam = true) {
+      if (!tglStr || tglStr === "-") return "-";
+      const bln = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+      const m = String(tglStr).trim().match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s+(\d{1,2})[:.](\d{2}))?/);
+      if (m) {
+        const d = Number(m[1]);
+        const mo = Number(m[2]) - 1;
+        const y = m[3];
+        if (mo >= 0 && mo <= 11) {
+          const base = `${d} ${bln[mo]} ${y}`;
+          if (sertakanJam && m[4]) return `${base} (${m[4]}.${m[5]} WITA)`;
+          return base;
+        }
+      }
+      return String(tglStr);
+    }
+
+    function kelasStatus(status) {
+      const s = (status || "").toLowerCase();
+      if (s.includes("tidak")) return "b-red";
+      if (s.includes("catatan")) return "b-amber";
+      if (s.includes("laik")) return "b-green";
+      return "b-slate";
+    }
+
+    function kelasKondisi(kondisi) {
+      const k = (kondisi || "").toLowerCase();
+      if (k.includes("berat")) return "b-red";
+      if (k.includes("ringan")) return "b-amber";
+      if (k.includes("baik")) return "b-green";
+      return "b-slate";
+    }
+
+    function kelasRisiko(resiko) {
+      const r = (resiko || "").toLowerCase();
+      if (r.includes("tinggi") || r.includes("high")) return "b-red";
+      if (r.includes("sedang") || r.includes("medium")) return "b-amber";
+      if (r.includes("rendah") || r.includes("low")) return "b-green";
+      return "b-slate";
+    }
+
+    function kategoriTindakan(tindakan) {
+      const t = (tindakan || "").toLowerCase();
+      if (t.includes("external repair")) return { key: "EXTERNAL_REPAIR", label: "External Repair", color: "#ea580c", bg: "#fff7ed", korektif: true, external: true };
+      if (t.includes("external pm")) return { key: "EXTERNAL_PM", label: "External PM", color: "#7e22ce", bg: "#faf5ff", korektif: false, external: true };
+      if (t.includes("korektif")) return { key: "KOREKTIF", label: "Korektif", color: "#c2410c", bg: "#fff7ed", korektif: true, external: false };
+      if (t.includes("kalibrasi")) return { key: "KALIBRASI", label: "Kalibrasi", color: "#0f766e", bg: "#f0fdfa", korektif: false, external: false };
+      if (t.includes("uji fungsi")) return { key: "UJI_FUNGSI", label: "Uji Fungsi Baru", color: "#0369a1", bg: "#f0f9ff", korektif: false, external: false };
+      return { key: "PREVENTIF", label: "Preventif", color: "#0b4a8b", bg: "#eff6ff", korektif: false, external: false };
+    }
+
+    function tampilkanSkeleton() {
+      document.getElementById("app").innerHTML = `
+        <div class="card" style="padding: 18px;">
+          <div class="skel" style="height: 200px; margin-bottom: 16px;"></div>
+          <div class="skel" style="height: 16px; width: 35%; margin-bottom: 10px;"></div>
+          <div class="skel" style="height: 26px; width: 75%; margin-bottom: 10px;"></div>
+          <div class="skel" style="height: 14px; width: 55%; margin-bottom: 16px;"></div>
+          <div style="display: flex; gap: 8px;">
+            <div class="skel" style="height: 28px; width: 95px; border-radius: 999px;"></div>
+            <div class="skel" style="height: 28px; width: 110px; border-radius: 999px;"></div>
+          </div>
+        </div>
+        <div class="card" style="padding: 16px;">
+          <div class="skel" style="height: 18px; width: 45%; margin-bottom: 14px;"></div>
+          <div class="skel" style="height: 46px; margin-bottom: 10px;"></div>
+          <div class="skel" style="height: 46px;"></div>
+        </div>
+      `;
+    }
+
+    function tampilkanBerandaCari(pesanOpsional = "") {
+      document.getElementById("app").innerHTML = `
+        <div class="card state-card">
+          <div class="state-icon">🏥</div>
+          <div class="state-title">Kartu Digital Alat Medis</div>
+          <p class="state-desc">
+            ${pesanOpsional ? esc(pesanOpsional) : "Pindai QR Code pada stiker alat medis RSUD Sepaku, atau masukkan nomor ID alat di bawah ini untuk melihat identitas dan riwayat pemeliharaan."}
+          </p>
+          <form class="search-form" onsubmit="event.preventDefault(); cariManual();">
+            <input id="inputIdManual" class="search-input" type="text" placeholder="Masukkan ID Alat (contoh: 1)" required />
+            <button type="submit" class="btn-primary">Buka</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function cariManual() {
+      const val = (document.getElementById("inputIdManual")?.value || "").trim();
+      if (!val) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set("id", val);
+      window.location.href = url.toString();
+    }
+
+    function bukaZoom(urlAsli, fallbackUrl) {
+      const img = document.getElementById("lightboxImg");
+      img.onerror = function() {
+        if (fallbackUrl && img.src !== fallbackUrl) img.src = fallbackUrl;
+      };
+      img.src = urlAsli;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function tutupZoom() {
+      document.getElementById("lightbox").classList.remove("open");
+      document.getElementById("lightboxImg").src = "";
+    }
+
+    function pilihFoto(idx) {
+      fotoIndexAktif = idx;
+      renderApp();
+    }
+
+    function pilihTab(tab) {
+      tabAktif = tab;
+      renderApp();
+    }
+
+    function pilihFilter(key) {
+      filterAktif = key;
+      renderApp();
+    }
+
+    function renderApp() {
+      const a = stateAlat;
+      const fotos = [];
+      if (a.link_foto1) fotos.push({ label: "Foto 1", url: a.link_foto1 });
+      if (a.link_foto2) fotos.push({ label: "Foto 2", url: a.link_foto2 });
+      if (fotoIndexAktif >= fotos.length) fotoIndexAktif = 0;
+
+      let fotoHtml = `<div class="photo-empty">📷<br/>Belum ada foto alat</div>`;
+      if (fotos.length > 0) {
+        const cur = fotos[fotoIndexAktif];
+        const srcUtama = driveImageUrl(cur.url, "s1000");
+        const srcCadangan = driveThumbFallback(cur.url, "w900");
+        const switcherHtml = fotos.length > 1 ? `
+          <div class="photo-switcher">
+            ${fotos.map((f, i) => `<button class="photo-btn ${i === fotoIndexAktif ? "active" : ""}" onclick="pilihFoto(${i})">${f.label}</button>`).join("")}
+          </div>
+        ` : "";
+        fotoHtml = `
+          <img src="${esc(srcUtama)}" alt="${esc(a.nama_alat)}"
+            onerror="this.onerror=null; this.src='${esc(srcCadangan)}';"
+            onclick="bukaZoom('${esc(srcUtama)}','${esc(srcCadangan)}')" />
+          <span class="zoom-hint">Ketuk perbesar</span>
+          ${switcherHtml}
+        `;
+      }
+
+      const tombolDok = [];
+      if (a.link_sop) {
+        tombolDok.push(`<a class="btn-doc btn-doc-primary" href="${esc(a.link_sop)}" target="_blank" rel="noopener">📘 SOP Pengoperasian</a>`);
+      }
+      if (a.sop_pemeliharaan) {
+        tombolDok.push(`<a class="btn-doc btn-doc-outline" href="${esc(a.sop_pemeliharaan)}" target="_blank" rel="noopener">🛠️ SOP Pemeliharaan</a>`);
+      }
+
+      const merkTipe = (a.merk === "-" && a.tipe === "-") ? "-" : `${a.merk} • ${a.tipe}`;
+      document.title = `${a.nama_alat} (ID: ${a.id_alat}) • SITRA-MEDIS`;
+
+      let kontenTab = "";
+      if (tabAktif === "profil") {
+        kontenTab = `
+          <div class="kpi-grid">
+            <div class="kpi-item">
+              <div class="kpi-label">Pemeliharaan Terakhir</div>
+              <div class="kpi-val">${esc(formatTanggalIndo(a.tgl_pelihara, false))}</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-label">Jadwal Berikutnya</div>
+              <div class="kpi-val accent">${esc(formatTanggalIndo(a.jadwal_lanjut, false))}</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-label">Exp. Kalibrasi</div>
+              <div class="kpi-val">${esc(formatTanggalIndo(a.tgl_kalibrasi, false))}</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-label">Frekuensi PM</div>
+              <div class="kpi-val">${esc(formatFrekuensi(a.frekuensi))}</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-head"><span>IDENTITAS & SPESIFIKASI ALAT</span></div>
+            <div class="spec-grid">
+              <div class="spec-row"><span class="spec-key">No. Inventaris</span><span class="spec-val">${esc(a.no_inventaris)}</span></div>
+              <div class="spec-row"><span class="spec-key">No. Seri (SN)</span><span class="spec-val">${esc(a.sn)}</span></div>
+              <div class="spec-row"><span class="spec-key">Merk</span><span class="spec-val">${esc(a.merk)}</span></div>
+              <div class="spec-row"><span class="spec-key">Tipe / Model</span><span class="spec-val">${esc(a.tipe)}</span></div>
+              <div class="spec-row"><span class="spec-key">Ruangan / Unit</span><span class="spec-val">${esc(a.ruangan)}</span></div>
+              <div class="spec-row"><span class="spec-key">Tahun Pengadaan</span><span class="spec-val">${esc(ekstrakTahunBersih(a.tahun))}</span></div>
+              <div class="spec-row"><span class="spec-key">Daya Listrik</span><span class="spec-val">${esc(formatDaya(a.daya))}</span></div>
+              <div class="spec-row"><span class="spec-key">Asal Produk</span><span class="spec-val">${esc(a.asal_produk)}</span></div>
+              <div class="spec-row"><span class="spec-key">Kepemilikan</span><span class="spec-val">${esc(a.kepemilikan)}</span></div>
+              <div class="spec-row"><span class="spec-key">Keterangan</span><span class="spec-val">${esc(a.keterangan)}</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-head"><span>TINDAKAN TERAKHIR TERCATAT</span><span>Teknisi: ${esc(a.teknisi)}</span></div>
+            <div class="last-act">
+              <div class="last-act-title">${esc(a.tindakan_terakhir)}</div>
+              <div>${esc(a.uraian_terakhir)}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        const filterOpsi = [
+          { key: "SEMUA", label: `Semua (${stateRekam.length})` },
+          { key: "PREVENTIF", label: "Preventif" },
+          { key: "KOREKTIF", label: "Korektif" },
+          { key: "KALIBRASI", label: "Kalibrasi" },
+          { key: "EXTERNAL_PM", label: "External PM" },
+          { key: "EXTERNAL_REPAIR", label: "External Repair" },
+          { key: "UJI_FUNGSI", label: "Uji Fungsi" }
+        ];
+
+        const daftarTersaring = stateRekam
+          .map((item, idxAsli) => ({ item, idxAsli, kat: kategoriTindakan(item.tindakan) }))
+          .filter(x => filterAktif === "SEMUA" || x.kat.key === filterAktif);
+
+        const listHtml = daftarTersaring.length === 0
+          ? `<div class="card state-card"><div class="state-title" style="font-size:15px;">Belum ada catatan</div><p class="state-desc" style="margin-bottom:0;">Tidak ditemukan riwayat rekam medis pada kategori ini.</p></div>`
+          : daftarTersaring.map(({ item, idxAsli, kat }) => {
+              const pdf = isFilePdf(item.link_file, item.tipe_file);
+              const driveId = ekstrakIdDrive(item.link_file);
+              let thumbHtml = `<div class="rekam-thumb">📋</div>`;
+              if (pdf && item.link_file) {
+                thumbHtml = `<div class="rekam-thumb pdf-box">PDF</div>`;
+              } else if (driveId) {
+                const thumbSrc = driveThumbFallback(item.link_file, "w250");
+                thumbHtml = `<div class="rekam-thumb"><img src="${esc(thumbSrc)}" alt="Dokumentasi" loading="lazy" /></div>`;
+              }
+              return `
+                <article class="rekam-card" onclick="bukaDetailRekam(${idxAsli})">
+                  <div class="rekam-strip" style="background:${kat.color};"></div>
+                  <div class="rekam-body">
+                    ${thumbHtml}
+                    <div class="rekam-content">
+                      <div class="rekam-top">
+                        <span class="rekam-date">📅 ${esc(formatTanggalIndo(item.tanggal, true))}</span>
+                        <span class="badge ${kelasStatus(item.status)}" style="font-size:10.5px; padding:3px 8px;">${esc(item.status)}</span>
+                      </div>
+                      <div class="rekam-action" style="color:${kat.color};">${esc(item.tindakan)}</div>
+                      <div class="rekam-desc">${esc(item.keterangan)}</div>
+                      <div class="rekam-meta">
+                        <span>Kondisi: <strong>${esc(item.kondisi)}</strong></span>
+                        <span>Part: <strong>${esc(item.part || "-")}</strong></span>
+                      </div>
+                      <div class="rekam-footer">
+                        <span>Oleh: ${esc(item.teknisi)}</span>
+                        <span class="detail-link">Lihat Laporan ›</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join("");
+
+        kontenTab = `
+          <div class="filter-bar">
+            ${filterOpsi.map(f => `<button class="filter-pill ${filterAktif === f.key ? "active" : ""}" onclick="pilihFilter('${f.key}')">${esc(f.label)}</button>`).join("")}
+          </div>
+          ${listHtml}
+        `;
+      }
+
+      document.getElementById("app").innerHTML = `
+        <section class="card hero-wrap">
+          <div class="photo-box">${fotoHtml}</div>
+          <div class="hero-info">
+            <div>
+              <div class="id-row">
+                <span class="id-chip">ID ALAT: #${esc(a.id_alat)}</span>
+                <span class="room-chip">📍 ${esc(a.ruangan)}</span>
+              </div>
+              <h1 class="equip-name">${esc(a.nama_alat)}</h1>
+              <div class="equip-sub">${esc(merkTipe)}</div>
+              <div class="badge-group">
+                <span class="badge ${kelasStatus(a.status_alat)}">● ${esc(a.status_alat)}</span>
+                <span class="badge ${kelasKondisi(a.kondisi)}">Kondisi: ${esc(a.kondisi)}</span>
+                ${a.resiko && a.resiko !== "-" ? `<span class="badge ${kelasRisiko(a.resiko)}">${esc(a.resiko)}</span>` : ""}
+              </div>
+            </div>
+            ${tombolDok.length > 0 ? `<div class="doc-actions">${tombolDok.join("")}</div>` : ""}
+          </div>
+        </section>
+
+        <nav class="tabs" role="tablist">
+          <button class="tab-btn ${tabAktif === "profil" ? "active" : ""}" onclick="pilihTab('profil')">
+            Identitas Alat
+          </button>
+          <button class="tab-btn ${tabAktif === "rekam" ? "active" : ""}" onclick="pilihTab('rekam')">
+            Rekam Medis <span class="tab-count">${stateRekam.length}</span>
+          </button>
+        </nav>
+
+        ${kontenTab}
+      `;
+    }
+
+    function evaluasiStandar(nilai, jenis) {
+      if (!nilai) return { teks: "-", warna: "#64748b" };
+      const num = parseFloat(String(nilai).replace(",", "."));
+      if (isNaN(num)) return { teks: "-", warna: "#64748b" };
+      if (jenis === "bumi") return num < 0.5 ? { teks: "✓ Aman (< 0,5 Ω)", warna: "#15803d" } : { teks: "⚠ Di Luar Standar", warna: "#b91c1c" };
+      if (jenis === "bocor") return num < 300 ? { teks: "✓ Aman (< 300 µA)", warna: "#15803d" } : { teks: "⚠ Di Luar Standar", warna: "#b91c1c" };
+      if (jenis === "volt") return (num >= 198 && num <= 242) ? { teks: "✓ Aman (220V±10%)", warna: "#15803d" } : { teks: "⚠ Di Luar Standar", warna: "#b91c1c" };
+      return { teks: "-", warna: "#64748b" };
+    }
+
+    function bukaDetailRekam(idx) {
+      const item = stateRekam[idx];
+      if (!item || !stateAlat) return;
+      const a = stateAlat;
+      const kat = kategoriTindakan(item.tindakan);
+      const tglLengkap = formatTanggalIndo(item.tanggal, true);
+
+      const adaDataPreventif = [
+        item.suhu, item.kelembapan, item.pembumian, item.arus_bocor, item.voltase,
+        item.cek_fisik, item.cek_kelistrikan, item.cek_baterai, item.cek_aksesoris,
+        item.cek_kontrol, item.cek_fungsi, item.pemeliharaan, item.hasil_inspeksi
+      ].some(v => v && v !== "-");
+
+      let bagianInspeksi = "";
+      if (!kat.korektif && adaDataPreventif) {
+        const isBaterai = !item.pembumian && !item.arus_bocor && !item.voltase;
+        const stBumi = evaluasiStandar(item.pembumian, "bumi");
+        const stBocor = evaluasiStandar(item.arus_bocor, "bocor");
+        const stVolt = evaluasiStandar(item.voltase, "volt");
+
+        const ceklisList = [
+          ["1. Fisik & Casing", item.cek_fisik],
+          ["2. Kelistrikan & Power", item.cek_kelistrikan],
+          ["3. Baterai & Charger", item.cek_baterai],
+          ["4. Aksesoris & Sensor", item.cek_aksesoris],
+          ["5. Kontrol & Display", item.cek_kontrol],
+          ["6. Fungsi & Parameter", item.cek_fungsi]
+        ];
+        const aksiPm = ["Cleaning", "Lubricating", "Tightening", "Calibrating", "Replacing"]
+          .map(nm => (item.pemeliharaan || "").toLowerCase().includes(nm.toLowerCase()) ? `☑ ${nm}` : `☐ ${nm}`)
+          .join(" &nbsp;&nbsp; ");
+
+        bagianInspeksi = `
+          <div class="sec-bar" style="background:${kat.color};">C. PARAMETER LINGKUNGAN & KELISTRIKAN</div>
+          <table class="tbl">
+            <thead><tr><th>Parameter</th><th>Hasil Ukur</th><th>Standar / Status</th></tr></thead>
+            <tbody>
+              <tr><td>Suhu Ruangan</td><td><strong>${item.suhu ? esc(item.suhu) + " °C" : "-"}</strong></td><td>Lingkungan</td></tr>
+              <tr><td>Kelembapan</td><td><strong>${item.kelembapan ? esc(item.kelembapan) + " %RH" : "-"}</strong></td><td>Lingkungan</td></tr>
+              ${isBaterai
+                ? `<tr><td>Kelistrikan Ruangan</td><td>-</td><td>Alat Baterai / N/A</td></tr>`
+                : `
+                  <tr><td>Resistansi Pembumian</td><td><strong>${item.pembumian ? esc(item.pembumian) + " Ω" : "-"}</strong></td><td style="color:${stBumi.warna};font-weight:700;">${stBumi.teks}</td></tr>
+                  <tr><td>Arus Bocor</td><td><strong>${item.arus_bocor ? esc(item.arus_bocor) + " µA" : "-"}</strong></td><td style="color:${stBocor.warna};font-weight:700;">${stBocor.teks}</td></tr>
+                  <tr><td>Voltase Ruangan</td><td><strong>${item.voltase ? esc(item.voltase) + " V" : "-"}</strong></td><td style="color:${stVolt.warna};font-weight:700;">${stVolt.teks}</td></tr>
+                `
+              }
+            </tbody>
+          </table>
+
+          <div class="sec-bar" style="background:${kat.color};">D. CEKLIS INSPEKSI FISIK & FUNGSI ALAT</div>
+          <table class="tbl">
+            <tbody>
+              ${ceklisList.map(([nm, val]) => {
+                const v = val || "-";
+                const wrn = v.toLowerCase() === "baik" ? "#15803d" : (v.toLowerCase() === "tidak baik" ? "#b91c1c" : "#64748b");
+                return `<tr><td class="key-col" style="width:65%;">${nm}</td><td style="color:${wrn};font-weight:800;">${esc(v)}</td></tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+
+          <div class="sec-bar" style="background:${kat.color};">E. PEMELIHARAAN & HASIL INSPEKSI</div>
+          <table class="tbl">
+            <tbody>
+              <tr><td class="key-col">Pemeliharaan</td><td>${aksiPm}</td></tr>
+              <tr><td class="key-col">Hasil Inspeksi</td><td><strong>${esc((item.hasil_inspeksi || "-").toUpperCase())}</strong></td></tr>
+            </tbody>
+          </table>
+        `;
+      }
+
+      let bagianDok = "";
+      if (item.link_file) {
+        const hurufDok = kat.korektif ? "C" : (adaDataPreventif ? "F" : "C");
+        const pdf = isFilePdf(item.link_file, item.tipe_file);
+        if (pdf) {
+          bagianDok = `
+            <div class="sec-bar" style="background:${kat.color};">${hurufDok}. DOKUMENTASI LAMPIRAN</div>
+            <div style="border:1px solid #cbd5e1;padding:12px;text-align:center;">
+              <a class="btn-doc btn-doc-primary" style="background:#dc2626;" href="${esc(item.link_file)}" target="_blank" rel="noopener">📄 Buka Dokumen Lampiran PDF</a>
+            </div>
+          `;
+        } else {
+          const imgHd = driveImageUrl(item.link_file, "s1200");
+          const imgFb = driveThumbFallback(item.link_file, "w1000");
+          bagianDok = `
+            <div class="sec-bar" style="background:${kat.color};">${hurufDok}. DOKUMENTASI LAMPIRAN</div>
+            <div style="border:1px solid #cbd5e1;padding:10px;text-align:center;">
+              <img class="doc-img-full" src="${esc(imgHd)}" alt="Foto kegiatan"
+                onerror="this.onerror=null; this.src='${esc(imgFb)}';"
+                onclick="bukaZoom('${esc(imgHd)}','${esc(imgFb)}')" />
+              <div style="font-size:10.5px;color:#64748b;margin-top:6px;">Ketuk foto untuk memperbesar</div>
+            </div>
+          `;
+        }
+      }
+
+      const pihakKiri = (item.nama_mengetahui || item.jabatan_mengetahui)
+        ? `<tr><td class="key-col">${kat.external ? "Pihak External" : "Mengetahui"}</td><td>${esc([item.nama_mengetahui, item.jabatan_mengetahui].filter(Boolean).join(" — "))}</td></tr>`
+        : "";
+
+      document.getElementById("modalTitle").textContent = `Laporan ${kat.label}`;
+      document.getElementById("modalBody").innerHTML = `
+        <div class="paper" id="modal-paper-print">
+          <div class="kop">
+            <div class="kop-1">PEMERINTAH KABUPATEN PENAJAM PASER UTARA</div>
+            <div class="kop-2">RUMAH SAKIT UMUM DAERAH SEPAKU</div>
+            <div class="kop-3">Jl. Negara Km. 38, Kec. Sepaku, Penajam Paser Utara, Kalimantan Timur</div>
+          </div>
+
+          <div class="paper-banner" style="background:${kat.bg};color:${kat.color};">
+            <div class="paper-banner-title">LEMBAR KERJA ${esc(kat.label.toUpperCase())} ALAT MEDIS</div>
+            <div class="paper-banner-date">Tanggal Pemeriksaan: ${esc(tglLengkap)}</div>
+          </div>
+
+          <div class="sec-bar" style="background:${kat.color};">A. IDENTITAS ALAT MEDIS</div>
+          <table class="tbl">
+            <tbody>
+              <tr><td class="key-col">ID / Nama Alat</td><td><strong>#${esc(a.id_alat)} — ${esc(a.nama_alat)}</strong></td></tr>
+              <tr><td class="key-col">Merk / Tipe</td><td>${esc(a.merk)} / ${esc(a.tipe)}</td></tr>
+              <tr><td class="key-col">No. Seri / Inventaris</td><td>${esc(a.sn)} / ${esc(a.no_inventaris)}</td></tr>
+              <tr><td class="key-col">Ruangan</td><td>${esc(a.ruangan)}</td></tr>
+            </tbody>
+          </table>
+
+          <div class="sec-bar" style="background:${kat.color};">B. RINCIAN PEKERJAAN</div>
+          <table class="tbl">
+            <tbody>
+              <tr><td class="key-col">Waktu Pengerjaan</td><td>${esc(tglLengkap)}</td></tr>
+              <tr><td class="key-col">Teknisi Pelaksana</td><td>${esc(item.teknisi)}</td></tr>
+              <tr><td class="key-col">Jenis Tindakan</td><td style="color:${kat.color};font-weight:800;">${esc(item.tindakan)}</td></tr>
+              <tr><td class="key-col">Uraian / Kendala</td><td>${esc(item.keterangan)}</td></tr>
+              <tr><td class="key-col">Suku Cadang</td><td>${esc(item.part || "-")}</td></tr>
+              <tr><td class="key-col">Kondisi Akhir</td><td><strong>${esc(item.kondisi)}</strong></td></tr>
+              <tr><td class="key-col">Status Operasional</td><td><strong>${esc(item.status)}</strong></td></tr>
+              ${kat.korektif ? `
+                <tr><td class="key-col">Tindak Lanjut</td><td><strong>${esc(item.suhu || "-")}</strong></td></tr>
+                <tr><td class="key-col">Status Perbaikan</td><td><strong>${esc(item.kelembapan || "-")}</strong></td></tr>
+              ` : ""}
+              ${pihakKiri}
+            </tbody>
+          </table>
+
+          ${bagianInspeksi}
+          ${bagianDok}
+
+          <div style="text-align:center;font-size:10.5px;color:#94a3b8;margin-top:14px;">
+            Dokumen Digital SITRA-MEDIS RSUD Sepaku • Mode Tampilan Publik (Tanpa TTD Digital)
+          </div>
+        </div>
+      `;
+
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function tutupModal() {
+      document.getElementById("detailModal").classList.remove("open");
+    }
+
+    async function muatDataAlat(idAlat) {
+      tampilkanSkeleton();
+      try {
+        const res = await fetch(`${API_URL}?id=${encodeURIComponent(idAlat)}`, { cache: "no-store" });
+        const json = await res.json();
+
+        if (json.status === "sukses" && json.alat) {
+          stateAlat = json.alat;
+          stateRekam = Array.isArray(json.rekam_medis) ? json.rekam_medis : [];
+          // Urutkan ulang riwayat agar selalu dari tanggal terbaru ke terlama
+          stateRekam.sort((a, b) => parseTimestamp(b.tanggal) - parseTimestamp(a.tanggal));
+          renderApp();
+        } else {
+          tampilkanBerandaCari(json.pesan || `Data alat dengan ID ${idAlat} tidak ditemukan.`);
+        }
+      } catch (err) {
+        document.getElementById("app").innerHTML = `
+          <div class="card state-card">
+            <div class="state-icon">📡</div>
+            <div class="state-title">Gagal Memuat Data</div>
+            <p class="state-desc">Koneksi internet sedang tidak stabil atau server sedang sibuk. Silakan coba lagi.</p>
+            <button class="btn-primary" onclick="muatDataAlat('${esc(idAlat)}')">Muat Ulang</button>
+          </div>
+        `;
+      }
+    }
+
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const id = (params.get("id") || "").trim();
+      if (!id) {
+        tampilkanBerandaCari();
+      } else {
+        muatDataAlat(id);
+      }
+    })();
+  </script>
+</body>
+</html>
