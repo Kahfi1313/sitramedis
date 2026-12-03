@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SITRA-MEDIS • Identitas Teknis Alat Medis</title>
+  <link rel="icon" type="image/png" href="logo_rs.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://script.google.com" />
@@ -52,7 +53,7 @@
     .site-header {
       background: linear-gradient(135deg, var(--navy) 0%, var(--primary) 100%);
       color: #fff;
-      padding: 13px 16px;
+      padding: 12px 16px;
       box-shadow: 0 2px 10px rgba(12, 61, 130, 0.2);
     }
     .header-inner {
@@ -71,17 +72,32 @@
       color: #fff;
     }
     .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      padding: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-mark-fallback {
+      color: var(--primary);
+      display: none;
+      align-items: center;
+      justify-content: center;
     }
     .brand-title { font-size: 15.5px; font-weight: 800; line-height: 1.15; }
-    .brand-sub { font-size: 11px; color: rgba(255, 255, 255, 0.84); font-weight: 500; }
+    .brand-sub { font-size: 11px; color: rgba(255, 255, 255, 0.86); font-weight: 500; }
     .mode-pill {
       font-size: 11px;
       font-weight: 700;
@@ -179,7 +195,7 @@
       color: var(--teal);
     }
 
-    /* TOP IDENTITY SUMMARY (MIRIP APLIKASI, RESPONSIF PC & HP) */
+    /* TOP IDENTITY SUMMARY */
     .identity-header {
       padding: 18px 20px;
       border-bottom: 1px solid var(--border);
@@ -216,9 +232,7 @@
       flex-shrink: 0;
       cursor: zoom-in;
     }
-    @media (max-width: 480px) {
-      .qr-frame { width: 88px; }
-    }
+    @media (max-width: 480px) { .qr-frame { width: 88px; } }
     .qr-frame-top {
       font-size: 8.5px;
       font-weight: 800;
@@ -262,16 +276,14 @@
       color: var(--teal);
     }
 
-    /* 4 SHORTCUT ICON BUTTONS */
+    /* 4 SHORTCUT BUTTONS */
     .quick-actions {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
       flex-shrink: 0;
     }
-    @media (min-width: 820px) {
-      .quick-actions { width: 320px; }
-    }
+    @media (min-width: 820px) { .quick-actions { width: 320px; } }
     .qa-btn {
       border: none;
       background: transparent;
@@ -296,25 +308,34 @@
       place-items: center;
       font-size: 22px;
       box-shadow: 0 2px 6px rgba(17, 76, 156, 0.06);
+      position: relative;
     }
     .qa-btn.active-qa .qa-icon-box {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
     }
-    .qa-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--navy);
+    .qa-count-dot {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      border: 2px solid #fff;
     }
+    .qa-label { font-size: 11.5px; font-weight: 700; color: var(--navy); }
 
     /* TAB CONTENT AREA */
-    .tab-panel {
-      padding: 20px 24px 24px;
-    }
-    @media (max-width: 600px) {
-      .tab-panel { padding: 14px 14px 20px; }
-    }
+    .tab-panel { padding: 20px 24px 24px; }
+    @media (max-width: 600px) { .tab-panel { padding: 14px 14px 20px; } }
 
     /* SECTION BLUE BAR */
     .section-bar {
@@ -329,7 +350,7 @@
       margin-bottom: 14px;
     }
 
-    /* TAB 1: DATA ALAT (2 KOLOM PC, 1 KOLOM HP) */
+    /* TAB 1: DATA ALAT */
     .data-alat-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -383,14 +404,9 @@
       box-shadow: 0 0 0 3px rgba(17, 76, 156, 0.14);
     }
     .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumb-hint {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.35;
-      max-width: 150px;
-    }
+    .thumb-hint { font-size: 12px; color: var(--muted); line-height: 1.35; max-width: 150px; }
 
-    /* 3-COLUMN STATUS BAR (KONDISI / RISK / STATUS ALAT) */
+    /* 3-COLUMN STATUS BAR */
     .status-3col {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -439,7 +455,7 @@
     .rt-slate { color: #475569; }
     .status-alat-text { font-size: 13.5px; font-weight: 700; color: #334155; }
 
-    /* FORM-STYLE KEY VALUE LIST (MIRIP SCREENSHOT) */
+    /* KEY-VALUE LIST */
     .kv-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
     .kv-item {
       display: grid;
@@ -453,13 +469,7 @@
     .kv-k { color: var(--muted); font-weight: 600; }
     .kv-colon { color: var(--muted); font-weight: 600; }
     .kv-v { color: var(--text); font-weight: 600; word-break: break-word; }
-    .kv-sub-note {
-      font-size: 11.5px;
-      font-style: italic;
-      color: var(--muted);
-      margin-top: 2px;
-      font-weight: 500;
-    }
+    .kv-sub-note { font-size: 11.5px; font-style: italic; color: var(--muted); margin-top: 2px; font-weight: 500; }
     .ket-pill {
       display: inline-block;
       background: var(--primary);
@@ -469,14 +479,10 @@
       padding: 5px 18px;
       border-radius: 999px;
     }
-    .wa-link {
-      color: var(--green);
-      font-weight: 800;
-      text-decoration: none;
-    }
+    .wa-link { color: var(--green); font-weight: 800; text-decoration: none; }
     .wa-link:hover { text-decoration: underline; }
 
-    /* HARGA PEMBELIAN DASHED BOX */
+    /* HARGA PEMBELIAN */
     .price-dashed-box {
       border: 2px dashed var(--primary);
       border-radius: 14px;
@@ -517,12 +523,7 @@
       border-radius: 11px;
       background: #fff;
     }
-    .lcc-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-      min-width: 540px;
-    }
+    .lcc-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 540px; }
     .lcc-table th {
       background: var(--primary);
       color: #fff;
@@ -531,11 +532,7 @@
       text-align: left;
       white-space: nowrap;
     }
-    .lcc-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border-soft);
-      white-space: nowrap;
-    }
+    .lcc-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-soft); white-space: nowrap; }
     .lcc-table tr:nth-child(even) td { background: #f8fafc; }
     .lcc-table tr:last-child td { border-bottom: none; }
     .col-tahun { font-weight: 800; color: var(--text); }
@@ -552,13 +549,7 @@
     .replace-price-label { font-size: 12.5px; color: #7c2d12; font-weight: 600; }
     .replace-price-val { font-size: 20px; font-weight: 800; color: #c2410c; margin-top: 3px; }
 
-    /* INFO TEKNIS PREFORMATTED */
-    .info-teknis-box {
-      white-space: pre-line;
-      color: var(--text);
-      font-size: 13.5px;
-      line-height: 1.6;
-    }
+    .info-teknis-box { white-space: pre-line; color: var(--text); font-size: 13.5px; line-height: 1.6; }
 
     /* RIWAYAT REKAM MEDIS */
     .filter-bar {
@@ -626,7 +617,7 @@
     .b-red { background: var(--red-bg); color: var(--red); }
     .b-slate { background: #f1f5f9; color: #475569; }
 
-    /* MODAL PREVIEW & SHORTCUT POPUP */
+    /* MODAL PREVIEW (TANPA CETAK PDF) */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
       backdrop-filter: blur(3px); z-index: 100; display: none;
@@ -654,7 +645,12 @@
       display: flex; justify-content: flex-end;
     }
     .paper { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; }
-    .kop { text-align: center; padding-bottom: 10px; border-bottom: 2px solid #0f172a; margin-bottom: 12px; }
+    .kop {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      padding-bottom: 10px; border-bottom: 2px solid #0f172a; margin-bottom: 12px;
+      text-align: center;
+    }
+    .kop-logo { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; }
     .kop-1 { font-size: 10.5px; font-weight: 700; color: #334155; }
     .kop-2 { font-size: 15px; font-weight: 800; color: #0f172a; }
     .kop-3 { font-size: 10px; color: #64748b; }
@@ -674,6 +670,7 @@
       padding: 13px 14px; margin-bottom: 10px; display: flex;
       align-items: center; justify-content: space-between; gap: 12px;
     }
+    .doc-item:last-child { margin-bottom: 0; }
     .doc-item-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
     .doc-item-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .btn-open {
@@ -699,7 +696,7 @@
     /* EMPTY & LANDING */
     .empty-box {
       text-align: center; padding: 28px 16px; border: 1px dashed #cbd5e1;
-      border-radius: 12px; background: #f8fafc; color: var(--muted); font-size: 13px;
+      border-radius: 12px; background: #fff; color: var(--muted); font-size: 13px;
     }
     .state-card {
       background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
@@ -737,11 +734,14 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="./">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2v20M2 12h20" />
-            <rect x="4" y="4" width="16" height="16" rx="4" stroke-opacity="0.45" />
-          </svg>
+        <div class="brand-mark">
+          <img src="logo_rs.png" alt="Logo RSUD Sepaku"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="brand-mark-fallback" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M2 12h20" />
+            </svg>
+          </div>
         </div>
         <div>
           <div class="brand-title">Identitas Teknis</div>
@@ -828,13 +828,17 @@
 
     function parseTanggalObj(str) {
       if (!str || str === "-") return null;
+      if (str instanceof Date) return isNaN(str.getTime()) ? null : str;
       const s = String(str).trim();
-      const m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s+(\d{1,2})[:.](\d{2}))?/);
-      if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4] || 0), Number(m[5] || 0));
+      const mDmy = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s+(\d{1,2})[:.](\d{2}))?/);
+      if (mDmy) return new Date(Number(mDmy[3]), Number(mDmy[2]) - 1, Number(mDmy[1]), Number(mDmy[4] || 0), Number(mDmy[5] || 0));
+      const mYmd = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:\s+(\d{1,2})[:.](\d{2}))?/);
+      if (mYmd) return new Date(Number(mYmd[1]), Number(mYmd[2]) - 1, Number(mYmd[3]), Number(mYmd[4] || 0), Number(mYmd[5] || 0));
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) return d;
       const mY = s.match(/\b(19|20)\d{2}\b/);
       if (mY) return new Date(Number(mY[0]), 0, 1);
-      const d = new Date(s);
-      return isNaN(d.getTime()) ? null : d;
+      return null;
     }
 
     function parseTimestamp(tglStr) {
@@ -842,15 +846,19 @@
       return d ? d.getTime() : 0;
     }
 
-    function formatTanggalDash(tglStr) {
-      if (!tglStr || tglStr === "-") return "-";
-      const m = String(tglStr).trim().match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-      if (m) return `${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}-${m[3]}`;
-      const d = parseTanggalObj(tglStr);
+    function formatTanggalDash(val) {
+      if (!val || val === "-") return "-";
+      if (val instanceof Date && !isNaN(val.getTime())) {
+        return `${String(val.getDate()).padStart(2, "0")}-${String(val.getMonth() + 1).padStart(2, "0")}-${val.getFullYear()}`;
+      }
+      const s = String(val).trim();
+      const mDmy = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+      if (mDmy) return `${mDmy[1].padStart(2, "0")}-${mDmy[2].padStart(2, "0")}-${mDmy[3]}`;
+      const d = parseTanggalObj(s);
       if (d) {
         return `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()}`;
       }
-      return String(tglStr);
+      return s;
     }
 
     function formatTanggalIndo(tglStr, sertakanJam = true) {
@@ -885,7 +893,6 @@
       if (typeof val === "number") return isNaN(val) ? 0 : val;
       const bersih = String(val).replace(/[^0-9,.-]/g, "");
       if (!bersih) return 0;
-      // Tangani format Indonesia (titik ribuan, koma desimal)
       const tanpaRibuan = bersih.replace(/\./g, "").replace(",", ".");
       const n = parseFloat(tanpaRibuan);
       return isNaN(n) ? 0 : n;
@@ -951,30 +958,27 @@
       return { key: "PREVENTIF", label: "Preventif", color: "#114c9c", bg: "#eff6ff", korektif: false, external: false };
     }
 
+    // REVISI 2: Last Calibration selalu = 1 tahun sebelum Exp. Kalibrasi
     function cariTanggalKalibrasiInfo() {
       const a = stateAlat;
-      let lastCal = (a.tgl_kalibrasi_awal && a.tgl_kalibrasi_awal !== "-") ? formatTanggalDash(a.tgl_kalibrasi_awal) : "";
-      let expCal = (a.tgl_kalibrasi && a.tgl_kalibrasi !== "-") ? formatTanggalDash(a.tgl_kalibrasi) : "";
+      const expMentah = (a.tgl_kalibrasi || "").trim();
+      if (!expMentah || expMentah === "-") {
+        return { lastCal: "-", expCal: "-", nextCal: "-" };
+      }
 
-      if (stateKalibrasi.length > 0) {
-        if (!lastCal && stateKalibrasi[0].tanggal) lastCal = formatTanggalDash(stateKalibrasi[0].tanggal);
-        if (!expCal && stateKalibrasi[0].exp) expCal = formatTanggalDash(stateKalibrasi[0].exp);
-      }
-      if (!lastCal) {
-        const recKal = stateRekam.find(r => (r.tindakan || "").toLowerCase().includes("kalibrasi"));
-        if (recKal) lastCal = formatTanggalDash(recKal.tanggal);
-      }
-      if (!lastCal && expCal) {
-        const dExp = parseTanggalObj(expCal);
-        if (dExp) {
-          dExp.setFullYear(dExp.getFullYear() - 1);
-          lastCal = formatTanggalDash(dExp);
-        }
+      const expCal = formatTanggalDash(expMentah);
+      const dExp = parseTanggalObj(expCal);
+      let lastCal = "-";
+      if (dExp) {
+        const tahunLalu = dExp.getFullYear() - 1;
+        const bulan = dExp.getMonth();
+        const hari = (bulan === 1 && dExp.getDate() === 29) ? 28 : dExp.getDate();
+        lastCal = formatTanggalDash(new Date(tahunLalu, bulan, hari));
       }
       return {
-        lastCal: lastCal || "-",
-        expCal: expCal || "-",
-        nextCal: expCal || "-"
+        lastCal: lastCal,
+        expCal: expCal,
+        nextCal: expCal
       };
     }
 
@@ -1062,7 +1066,7 @@
     function pilihTab(tab) { tabAktif = tab; renderApp(); }
     function pilihFilter(key) { filterAktif = key; renderApp(); }
 
-    // === SHORTCUT POPUPS (SOP, KALIBRASI, BERKAS) ===
+    // === SHORTCUT POPUPS (SOP, KALIBRASI SHEET 5, BERKAS) ===
     function bukaPopupSop() {
       const a = stateAlat;
       const items = [];
@@ -1084,48 +1088,38 @@
       document.getElementById("detailModal").classList.add("open");
     }
 
+    // REVISI 1: Tombol Kalibrasi HANYA menampilkan sertifikat dari Sheet 5 (dokumen_kalibrasi)
     function bukaPopupKalibrasi() {
-      const infoKal = cariTanggalKalibrasiInfo();
-      const daftar = [];
-      stateKalibrasi.forEach(k => {
-        daftar.push({
-          judul: k.judul || "Sertifikat Kalibrasi",
-          sub: `Tgl: ${k.tanggal || "-"} • Berlaku s/d: ${k.exp || "-"}${k.status ? " • " + k.status : ""}`,
-          link: k.link
-        });
-      });
-      stateRekam.forEach(r => {
-        if ((r.tindakan || "").toLowerCase().includes("kalibrasi") && r.link_file) {
-          daftar.push({
-            judul: r.tindakan,
-            sub: `${formatTanggalIndo(r.tanggal, false)} • ${r.keterangan}`,
-            link: r.link_file
-          });
-        }
-      });
+      document.getElementById("modalTitle").textContent = "Sertifikat Kalibrasi";
 
-      document.getElementById("modalTitle").textContent = "Informasi & Sertifikat Kalibrasi";
-      document.getElementById("modalBody").innerHTML = `
-        <div class="doc-item" style="flex-direction:column;align-items:stretch;">
-          <div class="doc-item-title" style="color:var(--primary);margin-bottom:6px;">Status Kalibrasi Terkini</div>
-          <div style="font-size:12.5px;color:#334155;">
-            Last Calibration: <strong>${esc(infoKal.lastCal)}</strong><br/>
-            Exp. Kalibrasi: <strong>${esc(infoKal.expCal)}</strong>
+      if (!stateKalibrasi || stateKalibrasi.length === 0) {
+        document.getElementById("modalBody").innerHTML = `
+          <div class="empty-box">
+            Belum ada sertifikat kalibrasi untuk alat ini.
           </div>
-        </div>
-        ${daftar.length === 0
-          ? `<div class="empty-box">Belum ada berkas sertifikat kalibrasi terunggah.</div>`
-          : daftar.map(d => `
-              <div class="doc-item">
-                <div style="min-width:0;">
-                  <div class="doc-item-title">📜 ${esc(d.judul)}</div>
-                  <div class="doc-item-sub">${esc(d.sub)}</div>
-                </div>
-                ${d.link ? `<a class="btn-open" href="${esc(d.link)}" target="_blank" rel="noopener">Buka</a>` : ""}
+        `;
+      } else {
+        document.getElementById("modalBody").innerHTML = stateKalibrasi.map((k, idx) => {
+          const judul = k.judul || `Sertifikat Kalibrasi #${stateKalibrasi.length - idx}`;
+          const infoParts = [];
+          if (k.tanggal) infoParts.push(`Tgl: ${k.tanggal}`);
+          if (k.exp) infoParts.push(`Exp: ${k.exp}`);
+          if (k.status) infoParts.push(k.status);
+          if (k.keterangan) infoParts.push(k.keterangan);
+          const sub = infoParts.join(" • ") || "Dokumen Sertifikat Kalibrasi";
+
+          return `
+            <div class="doc-item">
+              <div style="min-width:0;">
+                <div class="doc-item-title">📜 ${esc(judul)}</div>
+                <div class="doc-item-sub">${esc(sub)}</div>
               </div>
-            `).join("")
-        }
-      `;
+              ${k.link ? `<a class="btn-open" href="${esc(k.link)}" target="_blank" rel="noopener">Buka</a>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
       document.getElementById("detailModal").classList.add("open");
     }
 
@@ -1317,7 +1311,7 @@
         `;
       }
 
-      const inflasi = 0.0242; // 2,42% per tahun
+      const inflasi = 0.0242;
       const barisTabel = [];
       let sumAic = 0;
       for (let t = 1; t <= usiaTeknis; t++) {
@@ -1485,6 +1479,8 @@
       else if (tabAktif === "info") isiPanel = renderTabInfoTeknis();
       else isiPanel = renderTabRiwayat();
 
+      const jmlSertifKal = stateKalibrasi.length;
+
       document.getElementById("app").innerHTML = `
         <div class="breadcrumb-bar">
           <div class="crumb-trail">
@@ -1536,7 +1532,10 @@
                 <span class="qa-label">SOP</span>
               </button>
               <button class="qa-btn" onclick="bukaPopupKalibrasi()">
-                <div class="qa-icon-box">📜</div>
+                <div class="qa-icon-box">
+                  📜
+                  ${jmlSertifKal > 0 ? `<span class="qa-count-dot">${jmlSertifKal}</span>` : ""}
+                </div>
                 <span class="qa-label">Kalibrasi</span>
               </button>
               <button class="qa-btn" onclick="bukaPopupBerkas()">
@@ -1666,9 +1665,12 @@
       document.getElementById("modalBody").innerHTML = `
         <div class="paper">
           <div class="kop">
-            <div class="kop-1">PEMERINTAH KABUPATEN PENAJAM PASER UTARA</div>
-            <div class="kop-2">RUMAH SAKIT UMUM DAERAH SEPAKU</div>
-            <div class="kop-3">Jl. Negara Km. 38, Kec. Sepaku, Penajam Paser Utara, Kalimantan Timur</div>
+            <img class="kop-logo" src="logo_rs.png" alt="Logo RS" onerror="this.style.display='none'" />
+            <div>
+              <div class="kop-1">PEMERINTAH KABUPATEN PENAJAM PASER UTARA</div>
+              <div class="kop-2">RUMAH SAKIT UMUM DAERAH SEPAKU</div>
+              <div class="kop-3">Jl. Negara Km. 38, Kec. Sepaku, Penajam Paser Utara, Kalimantan Timur</div>
+            </div>
           </div>
 
           <div class="paper-banner" style="background:${kat.bg};color:${kat.color};">
@@ -1717,7 +1719,7 @@
     }
 
     async function muatDataAlat(idAlat) {
-      const kunciLokal = "SITRA_PUB_V3_" + idAlat;
+      const kunciLokal = "SITRA_PUB_V4_" + idAlat;
       let sudahTampilDariCache = false;
 
       try {
