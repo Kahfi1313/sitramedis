@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SITRA-MEDIS • Detail Alat Medis RSUD Sepaku</title>
+  <title>SITRA-MEDIS • Identitas Teknis Alat Medis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://script.google.com" />
@@ -12,12 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #0b3b75;
-      --primary: #0d549c;
-      --cyan: #0891b2;
-      --cyan-dark: #0e7490;
-      --cyan-soft: #ecfeff;
-      --blue-soft: #eff6ff;
+      --navy: #0c3d82;
+      --primary: #114c9c;
+      --primary-light: #e8f1fc;
+      --teal: #0d9488;
+      --teal-soft: #e6f7f6;
       --bg: #f1f5f9;
       --surface: #ffffff;
       --text: #0f172a;
@@ -26,18 +25,14 @@
       --border: #e2e8f0;
       --border-soft: #f1f5f9;
       --green: #15803d;
-      --green-bar: #16a34a;
+      --green-solid: #0f9d58;
       --green-bg: #dcfce7;
       --amber: #b45309;
-      --amber-bar: #f59e0b;
       --amber-bg: #fef3c7;
-      --red: #b91c1c;
-      --red-bar: #dc2626;
+      --red: #c62828;
       --red-bg: #fee2e2;
-      --purple: #6b21a8;
-      --purple-bg: #f3e8ff;
       --radius: 14px;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,15 +48,15 @@
       overflow-x: hidden;
     }
 
-    /* HEADER BAR */
+    /* TOP HEADER */
     .site-header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--primary) 65%, var(--cyan-dark) 100%);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--primary) 100%);
       color: #fff;
       padding: 13px 16px;
-      box-shadow: 0 2px 12px rgba(11, 59, 117, 0.18);
+      box-shadow: 0 2px 10px rgba(12, 61, 130, 0.2);
     }
     .header-inner {
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -76,8 +71,8 @@
       color: #fff;
     }
     .brand-mark {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.28);
@@ -85,22 +80,8 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .brand-name {
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      line-height: 1.15;
-    }
-    .brand-unit {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.84);
-      font-weight: 500;
-    }
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand-title { font-size: 15.5px; font-weight: 800; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: rgba(255, 255, 255, 0.84); font-weight: 500; }
     .mode-pill {
       font-size: 11px;
       font-weight: 700;
@@ -111,57 +92,35 @@
       white-space: nowrap;
     }
 
-    /* MAIN WRAPPER */
+    /* CONTAINER */
     .page-wrap {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 16px 14px 36px;
+      padding: 14px 14px 36px;
       flex: 1;
     }
 
-    /* BREADCRUMB BAR */
+    /* BREADCRUMB */
     .breadcrumb-bar {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 12.5px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+      font-size: 12px;
     }
-    .crumb-trail {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .crumb-link {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 700;
-    }
+    .crumb-trail { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--muted); font-weight: 600; }
+    .crumb-link { color: var(--primary); text-decoration: none; font-weight: 700; }
     .crumb-link:hover { text-decoration: underline; }
-    .crumb-sep { color: #cbd5e1; }
     .crumb-current { color: var(--text); font-weight: 700; }
-    .crumb-id-badge {
-      background: var(--blue-soft);
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 7px;
-    }
 
-    /* MAIN PORTAL SHELL */
+    /* MAIN PORTAL CARD */
     .portal-shell {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -170,11 +129,11 @@
       overflow: hidden;
     }
 
-    /* TAB BAR (SUB-SUB MENU) */
+    /* SUB-TAB NAVIGASI */
     .tab-nav-wrap {
-      background: #f8fafc;
+      background: #fff;
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px 0;
+      padding: 10px 12px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
@@ -182,494 +141,426 @@
     .tab-nav-wrap::-webkit-scrollbar { display: none; }
     .tab-nav {
       display: flex;
-      align-items: flex-end;
-      gap: 4px;
+      align-items: center;
+      gap: 6px;
       min-width: max-content;
     }
     .tab-item {
-      border: 1px solid transparent;
-      border-bottom: none;
+      border: none;
       background: transparent;
-      color: var(--muted);
+      color: #475569;
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 10px 10px 0 0;
+      padding: 8px 14px;
+      border-radius: 9px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: color 0.15s ease, background 0.15s ease;
-      position: relative;
-      bottom: -1px;
+      gap: 6px;
+      transition: all 0.15s ease;
       white-space: nowrap;
     }
-    .tab-item:hover {
-      color: var(--primary);
-      background: rgba(13, 84, 156, 0.05);
-    }
+    .tab-item:hover { background: #f1f5f9; color: var(--primary); }
     .tab-item.active {
-      background: #fff;
-      color: var(--primary);
-      border-color: var(--border);
-      box-shadow: 0 -2px 0 var(--primary) inset;
-      box-shadow: none;
-    }
-    .tab-item.active::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--cyan));
-      border-radius: 10px 10px 0 0;
+      background: var(--teal-soft);
+      color: var(--teal);
     }
     .tab-badge {
       font-size: 10.5px;
       font-weight: 800;
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
       background: #e2e8f0;
       color: #475569;
     }
     .tab-item.active .tab-badge {
-      background: var(--blue-soft);
-      color: var(--primary);
+      background: #ccfbf1;
+      color: var(--teal);
     }
 
-    /* PANEL BODY */
-    .tab-panel {
-      padding: 20px;
+    /* TOP IDENTITY SUMMARY (MIRIP APLIKASI, RESPONSIF PC & HP) */
+    .identity-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: #fff;
     }
-    @media (max-width: 640px) {
-      .tab-panel { padding: 14px; }
-    }
-
-    /* TAB 1: DATA ALAT (2 KOLOM DI PC, 1 KOLOM DI HP) */
-    .overview-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-    @media (min-width: 860px) {
-      .overview-grid {
-        grid-template-columns: 46% 1fr;
-        gap: 28px;
+    @media (min-width: 820px) {
+      .identity-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 24px;
       }
     }
+    @media (max-width: 600px) {
+      .identity-header { padding: 14px; }
+    }
 
-    /* GALERI FOTO KIRI */
-    .gallery-stage {
+    .id-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+    }
+    .qr-frame {
+      width: 98px;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 6px 5px;
+      background: #fff;
+      text-align: center;
+      flex-shrink: 0;
+      cursor: zoom-in;
+    }
+    @media (max-width: 480px) {
+      .qr-frame { width: 88px; }
+    }
+    .qr-frame-top {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+    .qr-frame img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+    }
+    .qr-frame-id {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+    .id-info { min-width: 0; flex: 1; }
+    .id-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    @media (max-width: 600px) { .id-title { font-size: 17.5px; } }
+    .id-line {
+      font-size: 13px;
+      color: #475569;
+      font-weight: 500;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .id-last-checked {
+      margin-top: 4px;
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    /* 4 SHORTCUT ICON BUTTONS */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    @media (min-width: 820px) {
+      .quick-actions { width: 320px; }
+    }
+    .qa-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 4px;
+      border-radius: 10px;
+      transition: transform 0.15s ease;
+    }
+    .qa-btn:hover { transform: translateY(-2px); }
+    .qa-icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 2px 6px rgba(17, 76, 156, 0.06);
+    }
+    .qa-btn.active-qa .qa-icon-box {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .qa-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* TAB CONTENT AREA */
+    .tab-panel {
+      padding: 20px 24px 24px;
+    }
+    @media (max-width: 600px) {
+      .tab-panel { padding: 14px 14px 20px; }
+    }
+
+    /* SECTION BLUE BAR */
+    .section-bar {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 7px;
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+    }
+
+    /* TAB 1: DATA ALAT (2 KOLOM PC, 1 KOLOM HP) */
+    .data-alat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (min-width: 820px) {
+      .data-alat-grid {
+        grid-template-columns: 48% 1fr;
+        gap: 24px;
+      }
+    }
+    .photo-stage {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      position: relative;
       aspect-ratio: 4 / 3;
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
     }
-    .gallery-stage img {
+    .photo-stage img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       cursor: zoom-in;
       display: block;
-      transition: transform 0.25s ease;
     }
-    .gallery-stage img:hover { transform: scale(1.015); }
-    .gallery-empty {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      padding: 24px;
-    }
-    .zoom-tag {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(15, 23, 42, 0.68);
-      backdrop-filter: blur(4px);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 8px;
-      pointer-events: none;
-    }
-    .thumb-strip {
+    .photo-empty { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }
+    .thumb-row {
       display: flex;
+      align-items: center;
       gap: 10px;
       margin-top: 12px;
       flex-wrap: wrap;
     }
     .thumb-btn {
-      width: 78px;
-      height: 62px;
-      border-radius: 9px;
+      width: 88px;
+      height: 68px;
+      border-radius: 10px;
       border: 2px solid var(--border);
       overflow: hidden;
-      background: #f8fafc;
       padding: 0;
+      background: #f8fafc;
       cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .thumb-btn:hover { transform: translateY(-1px); }
     .thumb-btn.active {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(13, 84, 156, 0.15);
+      box-shadow: 0 0 0 3px rgba(17, 76, 156, 0.14);
     }
-    .thumb-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* INFO KANAN */
-    .equip-heading {
-      font-size: 23px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.25;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-    @media (max-width: 640px) {
-      .equip-heading { font-size: 19px; }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+      max-width: 150px;
     }
 
-    .qr-identity-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .qr-box {
-      width: 82px;
-      height: 82px;
+    /* 3-COLUMN STATUS BAR (KONDISI / RISK / STATUS ALAT) */
+    .status-3col {
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 4px;
-      background: #fff;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      cursor: zoom-in;
-    }
-    .qr-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .qr-meta {
-      min-width: 0;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: var(--text-2);
-    }
-    .qr-code-id {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-    .qr-meta-line {
-      white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
+      margin-bottom: 18px;
     }
-    .qr-meta-muted {
-      color: var(--muted);
-      font-size: 11.5px;
-      margin-top: 2px;
-    }
-
-    /* BAR STATUS 3 KOLOM */
-    .status-strip {
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-    .status-strip-head {
+    .status-3col-head {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: linear-gradient(90deg, var(--primary) 0%, var(--cyan-dark) 100%);
-      color: #fff;
-      text-align: center;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-    .status-strip-head > div {
-      padding: 7px 6px;
-      border-right: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    .status-strip-head > div:last-child { border-right: none; }
-    .status-strip-body {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: #fff;
-      text-align: center;
-    }
-    .status-cell {
-      padding: 10px 6px;
-      border-right: 1px solid var(--border-soft);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-    .status-cell:last-child { border-right: none; }
-    .status-indicator {
-      width: 26px;
-      height: 7px;
-      border-radius: 999px;
-    }
-    .ind-green { background: var(--green-bar); }
-    .ind-amber { background: var(--amber-bar); }
-    .ind-red { background: var(--red-bar); }
-    .ind-slate { background: #94a3b8; }
-    .status-val {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-    }
-
-    /* SUB-SECTION BAR (KETERANGAN) */
-    .sub-bar {
-      background: linear-gradient(90deg, var(--primary) 0%, var(--cyan-dark) 100%);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 9px 9px 0 0;
-      letter-spacing: 0.2px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .kv-box {
-      border: 1px solid var(--border);
-      border-top: none;
-      border-radius: 0 0 9px 9px;
-      overflow: hidden;
-      margin-bottom: 14px;
-      background: #fff;
-    }
-    .kv-row {
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 8px;
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--border-soft);
-      font-size: 12.5px;
-      align-items: center;
-    }
-    .kv-row:last-child { border-bottom: none; }
-    @media (max-width: 480px) {
-      .kv-row { grid-template-columns: 118px 1fr; font-size: 12px; }
-    }
-    .kv-key {
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .kv-val {
-      color: var(--text);
-      font-weight: 700;
-      word-break: break-word;
-    }
-
-    /* HIGHLIGHT NEXT PM CARD */
-    .next-pm-box {
-      background: linear-gradient(135deg, #f0f9ff 0%, #ecfeff 100%);
-      border: 1px solid #bae6fd;
-      border-radius: 11px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .next-pm-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--cyan-dark);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .next-pm-date {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-top: 2px;
-    }
-
-    /* BADGES */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      line-height: 1.3;
-    }
-    .b-green { background: var(--green-bg); color: var(--green); }
-    .b-amber { background: var(--amber-bg); color: var(--amber); }
-    .b-red { background: var(--red-bg); color: var(--red); }
-    .b-blue { background: #dbeafe; color: #1d4ed8; }
-    .b-purple { background: var(--purple-bg); color: var(--purple); }
-    .b-slate { background: #f1f5f9; color: #475569; }
-
-    /* KPI GRID (PM & KALIBRASI) */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    @media (min-width: 720px) {
-      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    .kpi-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 12px 14px;
-    }
-    .kpi-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--muted);
-    }
-    .kpi-val {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 4px;
-    }
-    .kpi-val.accent { color: var(--primary); }
-
-    /* ADMINISTRASI 2-COL GRID */
-    .admin-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      border: 1px solid var(--border);
-      border-top: none;
-      border-radius: 0 0 9px 9px;
-      overflow: hidden;
-    }
-    @media (min-width: 720px) {
-      .admin-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .admin-cell {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    @media (min-width: 720px) {
-      .admin-cell:nth-child(odd) { border-right: 1px solid var(--border-soft); }
-    }
-    .admin-k { font-size: 11px; font-weight: 600; color: var(--muted); }
-    .admin-v { font-size: 13.5px; font-weight: 700; color: var(--text); word-break: break-word; }
-
-    /* DOCUMENTS LIST */
-    .doc-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 720px) {
-      .doc-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .doc-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .doc-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .doc-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-    .doc-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
-    .doc-sub { font-size: 11.5px; color: var(--muted); }
-    .btn-open {
-      text-decoration: none;
       background: var(--primary);
       color: #fff;
-      font-size: 12px;
+      text-align: center;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 8px 13px;
-      border-radius: 9px;
-      white-space: nowrap;
-      flex-shrink: 0;
     }
-    .btn-open:hover { background: var(--navy); }
+    .status-3col-head > div { padding: 9px 6px; }
+    .status-3col-body {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #fff;
+      text-align: center;
+      align-items: center;
+    }
+    .status-3col-body > div {
+      padding: 12px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pill-kondisi {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .pk-green { background: var(--green-solid); }
+    .pk-amber { background: #ea580c; }
+    .pk-red { background: var(--red); }
+    .pk-slate { background: #64748b; }
+    .risk-text { font-size: 13.5px; font-weight: 800; }
+    .rt-red { color: var(--red); }
+    .rt-amber { color: #d97706; }
+    .rt-green { color: var(--green); }
+    .rt-slate { color: #475569; }
+    .status-alat-text { font-size: 13.5px; font-weight: 700; color: #334155; }
 
-    /* DATA TABLE (SPAREPART / PM LIST) */
+    /* FORM-STYLE KEY VALUE LIST (MIRIP SCREENSHOT) */
+    .kv-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .kv-item {
+      display: grid;
+      grid-template-columns: 155px 14px 1fr;
+      align-items: start;
+      font-size: 13.5px;
+    }
+    @media (max-width: 480px) {
+      .kv-item { grid-template-columns: 124px 12px 1fr; font-size: 13px; }
+    }
+    .kv-k { color: var(--muted); font-weight: 600; }
+    .kv-colon { color: var(--muted); font-weight: 600; }
+    .kv-v { color: var(--text); font-weight: 600; word-break: break-word; }
+    .kv-sub-note {
+      font-size: 11.5px;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+    .ket-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 18px;
+      border-radius: 999px;
+    }
+    .wa-link {
+      color: var(--green);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .wa-link:hover { text-decoration: underline; }
+
+    /* HARGA PEMBELIAN DASHED BOX */
+    .price-dashed-box {
+      border: 2px dashed var(--primary);
+      border-radius: 14px;
+      padding: 16px 20px;
+      background: #f8fbff;
+      margin-top: 8px;
+    }
+    .price-dashed-label { font-size: 13px; color: var(--primary); font-weight: 600; }
+    .price-dashed-val { font-size: 24px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+    @media (max-width: 480px) { .price-dashed-val { font-size: 21px; } }
+
+    /* EVALUASI ASET (LCC & MMEL) */
+    .lcc-summary-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+    .lcc-price-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .lcc-price-val { font-size: 25px; font-weight: 800; color: #2e7d32; margin: 2px 0 12px; }
+    .lcc-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .lcc-meta-k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .lcc-meta-v { font-size: 15px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .table-title { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 10px; }
     .table-wrap {
       width: 100%;
       overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
+      background: #fff;
     }
-    .data-table {
+    .lcc-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 12.5px;
-      min-width: 560px;
+      min-width: 540px;
     }
-    .data-table th {
-      background: #f8fafc;
-      color: var(--text-2);
+    .lcc-table th {
+      background: var(--primary);
+      color: #fff;
       font-weight: 700;
+      padding: 11px 12px;
       text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
-    .data-table td {
+    .lcc-table td {
       padding: 10px 12px;
       border-bottom: 1px solid var(--border-soft);
-      vertical-align: top;
-      color: var(--text-2);
+      white-space: nowrap;
     }
-    .data-table tr:last-child td { border-bottom: none; }
-    .data-table tr.clickable { cursor: pointer; }
-    .data-table tr.clickable:hover td { background: #f8fafc; }
+    .lcc-table tr:nth-child(even) td { background: #f8fafc; }
+    .lcc-table tr:last-child td { border-bottom: none; }
+    .col-tahun { font-weight: 800; color: var(--text); }
+    .col-mmel { font-weight: 800; color: #0284c7; }
+    .col-mmel-zero { font-weight: 800; color: var(--red); }
+    .col-maint { color: #475569; }
+    .replace-price-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+    }
+    .replace-price-label { font-size: 12.5px; color: #7c2d12; font-weight: 600; }
+    .replace-price-val { font-size: 20px; font-weight: 800; color: #c2410c; margin-top: 3px; }
 
-    /* FILTER PILLS & HISTORY CARDS */
+    /* INFO TEKNIS PREFORMATTED */
+    .info-teknis-box {
+      white-space: pre-line;
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    /* RIWAYAT REKAM MEDIS */
     .filter-bar {
       display: flex;
       gap: 6px;
@@ -691,11 +582,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .filter-pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .rekam-card {
       background: #fff;
@@ -707,181 +594,65 @@
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .rekam-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
-    }
+    .rekam-card:hover { transform: translateY(-1px); box-shadow: 0 5px 15px rgba(15, 23, 42, 0.07); }
     .rekam-strip { width: 5px; flex-shrink: 0; }
-    .rekam-body {
-      flex: 1;
-      padding: 12px 14px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
+    .rekam-body { flex: 1; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; }
     .rekam-thumb {
-      width: 54px;
-      height: 54px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      overflow: hidden;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--muted);
+      width: 54px; height: 54px; border-radius: 9px; border: 1px solid var(--border);
+      background: #f8fafc; overflow: hidden; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 11px; font-weight: 800; color: var(--muted);
     }
     .rekam-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .rekam-thumb.pdf-box { background: #dc2626; color: #fff; border-color: #dc2626; }
     .rekam-content { flex: 1; min-width: 0; }
-    .rekam-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .rekam-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .rekam-date { font-size: 11px; font-weight: 600; color: var(--muted); }
     .rekam-action { font-size: 13px; font-weight: 800; margin-top: 2px; }
     .rekam-desc { font-size: 12.5px; color: #475569; margin-top: 3px; }
     .rekam-meta {
-      margin-top: 7px;
-      padding: 6px 9px;
-      border-radius: 8px;
-      background: #f8fafc;
-      border: 1px solid #eef2f6;
-      font-size: 11.5px;
-      color: #475569;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
+      margin-top: 7px; padding: 6px 9px; border-radius: 8px; background: #f8fafc;
+      border: 1px solid #eef2f6; font-size: 11.5px; color: #475569;
+      display: flex; flex-wrap: wrap; gap: 6px 14px;
     }
-    .rekam-footer {
-      margin-top: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .rekam-footer { margin-top: 6px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); }
     .detail-link { color: var(--primary); font-weight: 700; }
 
-    /* EMPTY & LANDING STATES */
-    .empty-box {
-      text-align: center;
-      padding: 32px 18px;
-      border: 1px dashed #cbd5e1;
-      border-radius: 12px;
-      background: #f8fafc;
-      color: var(--muted);
-      font-size: 13px;
+    .badge {
+      display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
     }
-    .state-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 34px 20px;
-      text-align: center;
-      max-width: 520px;
-      margin: 24px auto;
-    }
-    .state-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 15px;
-      background: var(--blue-soft);
-      color: var(--primary);
-      display: inline-grid;
-      place-items: center;
-      font-size: 26px;
-      margin-bottom: 12px;
-    }
-    .state-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
-    .state-desc { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-    .search-form { display: flex; gap: 8px; max-width: 340px; margin: 0 auto; }
-    .search-input {
-      flex: 1;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(13, 84, 156, 0.12); }
-    .btn-primary {
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--navy); }
-    .btn-secondary {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
+    .b-green { background: var(--green-bg); color: var(--green); }
+    .b-amber { background: var(--amber-bg); color: var(--amber); }
+    .b-red { background: var(--red-bg); color: var(--red); }
+    .b-slate { background: #f1f5f9; color: #475569; }
 
-    /* MODAL LAPORAN RESMI */
+    /* MODAL PREVIEW & SHORTCUT POPUP */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(3px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px); z-index: 100; display: none;
+      align-items: center; justify-content: center; padding: 14px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      background: #fff;
-      width: 100%;
-      max-width: 700px;
-      max-height: 92vh;
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      background: #fff; width: 100%; max-width: 700px; max-height: 92vh;
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
     .modal-header {
-      padding: 13px 18px;
-      background: #0f172a;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 13px 18px; background: #0f172a; color: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .modal-header h3 { font-size: 14.5px; font-weight: 700; }
     .modal-close {
-      border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12);
+      color: #fff; font-family: inherit; font-size: 12px; font-weight: 700;
+      padding: 5px 12px; border-radius: 999px; cursor: pointer;
     }
     .modal-body { padding: 16px; overflow-y: auto; background: #f1f5f9; }
+    .modal-footer {
+      padding: 11px 16px; background: #fff; border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end;
+    }
     .paper { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; }
     .kop { text-align: center; padding-bottom: 10px; border-bottom: 2px solid #0f172a; margin-bottom: 12px; }
     .kop-1 { font-size: 10.5px; font-weight: 700; color: #334155; }
@@ -896,60 +667,70 @@
     .tbl th { background: #f8fafc; color: #475569; font-weight: 700; }
     .tbl td.key-col { width: 36%; background: #f8fafc; color: #475569; font-weight: 700; }
     .doc-img-full { width: 100%; max-height: 280px; object-fit: contain; background: #f8fafc; border-radius: 6px; cursor: zoom-in; }
-    .modal-footer { padding: 12px 16px; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+
+    /* SHORTCUT ITEM CARD */
+    .doc-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 14px; margin-bottom: 10px; display: flex;
+      align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .doc-item-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .doc-item-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .btn-open {
+      text-decoration: none; background: var(--primary); color: #fff;
+      font-size: 12px; font-weight: 700; padding: 8px 13px; border-radius: 9px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .btn-open:hover { background: var(--navy); }
 
     /* LIGHTBOX ZOOM */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 100%; max-height: 90vh; object-fit: contain; border-radius: 8px; background: #fff; }
     .lightbox-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: rgba(255,255,255,0.18);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
+      position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.18);
+      color: #fff; border: 1px solid rgba(255,255,255,0.3); font-family: inherit;
+      font-weight: 700; font-size: 12px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
     }
 
-    /* SKELETON */
+    /* EMPTY & LANDING */
+    .empty-box {
+      text-align: center; padding: 28px 16px; border: 1px dashed #cbd5e1;
+      border-radius: 12px; background: #f8fafc; color: var(--muted); font-size: 13px;
+    }
+    .state-card {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 34px 20px; text-align: center;
+      max-width: 520px; margin: 24px auto;
+    }
+    .state-icon {
+      width: 56px; height: 56px; border-radius: 15px; background: var(--primary-light);
+      color: var(--primary); display: inline-grid; place-items: center; font-size: 26px; margin-bottom: 12px;
+    }
+    .state-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .state-desc { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .search-form { display: flex; gap: 8px; max-width: 340px; margin: 0 auto; }
+    .search-input {
+      flex: 1; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px;
+      font-family: inherit; font-size: 14px; outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .btn-primary {
+      border: none; background: var(--primary); color: #fff; font-family: inherit;
+      font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 10px; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--navy); }
+
     .skel {
       background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.2s infinite;
-      border-radius: 8px;
+      background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: 8px;
     }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-    footer {
-      text-align: center;
-      padding: 16px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    @media print {
-      body * { visibility: hidden; }
-      #modal-paper-print, #modal-paper-print * { visibility: visible; }
-      #modal-paper-print { position: fixed; inset: 0; border: none; padding: 12px; background: #fff; }
-    }
+    footer { text-align: center; padding: 16px; font-size: 11.5px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -963,13 +744,11 @@
           </svg>
         </div>
         <div>
-          <div class="brand-name">SITRA-MEDIS</div>
-          <div class="brand-unit">Unit IPSRS • RSUD Sepaku</div>
+          <div class="brand-title">Identitas Teknis</div>
+          <div class="brand-sub">SITRA-MEDIS • RSUD Sepaku</div>
         </div>
       </a>
-      <div class="header-right">
-        <span class="mode-pill">Mode Lihat</span>
-      </div>
+      <span class="mode-pill">Mode Lihat</span>
     </div>
   </header>
 
@@ -979,16 +758,15 @@
     Sistem Transformasi Digital Pemeliharaan Alat Medis (SITRA-MEDIS) • RSUD Sepaku
   </footer>
 
-  <!-- MODAL DETAIL LAPORAN -->
+  <!-- MODAL PRATINJAU (TANPA CETAK PDF) -->
   <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) tutupModal()">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 id="modalTitle">Detail Laporan</h3>
+        <h3 id="modalTitle">Pratinjau</h3>
         <button class="modal-close" onclick="tutupModal()">✕ Tutup</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
       <div class="modal-footer">
-        <button class="btn-secondary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
         <button class="btn-primary" onclick="tutupModal()">Tutup</button>
       </div>
     </div>
@@ -1005,6 +783,8 @@
 
     let stateAlat = null;
     let stateRekam = [];
+    let stateKalibrasi = [];
+    let stateBerkas = [];
     let stateFotos = [];
     let tabAktif = "data";
     let filterAktif = "SEMUA";
@@ -1032,14 +812,12 @@
 
     function driveImageUrl(url, size = "s1200") {
       const id = ekstrakIdDrive(url);
-      if (id) return `https://lh3.googleusercontent.com/d/${id}=${size}`;
-      return url || "";
+      return id ? `https://lh3.googleusercontent.com/d/${id}=${size}` : (url || "");
     }
 
     function driveThumbFallback(url, sz = "w900") {
       const id = ekstrakIdDrive(url);
-      if (id) return `https://drive.google.com/thumbnail?id=${id}&sz=${sz}`;
-      return url || "";
+      return id ? `https://drive.google.com/thumbnail?id=${id}&sz=${sz}` : (url || "");
     }
 
     function isFilePdf(link, tipe) {
@@ -1048,33 +826,31 @@
       return t.includes("pdf") || l.includes(".pdf");
     }
 
-    function ekstrakTahunBersih(val) {
-      if (!val || val === "-") return "-";
-      const s = String(val).trim();
-      const m = s.match(/\b(19|20)\d{2}\b/);
-      return m ? m[0] : s;
-    }
-
-    function formatFrekuensi(val) {
-      if (!val || val === "-") return "-";
-      const s = String(val).trim();
-      return /^\d+$/.test(s) ? `Setiap ${s} Bulan` : s;
-    }
-
-    function formatDaya(val) {
-      if (!val || val === "-") return "-";
-      const s = String(val).trim();
-      return /^\d+([.,]\d+)?$/.test(s) ? `${s} Watt` : s;
+    function parseTanggalObj(str) {
+      if (!str || str === "-") return null;
+      const s = String(str).trim();
+      const m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s+(\d{1,2})[:.](\d{2}))?/);
+      if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4] || 0), Number(m[5] || 0));
+      const mY = s.match(/\b(19|20)\d{2}\b/);
+      if (mY) return new Date(Number(mY[0]), 0, 1);
+      const d = new Date(s);
+      return isNaN(d.getTime()) ? null : d;
     }
 
     function parseTimestamp(tglStr) {
-      if (!tglStr || tglStr === "-") return 0;
-      const m = String(tglStr).trim().match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s+(\d{1,2})[:.](\d{2}))?/);
-      if (m) {
-        return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4] || 0), Number(m[5] || 0)).getTime();
+      const d = parseTanggalObj(tglStr);
+      return d ? d.getTime() : 0;
+    }
+
+    function formatTanggalDash(tglStr) {
+      if (!tglStr || tglStr === "-") return "-";
+      const m = String(tglStr).trim().match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+      if (m) return `${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}-${m[3]}`;
+      const d = parseTanggalObj(tglStr);
+      if (d) {
+        return `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()}`;
       }
-      const t = Date.parse(tglStr);
-      return isNaN(t) ? 0 : t;
+      return String(tglStr);
     }
 
     function formatTanggalIndo(tglStr, sertakanJam = true) {
@@ -1091,36 +867,78 @@
       return String(tglStr);
     }
 
-    function kelasStatus(status) {
+    function hitungUmurAlat(tglBeliStr, tahunFallback) {
+      const d = parseTanggalObj(tglBeliStr) || parseTanggalObj(tahunFallback);
+      if (!d) return { teks: "", tahunAngka: null, umurTahun: 0 };
+      const now = new Date();
+      let totalBulan = (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth());
+      if (now.getDate() < d.getDate()) totalBulan -= 1;
+      if (totalBulan < 0) totalBulan = 0;
+      const thn = Math.floor(totalBulan / 12);
+      const bln = totalBulan % 12;
+      const teks = bln > 0 ? `${thn} tahun ${bln} bulan` : `${thn} tahun`;
+      return { teks, tahunAngka: d.getFullYear(), umurTahun: thn };
+    }
+
+    function parseAngkaRupiah(val) {
+      if (val === null || val === undefined) return 0;
+      if (typeof val === "number") return isNaN(val) ? 0 : val;
+      const bersih = String(val).replace(/[^0-9,.-]/g, "");
+      if (!bersih) return 0;
+      // Tangani format Indonesia (titik ribuan, koma desimal)
+      const tanpaRibuan = bersih.replace(/\./g, "").replace(",", ".");
+      const n = parseFloat(tanpaRibuan);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function formatRupiah(angka, desimal = 0) {
+      return new Intl.NumberFormat("id-ID", {
+        minimumFractionDigits: desimal,
+        maximumFractionDigits: desimal
+      }).format(angka);
+    }
+
+    function formatDayaVA(val) {
+      if (!val || val === "-") return "-";
+      const s = String(val).trim();
+      return /^\d+([.,]\d+)?$/.test(s) ? `${s} VA` : s;
+    }
+
+    function formatInterval(val) {
+      if (!val || val === "-") return "-";
+      const s = String(val).trim();
+      return /^\d+$/.test(s) ? `${s} Bulan` : s;
+    }
+
+    function formatWaLink(nomor) {
+      const digits = String(nomor || "").replace(/[^0-9]/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("0")) return "https://wa.me/62" + digits.slice(1);
+      return "https://wa.me/" + digits;
+    }
+
+    function kelasPillKondisi(kondisi) {
+      const k = (kondisi || "").toLowerCase();
+      if (k.includes("berat")) return "pk-red";
+      if (k.includes("ringan")) return "pk-amber";
+      if (k.includes("baik")) return "pk-green";
+      return "pk-slate";
+    }
+
+    function kelasRiskText(resiko) {
+      const r = (resiko || "").toLowerCase();
+      if (r.includes("tinggi") || r.includes("high")) return "rt-red";
+      if (r.includes("sedang") || r.includes("medium")) return "rt-amber";
+      if (r.includes("rendah") || r.includes("low")) return "rt-green";
+      return "rt-slate";
+    }
+
+    function kelasStatusBadge(status) {
       const s = (status || "").toLowerCase();
       if (s.includes("tidak")) return "b-red";
       if (s.includes("catatan")) return "b-amber";
       if (s.includes("laik")) return "b-green";
       return "b-slate";
-    }
-
-    function indikatorKondisi(kondisi) {
-      const k = (kondisi || "").toLowerCase();
-      if (k.includes("berat")) return "ind-red";
-      if (k.includes("ringan")) return "ind-amber";
-      if (k.includes("baik")) return "ind-green";
-      return "ind-slate";
-    }
-
-    function indikatorStatus(status) {
-      const s = (status || "").toLowerCase();
-      if (s.includes("tidak")) return "ind-red";
-      if (s.includes("catatan")) return "ind-amber";
-      if (s.includes("laik")) return "ind-green";
-      return "ind-slate";
-    }
-
-    function indikatorRisiko(resiko) {
-      const r = (resiko || "").toLowerCase();
-      if (r.includes("tinggi") || r.includes("high")) return "ind-red";
-      if (r.includes("sedang") || r.includes("medium")) return "ind-amber";
-      if (r.includes("rendah") || r.includes("low")) return "ind-green";
-      return "ind-slate";
     }
 
     function kategoriTindakan(tindakan) {
@@ -1130,93 +948,56 @@
       if (t.includes("korektif")) return { key: "KOREKTIF", label: "Korektif", color: "#c2410c", bg: "#fff7ed", korektif: true, external: false };
       if (t.includes("kalibrasi")) return { key: "KALIBRASI", label: "Kalibrasi", color: "#0f766e", bg: "#f0fdfa", korektif: false, external: false };
       if (t.includes("uji fungsi")) return { key: "UJI_FUNGSI", label: "Uji Fungsi Baru", color: "#0369a1", bg: "#f0f9ff", korektif: false, external: false };
-      return { key: "PREVENTIF", label: "Preventif", color: "#0d549c", bg: "#eff6ff", korektif: false, external: false };
+      return { key: "PREVENTIF", label: "Preventif", color: "#114c9c", bg: "#eff6ff", korektif: false, external: false };
     }
 
-    function daftarSparepart() {
-      return stateRekam
-        .map((item, idx) => ({ item, idx }))
-        .filter(({ item }) => {
-          const p = (item.part || "").trim().toLowerCase();
-          return p && p !== "-" && p !== "tidak ada" && p !== "n/a" && p !== "nihil";
-        });
-    }
+    function cariTanggalKalibrasiInfo() {
+      const a = stateAlat;
+      let lastCal = (a.tgl_kalibrasi_awal && a.tgl_kalibrasi_awal !== "-") ? formatTanggalDash(a.tgl_kalibrasi_awal) : "";
+      let expCal = (a.tgl_kalibrasi && a.tgl_kalibrasi !== "-") ? formatTanggalDash(a.tgl_kalibrasi) : "";
 
-    function daftarDokumen() {
-      const docs = [];
-      if (stateAlat.link_sop) {
-        docs.push({
-          judul: "SOP Pengoperasian Alat",
-          sub: "Standar Operasional Prosedur penggunaan alat di ruangan",
-          url: stateAlat.link_sop,
-          icon: "📘",
-          bg: "#eff6ff",
-          color: "#0d549c"
-        });
+      if (stateKalibrasi.length > 0) {
+        if (!lastCal && stateKalibrasi[0].tanggal) lastCal = formatTanggalDash(stateKalibrasi[0].tanggal);
+        if (!expCal && stateKalibrasi[0].exp) expCal = formatTanggalDash(stateKalibrasi[0].exp);
       }
-      if (stateAlat.sop_pemeliharaan) {
-        docs.push({
-          judul: "SOP Pemeliharaan Alat",
-          sub: "Panduan pemeliharaan preventif & inspeksi teknisi",
-          url: stateAlat.sop_pemeliharaan,
-          icon: "🛠️",
-          bg: "#ecfeff",
-          color: "#0e7490"
-        });
+      if (!lastCal) {
+        const recKal = stateRekam.find(r => (r.tindakan || "").toLowerCase().includes("kalibrasi"));
+        if (recKal) lastCal = formatTanggalDash(recKal.tanggal);
       }
-      stateRekam.forEach(item => {
-        if (item.link_file && isFilePdf(item.link_file, item.tipe_file)) {
-          docs.push({
-            judul: `Lampiran ${item.tindakan}`,
-            sub: `${formatTanggalIndo(item.tanggal, false)} • ${item.keterangan}`,
-            url: item.link_file,
-            icon: "📄",
-            bg: "#fef2f2",
-            color: "#b91c1c"
-          });
+      if (!lastCal && expCal) {
+        const dExp = parseTanggalObj(expCal);
+        if (dExp) {
+          dExp.setFullYear(dExp.getFullYear() - 1);
+          lastCal = formatTanggalDash(dExp);
         }
-      });
-      return docs;
+      }
+      return {
+        lastCal: lastCal || "-",
+        expCal: expCal || "-",
+        nextCal: expCal || "-"
+      };
     }
 
     function tampilkanSkeleton() {
       document.getElementById("app").innerHTML = `
-        <div class="breadcrumb-bar">
-          <div class="skel" style="height:16px;width:210px;"></div>
-        </div>
-        <div class="portal-shell">
-          <div class="tab-nav-wrap" style="padding-bottom:10px;">
-            <div style="display:flex;gap:10px;">
-              <div class="skel" style="height:30px;width:90px;"></div>
-              <div class="skel" style="height:30px;width:110px;"></div>
-              <div class="skel" style="height:30px;width:95px;"></div>
-              <div class="skel" style="height:30px;width:85px;"></div>
+        <div class="portal-shell" style="padding:18px;">
+          <div style="display:flex;gap:10px;margin-bottom:18px;">
+            <div class="skel" style="height:30px;width:85px;"></div>
+            <div class="skel" style="height:30px;width:110px;"></div>
+            <div class="skel" style="height:30px;width:105px;"></div>
+            <div class="skel" style="height:30px;width:95px;"></div>
+          </div>
+          <div style="display:flex;gap:14px;margin-bottom:20px;">
+            <div class="skel" style="width:94px;height:110px;flex-shrink:0;"></div>
+            <div style="flex:1;">
+              <div class="skel" style="height:24px;width:65%;margin-bottom:10px;"></div>
+              <div class="skel" style="height:14px;width:45%;margin-bottom:8px;"></div>
+              <div class="skel" style="height:14px;width:70%;margin-bottom:8px;"></div>
+              <div class="skel" style="height:14px;width:40%;"></div>
             </div>
           </div>
-          <div class="tab-panel">
-            <div class="overview-grid">
-              <div>
-                <div class="skel" style="aspect-ratio:4/3;border-radius:12px;"></div>
-                <div style="display:flex;gap:10px;margin-top:12px;">
-                  <div class="skel" style="width:78px;height:62px;"></div>
-                  <div class="skel" style="width:78px;height:62px;"></div>
-                </div>
-              </div>
-              <div>
-                <div class="skel" style="height:28px;width:65%;margin-bottom:16px;"></div>
-                <div style="display:flex;gap:14px;margin-bottom:16px;">
-                  <div class="skel" style="width:82px;height:82px;"></div>
-                  <div style="flex:1;">
-                    <div class="skel" style="height:14px;width:45%;margin-bottom:8px;"></div>
-                    <div class="skel" style="height:14px;width:70%;margin-bottom:8px;"></div>
-                    <div class="skel" style="height:14px;width:55%;"></div>
-                  </div>
-                </div>
-                <div class="skel" style="height:76px;margin-bottom:14px;"></div>
-                <div class="skel" style="height:160px;"></div>
-              </div>
-            </div>
-          </div>
+          <div class="skel" style="height:220px;margin-bottom:14px;"></div>
+          <div class="skel" style="height:90px;"></div>
         </div>
       `;
     }
@@ -1225,12 +1006,12 @@
       document.getElementById("app").innerHTML = `
         <div class="state-card">
           <div class="state-icon">🏥</div>
-          <div class="state-title">Portal Inventaris & Rekam Medis Alat</div>
+          <div class="state-title">Identitas Teknis Alat Medis</div>
           <p class="state-desc">
-            ${pesanOpsional ? esc(pesanOpsional) : "Pindai QR Code pada stiker alat medis RSUD Sepaku, atau masukkan ID alat di bawah ini untuk membuka kartu inventaris."}
+            ${pesanOpsional ? esc(pesanOpsional) : "Pindai QR Code pada stiker alat medis RSUD Sepaku, atau masukkan nomor ID alat di bawah ini untuk melihat identitas teknis dan riwayat pemeliharaan."}
           </p>
           <form class="search-form" onsubmit="event.preventDefault(); cariManual();">
-            <input id="inputIdManual" class="search-input" type="text" placeholder="Masukkan ID Alat (contoh: 1)" required />
+            <input id="inputIdManual" class="search-input" type="text" placeholder="Masukkan ID Alat (contoh: 38)" required />
             <button type="submit" class="btn-primary">Buka</button>
           </form>
         </div>
@@ -1281,11 +1062,113 @@
     function pilihTab(tab) { tabAktif = tab; renderApp(); }
     function pilihFilter(key) { filterAktif = key; renderApp(); }
 
+    // === SHORTCUT POPUPS (SOP, KALIBRASI, BERKAS) ===
+    function bukaPopupSop() {
+      const a = stateAlat;
+      const items = [];
+      if (a.link_sop) items.push({ title: "SOP Pengoperasian Alat", sub: "Panduan pengoperasian untuk pengguna ruangan", url: a.link_sop });
+      if (a.sop_pemeliharaan) items.push({ title: "SOP Pemeliharaan Alat", sub: "Panduan pemeliharaan preventif & inspeksi teknisi", url: a.sop_pemeliharaan });
+
+      document.getElementById("modalTitle").textContent = "Dokumen SOP Alat";
+      document.getElementById("modalBody").innerHTML = items.length === 0
+        ? `<div class="empty-box">Belum ada tautan SOP yang terhubung untuk alat ini.</div>`
+        : items.map(it => `
+            <div class="doc-item">
+              <div>
+                <div class="doc-item-title">📘 ${esc(it.title)}</div>
+                <div class="doc-item-sub">${esc(it.sub)}</div>
+              </div>
+              <a class="btn-open" href="${esc(it.url)}" target="_blank" rel="noopener">Buka</a>
+            </div>
+          `).join("");
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function bukaPopupKalibrasi() {
+      const infoKal = cariTanggalKalibrasiInfo();
+      const daftar = [];
+      stateKalibrasi.forEach(k => {
+        daftar.push({
+          judul: k.judul || "Sertifikat Kalibrasi",
+          sub: `Tgl: ${k.tanggal || "-"} • Berlaku s/d: ${k.exp || "-"}${k.status ? " • " + k.status : ""}`,
+          link: k.link
+        });
+      });
+      stateRekam.forEach(r => {
+        if ((r.tindakan || "").toLowerCase().includes("kalibrasi") && r.link_file) {
+          daftar.push({
+            judul: r.tindakan,
+            sub: `${formatTanggalIndo(r.tanggal, false)} • ${r.keterangan}`,
+            link: r.link_file
+          });
+        }
+      });
+
+      document.getElementById("modalTitle").textContent = "Informasi & Sertifikat Kalibrasi";
+      document.getElementById("modalBody").innerHTML = `
+        <div class="doc-item" style="flex-direction:column;align-items:stretch;">
+          <div class="doc-item-title" style="color:var(--primary);margin-bottom:6px;">Status Kalibrasi Terkini</div>
+          <div style="font-size:12.5px;color:#334155;">
+            Last Calibration: <strong>${esc(infoKal.lastCal)}</strong><br/>
+            Exp. Kalibrasi: <strong>${esc(infoKal.expCal)}</strong>
+          </div>
+        </div>
+        ${daftar.length === 0
+          ? `<div class="empty-box">Belum ada berkas sertifikat kalibrasi terunggah.</div>`
+          : daftar.map(d => `
+              <div class="doc-item">
+                <div style="min-width:0;">
+                  <div class="doc-item-title">📜 ${esc(d.judul)}</div>
+                  <div class="doc-item-sub">${esc(d.sub)}</div>
+                </div>
+                ${d.link ? `<a class="btn-open" href="${esc(d.link)}" target="_blank" rel="noopener">Buka</a>` : ""}
+              </div>
+            `).join("")
+        }
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function bukaPopupBerkas() {
+      const daftar = [];
+      stateBerkas.forEach(b => {
+        daftar.push({
+          judul: b.judul || "Berkas Lampiran",
+          sub: [b.tanggal, b.keterangan].filter(Boolean).join(" • ") || "Dokumen pendukung alat",
+          link: b.link
+        });
+      });
+      stateRekam.forEach(r => {
+        if (r.link_file && isFilePdf(r.link_file, r.tipe_file)) {
+          daftar.push({
+            judul: `Lampiran PDF — ${r.tindakan}`,
+            sub: `${formatTanggalIndo(r.tanggal, false)} • ${r.keterangan}`,
+            link: r.link_file
+          });
+        }
+      });
+
+      document.getElementById("modalTitle").textContent = "Berkas & Lampiran Alat";
+      document.getElementById("modalBody").innerHTML = daftar.length === 0
+        ? `<div class="empty-box">Belum ada berkas lampiran PDF yang terhubung untuk alat ini.</div>`
+        : daftar.map(d => `
+            <div class="doc-item">
+              <div style="min-width:0;">
+                <div class="doc-item-title">📎 ${esc(d.judul)}</div>
+                <div class="doc-item-sub">${esc(d.sub)}</div>
+              </div>
+              ${d.link ? `<a class="btn-open" href="${esc(d.link)}" target="_blank" rel="noopener">Buka</a>` : ""}
+            </div>
+          `).join("");
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    // === RENDER 6 SUB-TAB ===
     function renderTabDataAlat() {
       const a = stateAlat;
       if (fotoIndexAktif >= stateFotos.length) fotoIndexAktif = 0;
 
-      let stageHtml = `<div class="gallery-empty">📷<br/>Belum ada foto alat tersimpan</div>`;
+      let stageHtml = `<div class="photo-empty">📷<br/>Belum ada foto alat</div>`;
       if (stateFotos.length > 0) {
         const cur = stateFotos[fotoIndexAktif];
         const srcUtama = driveImageUrl(cur.url, "s1200");
@@ -1294,275 +1177,218 @@
           <img src="${esc(srcUtama)}" alt="${esc(a.nama_alat)}"
             onerror="this.onerror=null; this.src='${esc(srcCadangan)}';"
             onclick="bukaZoomFotoAlat(${fotoIndexAktif})" />
-          <span class="zoom-tag">🔍 Ketuk perbesar</span>
         `;
       }
 
       const thumbsHtml = stateFotos.length > 0 ? `
-        <div class="thumb-strip">
+        <div class="thumb-row">
           ${stateFotos.map((f, i) => `
             <button class="thumb-btn ${i === fotoIndexAktif ? "active" : ""}" onclick="pilihFoto(${i})" title="${f.label}">
               <img src="${esc(driveThumbFallback(f.url, "w250"))}" alt="${f.label}" />
             </button>
           `).join("")}
+          <div class="thumb-hint">Ketuk foto untuk memperbesar</div>
         </div>
       ` : "";
 
-      const linkQr = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(a.id_alat)}`;
-      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=${encodeURIComponent(linkQr)}`;
-      const merkTipe = (a.merk === "-" && a.tipe === "-") ? "-" : `${a.merk} ${a.tipe !== "-" ? a.tipe : ""}`.trim();
-      const lastUpdateText = stateRekam.length > 0
-        ? formatTanggalIndo(stateRekam[0].tanggal, true)
-        : formatTanggalIndo(a.tgl_pelihara, false);
-
       return `
-        <div class="overview-grid">
-          <!-- KOLOM KIRI: FOTO & THUMBNAIL -->
+        <div class="data-alat-grid">
           <div>
-            <div class="gallery-stage">${stageHtml}</div>
+            <div class="photo-stage">${stageHtml}</div>
             ${thumbsHtml}
           </div>
 
-          <!-- KOLOM KANAN: IDENTITAS, QR, STATUS BAR & KETERANGAN -->
           <div>
-            <h1 class="equip-heading">${esc(a.nama_alat)}</h1>
-
-            <div class="qr-identity-row">
-              <div class="qr-box" onclick="bukaZoomQr()" title="Perbesar QR Code">
-                <img src="${esc(qrSrc)}" alt="QR ID ${esc(a.id_alat)}" />
-              </div>
-              <div class="qr-meta">
-                <div class="qr-code-id">ID ALAT : #${esc(a.id_alat)}</div>
-                <div class="qr-meta-line"><strong>${esc(a.nama_alat)}</strong></div>
-                <div class="qr-meta-line">${esc(merkTipe)}</div>
-                <div class="qr-meta-line">SN : ${esc(a.sn)}</div>
-                <div class="qr-meta-line">Lokasi : <strong>${esc(a.ruangan)}</strong></div>
-                <div class="qr-meta-muted">Update Terakhir : ${esc(lastUpdateText)}</div>
-              </div>
-            </div>
-
-            <!-- BAR INDIKATOR 3 KOLOM -->
-            <div class="status-strip">
-              <div class="status-strip-head">
+            <div class="status-3col">
+              <div class="status-3col-head">
                 <div>Kondisi</div>
+                <div>Risk</div>
                 <div>Status Alat</div>
-                <div>Tingkat Risiko</div>
               </div>
-              <div class="status-strip-body">
-                <div class="status-cell">
-                  <span class="status-indicator ${indikatorKondisi(a.kondisi)}"></span>
-                  <span class="status-val">${esc(a.kondisi)}</span>
-                </div>
-                <div class="status-cell">
-                  <span class="status-indicator ${indikatorStatus(a.status_alat)}"></span>
-                  <span class="status-val">${esc(a.status_alat)}</span>
-                </div>
-                <div class="status-cell">
-                  <span class="status-indicator ${indikatorRisiko(a.resiko)}"></span>
-                  <span class="status-val">${esc(a.resiko)}</span>
-                </div>
+              <div class="status-3col-body">
+                <div><span class="pill-kondisi ${kelasPillKondisi(a.kondisi)}">${esc(a.kondisi)}</span></div>
+                <div><span class="risk-text ${kelasRiskText(a.resiko)}">${esc(a.resiko)}</span></div>
+                <div><span class="status-alat-text">${esc(a.status_alat)}</span></div>
               </div>
             </div>
 
-            <!-- SUB KETERANGAN -->
-            <div class="sub-bar"><span>Keterangan</span></div>
-            <div class="kv-box">
-              <div class="kv-row">
-                <div class="kv-key">Status Operasional</div>
-                <div class="kv-val"><span class="badge ${kelasStatus(a.status_alat)}">${esc(a.status_alat)}</span></div>
+            <div class="section-bar">Keterangan Detail</div>
+            <div class="kv-list">
+              <div class="kv-item">
+                <div class="kv-k">Keterangan</div>
+                <div class="kv-colon">:</div>
+                <div class="kv-v"><span class="ket-pill">${esc(a.keterangan || "-")}</span></div>
               </div>
-              <div class="kv-row">
-                <div class="kv-key">No. Inventaris</div>
-                <div class="kv-val">${esc(a.no_inventaris)}</div>
+              <div class="kv-item">
+                <div class="kv-k">Daya Listrik</div>
+                <div class="kv-colon">:</div>
+                <div class="kv-v">${esc(formatDayaVA(a.daya))}</div>
               </div>
-              <div class="kv-row">
-                <div class="kv-key">Kepemilikan</div>
-                <div class="kv-val">${esc(a.kepemilikan)}</div>
+              <div class="kv-item">
+                <div class="kv-k">Kepemilikan Alat</div>
+                <div class="kv-colon">:</div>
+                <div class="kv-v">${esc(a.kepemilikan || "-")}</div>
               </div>
-              <div class="kv-row">
-                <div class="kv-key">Daya Listrik</div>
-                <div class="kv-val">${esc(formatDaya(a.daya))}</div>
-              </div>
-              <div class="kv-row">
-                <div class="kv-key">Tahun Pengadaan</div>
-                <div class="kv-val">${esc(ekstrakTahunBersih(a.tahun))}</div>
-              </div>
-              <div class="kv-row">
-                <div class="kv-key">Keterangan Unit</div>
-                <div class="kv-val">${esc(a.keterangan)}</div>
-              </div>
-            </div>
-
-            <!-- RINGKASAN JADWAL PEMELIHARAAN -->
-            <div class="next-pm-box">
-              <div>
-                <div class="next-pm-label">Jadwal Pemeliharaan Berikutnya</div>
-                <div class="next-pm-date">${esc(formatTanggalIndo(a.jadwal_lanjut, false))}</div>
-              </div>
-              <button class="btn-primary" onclick="pilihTab('riwayat')">Lihat Riwayat (${stateRekam.length}) →</button>
             </div>
           </div>
         </div>
       `;
     }
 
-    function renderTabPmKalibrasi() {
+    function renderTabIpmKalibrasi() {
       const a = stateAlat;
-      const daftarPm = stateRekam
-        .map((item, idx) => ({ item, idx, kat: kategoriTindakan(item.tindakan) }))
-        .filter(x => !x.kat.korektif);
+      const infoKal = cariTanggalKalibrasiInfo();
+      const sparepartVal = (a.sparepart_terakhir && a.sparepart_terakhir !== "-")
+        ? a.sparepart_terakhir
+        : (stateRekam.length > 0 && stateRekam[0].part && stateRekam[0].part !== "-" ? stateRekam[0].part : "-");
 
-      const tabelPmHtml = daftarPm.length === 0
-        ? `<div class="empty-box">Belum ada riwayat Pemeliharaan Preventif, Kalibrasi, atau Uji Fungsi yang tercatat.</div>`
-        : `
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Tanggal</th>
-                  <th>Jenis Kegiatan</th>
-                  <th>Hasil Inspeksi / Status</th>
-                  <th>Teknisi</th>
-                  <th>Laporan</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${daftarPm.map(({ item, idx, kat }) => `
-                  <tr class="clickable" onclick="bukaDetailRekam(${idx})">
-                    <td style="white-space:nowrap;">${esc(formatTanggalIndo(item.tanggal, false))}</td>
-                    <td><strong style="color:${kat.color};">${esc(item.tindakan)}</strong><div style="font-size:11.5px;color:#64748b;margin-top:2px;">${esc(item.keterangan)}</div></td>
-                    <td>
-                      <span class="badge ${kelasStatus(item.status)}">${esc(item.status)}</span>
-                      ${item.hasil_inspeksi ? `<div style="font-size:11px;font-weight:700;margin-top:3px;">Inspeksi: ${esc(item.hasil_inspeksi)}</div>` : ""}
-                    </td>
-                    <td>${esc(item.teknisi)}</td>
-                    <td style="white-space:nowrap;"><span class="detail-link">Buka ›</span></td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
+      return `
+        <div class="section-bar">MAINTENANCE</div>
+        <div class="kv-list">
+          <div class="kv-item"><div class="kv-k">Elektromedis</div><div class="kv-colon">:</div><div class="kv-v">${esc(a.teknisi || "-")}</div></div>
+          <div class="kv-item"><div class="kv-k">Last Maintenance</div><div class="kv-colon">:</div><div class="kv-v">${esc(formatTanggalDash(a.tgl_pelihara))}</div></div>
+          <div class="kv-item"><div class="kv-k">Next Maintenance</div><div class="kv-colon">:</div><div class="kv-v">${esc(formatTanggalDash(a.jadwal_lanjut))}</div></div>
+          <div class="kv-item"><div class="kv-k">Interval Maintenance</div><div class="kv-colon">:</div><div class="kv-v">${esc(formatInterval(a.frekuensi))}</div></div>
+          <div class="kv-item"><div class="kv-k">Last Service</div><div class="kv-colon">:</div><div class="kv-v">${esc(a.tindakan_terakhir || "-")}</div></div>
+          <div class="kv-item"><div class="kv-k">Spare Part</div><div class="kv-colon">:</div><div class="kv-v">${esc(sparepartVal)}</div></div>
+          <div class="kv-item"><div class="kv-k">Uraian Pkj.</div><div class="kv-colon">:</div><div class="kv-v">${esc(a.uraian_terakhir || "-")}</div></div>
+        </div>
+
+        <div class="section-bar" style="margin-top:20px;">KALIBRASI</div>
+        <div class="kv-list" style="margin-bottom:0;">
+          <div class="kv-item"><div class="kv-k">Last Calibration</div><div class="kv-colon">:</div><div class="kv-v">${esc(infoKal.lastCal)}</div></div>
+          <div class="kv-item"><div class="kv-k">Exp. Kalibrasi</div><div class="kv-colon">:</div><div class="kv-v">${esc(infoKal.expCal)}</div></div>
+          <div class="kv-item"><div class="kv-k">Next Calibration</div><div class="kv-colon">:</div><div class="kv-v">${esc(infoKal.nextCal)}</div></div>
+        </div>
+      `;
+    }
+
+    function renderTabPembelian() {
+      const a = stateAlat;
+      const umur = hitungUmurAlat(a.tgl_beli, a.tahun);
+      const hargaNum = parseAngkaRupiah(a.harga);
+      const hargaTampil = hargaNum > 0 ? `Rp. ${formatRupiah(hargaNum, 0)}` : (a.harga || "-");
+      const waUrl = formatWaLink(a.kontak_vendor);
+
+      return `
+        <div class="section-bar">Informasi Pembelian & Vendor</div>
+        <div class="kv-list">
+          <div class="kv-item">
+            <div class="kv-k">Tahun Beli</div>
+            <div class="kv-colon">:</div>
+            <div class="kv-v">
+              ${esc(formatTanggalDash(a.tgl_beli || a.tahun))}
+              ${umur.teks ? `<div class="kv-sub-note">*Umur alat: ${esc(umur.teks)}</div>` : ""}
+            </div>
           </div>
+          <div class="kv-item"><div class="kv-k">Sumber Dana</div><div class="kv-colon">:</div><div class="kv-v">${esc(a.sumber_dana || "-")}</div></div>
+          <div class="kv-item"><div class="kv-k">Asal Produk</div><div class="kv-colon">:</div><div class="kv-v">${esc(a.asal_produk || "-")}</div></div>
+          <div class="kv-item"><div class="kv-k">Distributor</div><div class="kv-colon">:</div><div class="kv-v">${esc(a.distributor || "-")}</div></div>
+          <div class="kv-item">
+            <div class="kv-k">Kontak Vendor</div>
+            <div class="kv-colon">:</div>
+            <div class="kv-v">
+              ${waUrl
+                ? `<a class="wa-link" href="${esc(waUrl)}" target="_blank" rel="noopener">${esc(a.kontak_vendor)}</a><div class="kv-sub-note">*Klik nomor untuk chat WA vendor</div>`
+                : esc(a.kontak_vendor || "-")}
+            </div>
+          </div>
+        </div>
+
+        <div class="price-dashed-box">
+          <div class="price-dashed-label">Harga pembelian :</div>
+          <div class="price-dashed-val">${esc(hargaTampil)}</div>
+        </div>
+      `;
+    }
+
+    function renderTabEvaluasiAset() {
+      const a = stateAlat;
+      const hargaNum = parseAngkaRupiah(a.harga);
+      const umur = hitungUmurAlat(a.tgl_beli, a.tahun);
+      const usiaMatch = String(a.usia_teknis || "").match(/\d+/);
+      const usiaTeknis = usiaMatch ? Math.max(1, parseInt(usiaMatch[0], 10)) : 10;
+      const tahunMulai = umur.tahunAngka || new Date().getFullYear();
+
+      if (hargaNum <= 0) {
+        return `
+          <div class="section-bar">Analisis Kelayakan & Penyusutan (LCC)</div>
+          <div class="empty-box">Data harga pembelian belum terisi untuk alat ini, sehingga tabel prediksi Maintenance Cost & MMEL belum dapat dihitung.</div>
         `;
-
-      return `
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">Pemeliharaan Terakhir</div>
-            <div class="kpi-val">${esc(formatTanggalIndo(a.tgl_pelihara, false))}</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Jadwal PM Berikutnya</div>
-            <div class="kpi-val accent">${esc(formatTanggalIndo(a.jadwal_lanjut, false))}</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Masa Berlaku Kalibrasi</div>
-            <div class="kpi-val">${esc(formatTanggalIndo(a.tgl_kalibrasi, false))}</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Frekuensi PM</div>
-            <div class="kpi-val">${esc(formatFrekuensi(a.frekuensi))}</div>
-          </div>
-        </div>
-
-        <div class="sub-bar"><span>Tindakan Terakhir Tercatat</span><span>Teknisi: ${esc(a.teknisi)}</span></div>
-        <div class="kv-box" style="margin-bottom:18px;">
-          <div class="kv-row"><div class="kv-key">Jenis Tindakan</div><div class="kv-val">${esc(a.tindakan_terakhir)}</div></div>
-          <div class="kv-row"><div class="kv-key">Uraian Kegiatan</div><div class="kv-val" style="font-weight:500;">${esc(a.uraian_terakhir)}</div></div>
-        </div>
-
-        <div style="font-size:13px;font-weight:800;color:var(--navy);margin-bottom:10px;">
-          Catatan Pemeliharaan Terjadwal, Kalibrasi & Uji Fungsi (${daftarPm.length})
-        </div>
-        ${tabelPmHtml}
-      `;
-    }
-
-    function renderTabAdministrasi() {
-      const a = stateAlat;
-      const rows = [
-        ["ID Alat", `#${a.id_alat}`],
-        ["No. Inventaris", a.no_inventaris],
-        ["Nama Alat Medis", a.nama_alat],
-        ["Ruangan / Unit Penempatan", a.ruangan],
-        ["Merk / Pabrikan", a.merk],
-        ["Tipe / Model", a.tipe],
-        ["Nomor Seri (SN)", a.sn],
-        ["Tahun Pengadaan", ekstrakTahunBersih(a.tahun)],
-        ["Kepemilikan Aset", a.kepemilikan],
-        ["Asal Produk", a.asal_produk],
-        ["Konsumsi Daya Listrik", formatDaya(a.daya)],
-        ["Klasifikasi Risiko", a.resiko],
-        ["Kondisi Fisik Saat Ini", a.kondisi],
-        ["Status Operasional", a.status_alat],
-        ["Frekuensi Pemeliharaan", formatFrekuensi(a.frekuensi)],
-        ["Keterangan Tambahan", a.keterangan]
-      ];
-
-      return `
-        <div class="sub-bar"><span>Data Administrasi & Spesifikasi Aset</span><span>RSUD Sepaku</span></div>
-        <div class="admin-grid">
-          ${rows.map(([k, v]) => `
-            <div class="admin-cell">
-              <span class="admin-k">${esc(k)}</span>
-              <span class="admin-v">${esc(v)}</span>
-            </div>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    function renderTabDokumen() {
-      const docs = daftarDokumen();
-      if (docs.length === 0) {
-        return `<div class="empty-box">Belum ada dokumen SOP atau lampiran PDF yang terhubung dengan alat ini.</div>`;
       }
-      return `
-        <div class="doc-grid">
-          ${docs.map(d => `
-            <div class="doc-card">
-              <div class="doc-left">
-                <div class="doc-icon" style="background:${d.bg};color:${d.color};">${d.icon}</div>
-                <div style="min-width:0;">
-                  <div class="doc-title">${esc(d.judul)}</div>
-                  <div class="doc-sub">${esc(d.sub)}</div>
-                </div>
-              </div>
-              <a class="btn-open" href="${esc(d.url)}" target="_blank" rel="noopener">Buka</a>
-            </div>
-          `).join("")}
-        </div>
-      `;
-    }
 
-    function renderTabSparepart() {
-      const parts = daftarSparepart();
-      if (parts.length === 0) {
-        return `<div class="empty-box">Belum ada catatan penggantian suku cadang pada riwayat pemeliharaan maupun perbaikan alat ini.</div>`;
+      const inflasi = 0.0242; // 2,42% per tahun
+      const barisTabel = [];
+      let sumAic = 0;
+      for (let t = 1; t <= usiaTeknis; t++) {
+        const thn = tahunMulai + (t - 1);
+        const aic = (hargaNum / usiaTeknis) * Math.pow(1 + inflasi, t);
+        sumAic += aic;
+        const batasMmel = (t === usiaTeknis) ? 0 : sumAic * 0.9 * ((usiaTeknis - t) / usiaTeknis);
+        const estMaint = aic * 0.15;
+        barisTabel.push({ thn, aic, batasMmel, estMaint });
       }
+
       return `
+        <div class="section-bar">Analisis Kelayakan & Penyusutan (LCC)</div>
+
+        <div class="lcc-summary-card">
+          <div class="lcc-price-label">Harga Pembelian Alat:</div>
+          <div class="lcc-price-val">Rp ${formatRupiah(hargaNum, 0)}</div>
+          <div class="lcc-meta-grid">
+            <div>
+              <div class="lcc-meta-k">Tahun Pengadaan</div>
+              <div class="lcc-meta-v">${tahunMulai} (${umur.umurTahun} Tahun)</div>
+            </div>
+            <div>
+              <div class="lcc-meta-k">Usia Teknis Standar</div>
+              <div class="lcc-meta-v">${usiaTeknis} Tahun</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-title">Tabel Prediksi Maintenance Cost & MMEL</div>
         <div class="table-wrap">
-          <table class="data-table">
+          <table class="lcc-table">
             <thead>
               <tr>
-                <th>Tanggal</th>
-                <th>Suku Cadang / Komponen</th>
-                <th>Jenis Tindakan</th>
-                <th>Teknisi</th>
-                <th>Detail</th>
+                <th>Tahun</th>
+                <th>Nilai AIC</th>
+                <th>Batas MMEL</th>
+                <th>Est. Maintenance Cost</th>
               </tr>
             </thead>
             <tbody>
-              ${parts.map(({ item, idx }) => `
-                <tr class="clickable" onclick="bukaDetailRekam(${idx})">
-                  <td style="white-space:nowrap;">${esc(formatTanggalIndo(item.tanggal, false))}</td>
-                  <td><strong style="color:#c2410c;">${esc(item.part)}</strong><div style="font-size:11.5px;color:#64748b;margin-top:2px;">${esc(item.keterangan)}</div></td>
-                  <td>${esc(item.tindakan)}</td>
-                  <td>${esc(item.teknisi)}</td>
-                  <td style="white-space:nowrap;"><span class="detail-link">Laporan ›</span></td>
+              ${barisTabel.map(b => `
+                <tr>
+                  <td class="col-tahun">${b.thn}</td>
+                  <td>${formatRupiah(b.aic, 2)}</td>
+                  <td class="${b.batasMmel === 0 ? "col-mmel-zero" : "col-mmel"}">${b.batasMmel === 0 ? "0" : formatRupiah(b.batasMmel, 2)}</td>
+                  <td class="col-maint">${formatRupiah(b.estMaint, 2)}</td>
                 </tr>
               `).join("")}
             </tbody>
           </table>
+        </div>
+
+        <div class="replace-price-box">
+          <div class="replace-price-label">Perkiraan Harga Pengganti (Tahun ke-${usiaTeknis}):</div>
+          <div class="replace-price-val">Rp ${formatRupiah(sumAic, 2)}</div>
+        </div>
+      `;
+    }
+
+    function renderTabInfoTeknis() {
+      const a = stateAlat;
+      const infoVal = (a.informasi && a.informasi !== "-") ? a.informasi : "-";
+      return `
+        <div class="section-bar">Spesifikasi & Info Tambahan</div>
+        <div class="kv-list" style="margin-bottom:0;">
+          <div class="kv-item">
+            <div class="kv-k">Info Teknis</div>
+            <div class="kv-colon">:</div>
+            <div class="kv-v info-teknis-box">${esc(infoVal)}</div>
+          </div>
         </div>
       `;
     }
@@ -1601,7 +1427,7 @@
                   <div class="rekam-content">
                     <div class="rekam-top">
                       <span class="rekam-date">📅 ${esc(formatTanggalIndo(item.tanggal, true))}</span>
-                      <span class="badge ${kelasStatus(item.status)}">${esc(item.status)}</span>
+                      <span class="badge ${kelasStatusBadge(item.status)}">${esc(item.status)}</span>
                     </div>
                     <div class="rekam-action" style="color:${kat.color};">${esc(item.tindakan)}</div>
                     <div class="rekam-desc">${esc(item.keterangan)}</div>
@@ -1611,7 +1437,7 @@
                     </div>
                     <div class="rekam-footer">
                       <span>Oleh: ${esc(item.teknisi)}</span>
-                      <span class="detail-link">Lihat Laporan ›</span>
+                      <span class="detail-link">Lihat Pratinjau ›</span>
                     </div>
                   </div>
                 </div>
@@ -1633,38 +1459,42 @@
       if (a.link_foto1) stateFotos.push({ label: "Foto 1", url: a.link_foto1 });
       if (a.link_foto2) stateFotos.push({ label: "Foto 2", url: a.link_foto2 });
 
-      document.title = `${a.nama_alat} (ID: ${a.id_alat}) • SITRA-MEDIS`;
+      const judulAlatMerk = (a.merk && a.merk !== "-") ? `${a.nama_alat} (${a.merk})` : a.nama_alat;
+      document.title = `${judulAlatMerk} • SITRA-MEDIS`;
 
-      const jmlDok = daftarDokumen().length;
-      const jmlPart = daftarSparepart().length;
+      const linkQr = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(a.id_alat)}`;
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=${encodeURIComponent(linkQr)}`;
+      const lastChecked = (a.tgl_pelihara && a.tgl_pelihara !== "-")
+        ? formatTanggalDash(a.tgl_pelihara)
+        : (stateRekam.length > 0 ? formatTanggalDash(stateRekam[0].tanggal) : "-");
 
       const tabs = [
         { id: "data", label: "Data Alat", count: null },
-        { id: "pm", label: "PM & Kalibrasi", count: null },
-        { id: "admin", label: "Administrasi", count: null },
-        { id: "dokumen", label: "Dokumen", count: jmlDok },
-        { id: "sparepart", label: "Suku Cadang", count: jmlPart },
+        { id: "ipm", label: "IPM & Kalibrasi", count: null },
+        { id: "pembelian", label: "Data Pembelian", count: null },
+        { id: "evaluasi", label: "Evaluasi Aset", count: null },
+        { id: "info", label: "Info Teknis", count: null },
         { id: "riwayat", label: "Riwayat", count: stateRekam.length }
       ];
 
       let isiPanel = "";
       if (tabAktif === "data") isiPanel = renderTabDataAlat();
-      else if (tabAktif === "pm") isiPanel = renderTabPmKalibrasi();
-      else if (tabAktif === "admin") isiPanel = renderTabAdministrasi();
-      else if (tabAktif === "dokumen") isiPanel = renderTabDokumen();
-      else if (tabAktif === "sparepart") isiPanel = renderTabSparepart();
+      else if (tabAktif === "ipm") isiPanel = renderTabIpmKalibrasi();
+      else if (tabAktif === "pembelian") isiPanel = renderTabPembelian();
+      else if (tabAktif === "evaluasi") isiPanel = renderTabEvaluasiAset();
+      else if (tabAktif === "info") isiPanel = renderTabInfoTeknis();
       else isiPanel = renderTabRiwayat();
 
       document.getElementById("app").innerHTML = `
         <div class="breadcrumb-bar">
           <div class="crumb-trail">
             <a class="crumb-link" href="./">Beranda</a>
-            <span class="crumb-sep">/</span>
+            <span>/</span>
             <span>Inventaris</span>
-            <span class="crumb-sep">/</span>
+            <span>/</span>
             <span class="crumb-current">${esc(a.nama_alat)}</span>
           </div>
-          <span class="crumb-id-badge">ID: #${esc(a.id_alat)} • ${esc(a.ruangan)}</span>
+          <span style="font-weight:700;color:var(--primary);">ID ${esc(a.id_alat)} • ${esc(a.ruangan)}</span>
         </div>
 
         <section class="portal-shell">
@@ -1679,9 +1509,44 @@
             </div>
           </div>
 
-          <div class="tab-panel">
-            ${isiPanel}
+          <div class="identity-header">
+            <div class="id-left">
+              <div class="qr-frame" onclick="bukaZoomQr()" title="Perbesar QR Code">
+                <div class="qr-frame-top">SITRA-MEDIS</div>
+                <img src="${esc(qrSrc)}" alt="QR ID ${esc(a.id_alat)}" />
+                <div class="qr-frame-id">ID ${esc(a.id_alat)}</div>
+              </div>
+              <div class="id-info">
+                <h1 class="id-title">${esc(judulAlatMerk)}</h1>
+                ${a.tipe && a.tipe !== "-" ? `<div class="id-line">${esc(a.tipe)}</div>` : ""}
+                <div class="id-line">SN: ${esc(a.sn)}</div>
+                <div class="id-line">No. Inv: ${esc(a.no_inventaris)}</div>
+                <div class="id-line">${esc(a.ruangan)}</div>
+                <div class="id-last-checked">Last Checked: ${esc(lastChecked)}</div>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button class="qa-btn ${tabAktif === "riwayat" ? "active-qa" : ""}" onclick="pilihTab('riwayat')">
+                <div class="qa-icon-box">📋</div>
+                <span class="qa-label">Riwayat</span>
+              </button>
+              <button class="qa-btn" onclick="bukaPopupSop()">
+                <div class="qa-icon-box">📄</div>
+                <span class="qa-label">SOP</span>
+              </button>
+              <button class="qa-btn" onclick="bukaPopupKalibrasi()">
+                <div class="qa-icon-box">📜</div>
+                <span class="qa-label">Kalibrasi</span>
+              </button>
+              <button class="qa-btn" onclick="bukaPopupBerkas()">
+                <div class="qa-icon-box">📎</div>
+                <span class="qa-label">Berkas</span>
+              </button>
+            </div>
           </div>
+
+          <div class="tab-panel">${isiPanel}</div>
         </section>
       `;
     }
@@ -1690,9 +1555,9 @@
       if (!nilai) return { teks: "-", warna: "#64748b" };
       const num = parseFloat(String(nilai).replace(",", "."));
       if (isNaN(num)) return { teks: "-", warna: "#64748b" };
-      if (jenis === "bumi") return num < 0.5 ? { teks: "✓ Aman (< 0,5 Ω)", warna: "#15803d" } : { teks: "⚠ Di Luar Standar", warna: "#b91c1c" };
-      if (jenis === "bocor") return num < 300 ? { teks: "✓ Aman (< 300 µA)", warna: "#15803d" } : { teks: "⚠ Di Luar Standar", warna: "#b91c1c" };
-      if (jenis === "volt") return (num >= 198 && num <= 242) ? { teks: "✓ Aman (220V±10%)", warna: "#15803d" } : { teks: "⚠ Di Luar Standar", warna: "#b91c1c" };
+      if (jenis === "bumi") return num < 0.5 ? { teks: "✓ Aman (< 0,5 Ω)", warna: "#15803d" } : { teks: "⚠ Di Luar Standar", warna: "#c62828" };
+      if (jenis === "bocor") return num < 300 ? { teks: "✓ Aman (< 300 µA)", warna: "#15803d" } : { teks: "⚠ Di Luar Standar", warna: "#c62828" };
+      if (jenis === "volt") return (num >= 198 && num <= 242) ? { teks: "✓ Aman (220V±10%)", warna: "#15803d" } : { teks: "⚠ Di Luar Standar", warna: "#c62828" };
       return { teks: "-", warna: "#64748b" };
     }
 
@@ -1751,7 +1616,7 @@
             <tbody>
               ${ceklisList.map(([nm, val]) => {
                 const v = val || "-";
-                const wrn = v.toLowerCase() === "baik" ? "#15803d" : (v.toLowerCase() === "tidak baik" ? "#b91c1c" : "#64748b");
+                const wrn = v.toLowerCase() === "baik" ? "#15803d" : (v.toLowerCase() === "tidak baik" ? "#c62828" : "#64748b");
                 return `<tr><td class="key-col" style="width:65%;">${nm}</td><td style="color:${wrn};font-weight:800;">${esc(v)}</td></tr>`;
               }).join("")}
             </tbody>
@@ -1775,7 +1640,7 @@
           bagianDok = `
             <div class="sec-bar" style="background:${kat.color};">${hurufDok}. DOKUMENTASI LAMPIRAN</div>
             <div style="border:1px solid #cbd5e1;padding:12px;text-align:center;">
-              <a class="btn-open" style="background:#dc2626;display:inline-block;" href="${esc(item.link_file)}" target="_blank" rel="noopener">📄 Buka Dokumen Lampiran PDF</a>
+              <a class="btn-open" style="background:#dc2626;display:inline-block;" href="${esc(item.link_file)}" target="_blank" rel="noopener">📄 Buka Lampiran PDF</a>
             </div>
           `;
         } else {
@@ -1797,9 +1662,9 @@
         ? `<tr><td class="key-col">${kat.external ? "Pihak External" : "Mengetahui"}</td><td>${esc([item.nama_mengetahui, item.jabatan_mengetahui].filter(Boolean).join(" — "))}</td></tr>`
         : "";
 
-      document.getElementById("modalTitle").textContent = `Laporan ${kat.label}`;
+      document.getElementById("modalTitle").textContent = `Pratinjau Laporan ${kat.label}`;
       document.getElementById("modalBody").innerHTML = `
-        <div class="paper" id="modal-paper-print">
+        <div class="paper">
           <div class="kop">
             <div class="kop-1">PEMERINTAH KABUPATEN PENAJAM PASER UTARA</div>
             <div class="kop-2">RUMAH SAKIT UMUM DAERAH SEPAKU</div>
@@ -1841,10 +1706,6 @@
 
           ${bagianInspeksi}
           ${bagianDok}
-
-          <div style="text-align:center;font-size:10.5px;color:#94a3b8;margin-top:14px;">
-            Dokumen Digital SITRA-MEDIS RSUD Sepaku • Mode Tampilan Publik
-          </div>
         </div>
       `;
 
@@ -1856,7 +1717,7 @@
     }
 
     async function muatDataAlat(idAlat) {
-      const kunciLokal = "SITRA_PUB_" + idAlat;
+      const kunciLokal = "SITRA_PUB_V3_" + idAlat;
       let sudahTampilDariCache = false;
 
       try {
@@ -1866,6 +1727,8 @@
           if (parsed && parsed.alat) {
             stateAlat = parsed.alat;
             stateRekam = Array.isArray(parsed.rekam_medis) ? parsed.rekam_medis : [];
+            stateKalibrasi = Array.isArray(parsed.kalibrasi) ? parsed.kalibrasi : [];
+            stateBerkas = Array.isArray(parsed.berkas) ? parsed.berkas : [];
             stateRekam.sort((a, b) => parseTimestamp(b.tanggal) - parseTimestamp(a.tanggal));
             renderApp();
             sudahTampilDariCache = true;
@@ -1882,9 +1745,16 @@
         if (json.status === "sukses" && json.alat) {
           stateAlat = json.alat;
           stateRekam = Array.isArray(json.rekam_medis) ? json.rekam_medis : [];
+          stateKalibrasi = Array.isArray(json.kalibrasi) ? json.kalibrasi : [];
+          stateBerkas = Array.isArray(json.berkas) ? json.berkas : [];
           stateRekam.sort((a, b) => parseTimestamp(b.tanggal) - parseTimestamp(a.tanggal));
           try {
-            localStorage.setItem(kunciLokal, JSON.stringify({ alat: stateAlat, rekam_medis: stateRekam }));
+            localStorage.setItem(kunciLokal, JSON.stringify({
+              alat: stateAlat,
+              rekam_medis: stateRekam,
+              kalibrasi: stateKalibrasi,
+              berkas: stateBerkas
+            }));
           } catch (_) {}
           renderApp();
         } else if (!sudahTampilDariCache) {
