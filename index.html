@@ -756,14 +756,15 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      text-decoration: none;
     }
-    .item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .item-thumb-pdf {
       width: 100%;
       height: 100%;
       background: var(--red-dark);
       color: #fff;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       display: flex;
       flex-direction: column;
@@ -773,7 +774,7 @@
     }
     .item-main { flex: 1; min-width: 0; }
     .item-date { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
-    .item-title { font-size: 13.5px; font-weight: 700; color: var(--text-main); margin-bottom: 3px; }
+    .item-title { font-size: 13.5px; font-weight: 700; color: var(--text-main); margin-bottom: 3px; word-break: break-word; }
     .item-desc { font-size: 12.5px; color: #475569; margin-bottom: 6px; word-break: break-word; }
     .item-meta-box {
       background: #F8FAFC;
@@ -785,6 +786,20 @@
       line-height: 1.5;
     }
     .item-footer { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+    .btn-open-doc {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-open-doc:hover { background: #BBDEFB; }
 
     .exp-box {
       display: flex;
@@ -896,7 +911,7 @@
       <div style="font-size:12.5px;color:#64748B;margin-top:4px;">Mohon tunggu sebentar</div>
     </div>
 
-    <!-- LANDING / SEARCH VIEW (SAAT TIDAK ADA ?id= ATAU TIDAK DITEMUKAN) -->
+    <!-- LANDING / SEARCH VIEW -->
     <div id="view-search" class="center-card hidden">
       <div style="width:54px;height:54px;border-radius:16px;background:#E3F2FD;color:#0D47A1;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1117,13 +1132,14 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwNF8_mfk0NLjkGshsmZZeT0Hym7s8WL7oJR73x4HyYKzKdAPMjJcs9_-7qgplNyqA3/exec";
-    const CACHE_PREFIX = "SITRA_PUBLIK_V2_";
+    const CACHE_PREFIX = "SITRA_PUBLIK_V3_";
 
     let stateAlat = null;
     let stateRekam = [];
     let stateKalibrasi = [];
     let stateBerkas = [];
     let activeFullUrl = "";
+    let activeFallbackUrl = "";
 
     const $ = (id) => document.getElementById(id);
 
@@ -1140,7 +1156,19 @@
     function strVal(v, fallback = "-") {
       if (v === null || v === undefined) return fallback;
       const s = String(v).trim();
-      return (!s || s.toLowerCase() === "null") ? fallback : s;
+      return (!s || s.toLowerCase() === "null" || s.toLowerCase() === "undefined") ? fallback : s;
+    }
+
+    // Ambil nilai pertama yang terisi (bukan kosong / bukan "-") dari daftar kemungkinan key API
+    function ambilField(obj, keys, fallback = "-") {
+      if (!obj || typeof obj !== "object") return fallback;
+      for (const k of keys) {
+        if (Object.prototype.hasOwnProperty.call(obj, k)) {
+          const val = strVal(obj[k], "");
+          if (val !== "" && val !== "-") return val;
+        }
+      }
+      return fallback;
     }
 
     function getDriveId(rawUrl) {
@@ -1153,18 +1181,25 @@
 
     function getPhotoUrls(rawUrl) {
       const idDrive = getDriveId(rawUrl);
-      if (!idDrive) return { thumb: "", full: "" };
+      if (!idDrive) return { thumb: "", full: "", fallbackFull: "" };
       return {
-        thumb: `https://drive.google.com/thumbnail?id=${idDrive}&sz=w600`,
-        full: `https://drive.google.com/uc?export=view&id=${idDrive}`,
+        thumb: `https://drive.google.com/thumbnail?id=${idDrive}&sz=w800`,
+        full: `https://drive.google.com/thumbnail?id=${idDrive}&sz=w1600`,
         fallbackFull: `https://lh3.googleusercontent.com/d/${idDrive}=s1600`
       };
+    }
+
+    function normUrl(u) {
+      const s = strVal(u, "");
+      if (!s || s === "-") return "";
+      return /^https?:\/\//i.test(s) ? s : `https://${s}`;
     }
 
     // ===== FORMAT TANGGAL PERSIS DETAILACTIVITY (dd-MM-yyyy) =====
     function formatTanggal(tglMentah) {
       const s = strVal(tglMentah, "");
       if (!s || s === "-") return "-";
+      if (/^\d{4}$/.test(s)) return s; // Jika hanya 4 digit tahun (mis. "2023")
       try {
         if (s.includes("T")) {
           const d = new Date(s);
@@ -1228,6 +1263,13 @@
       return dt;
     }
 
+    function extractTahun4Digit(val) {
+      const s = strVal(val, "");
+      if (!s || s === "-") return null;
+      const m = s.match(/\b(19\d{2}|20\d{2})\b/);
+      return m ? parseInt(m[1], 10) : null;
+    }
+
     function hitungSelisihWaktu(tglAwal, tglAkhir) {
       let y = tglAkhir.getFullYear() - tglAwal.getFullYear();
       let m = tglAkhir.getMonth() - tglAwal.getMonth();
@@ -1245,6 +1287,7 @@
     }
 
     function parseHargaAngka(rawInput) {
+      if (typeof rawInput === "number" && !isNaN(rawInput)) return rawInput;
       let raw = strVal(rawInput, "").replace(/Rp\.?/gi, "").trim();
       if (!raw || raw === "-") return 0;
       if (/e/i.test(raw)) {
@@ -1309,6 +1352,7 @@
 
       function renderThumb(imgEl, phEl, urls, label) {
         if (urls.thumb) {
+          imgEl.dataset.fb = "";
           imgEl.src = urls.thumb;
           imgEl.onerror = () => {
             if (imgEl.dataset.fb !== "1") {
@@ -1336,7 +1380,8 @@
         const target = isF1 ? f1 : f2;
         $("thumb-1").classList.toggle("active", isF1);
         $("thumb-2").classList.toggle("active", !isF1);
-        activeFullUrl = target.full || target.fallbackFull || "";
+        activeFullUrl = target.full || "";
+        activeFallbackUrl = target.fallbackFull || "";
 
         if (target.thumb) {
           mainImg.dataset.fb = "";
@@ -1366,7 +1411,7 @@
       $("thumb-1").onclick = () => setBig(true);
       $("thumb-2").onclick = () => setBig(false);
       $("main-photo-box").onclick = () => {
-        if (activeFullUrl) bukaLightbox(activeFullUrl);
+        if (activeFullUrl) bukaLightbox(activeFullUrl, activeFallbackUrl);
       };
 
       setBig(true);
@@ -1394,11 +1439,9 @@
     }
 
     // ===== RENDER LCC TAB 4 (100% SAMA DENGAN DETAILACTIVITY) =====
-    function renderLCC(hargaMentah, tahunMentah, usiaTeknisRaw) {
+    function renderLCC(hargaMentah, tglBeliMentah, tahunMentah, usiaTeknisRaw) {
       const hargaBeli = parseHargaAngka(hargaMentah);
-      const tglTahun = formatTanggal(tahunMentah);
-      const matchYear = tglTahun.match(/(\d{4})$/);
-      const extractedYear = matchYear ? parseInt(matchYear[1], 10) : null;
+      const extractedYear = extractTahun4Digit(tahunMentah) || extractTahun4Digit(formatTanggal(tglBeliMentah));
 
       const wadahTabel = $("wadah-lcc-tabel");
 
@@ -1479,20 +1522,24 @@
       stateKalibrasi = Array.isArray(payload.kalibrasi) ? payload.kalibrasi : [];
       stateBerkas = Array.isArray(payload.berkas) ? payload.berkas : [];
 
-      const idAlat = strVal(alat.id_alat, idFallback);
-      const nama = strVal(alat.nama_alat);
-      const merk = strVal(alat.merk);
-      const tipe = strVal(alat.tipe);
-      const sn = strVal(alat.sn);
-      const noInv = strVal(alat.no_inventaris);
-      const ruangan = strVal(alat.ruangan);
-      const kondisi = strVal(alat.kondisi);
-      const resiko = strVal(alat.resiko);
-      const statusAlat = strVal(alat.status_alat);
-      const tglPlh = formatTanggal(alat.tgl_pelihara);
-      const jadwalLanjut = formatTanggal(alat.jadwal_selanjutnya || alat.jadwal_lanjut);
-      const tglKlb = formatTanggal(alat.tgl_kalibrasi);
-      const tahunBeli = formatTanggal(alat.tahun);
+      const idAlat = ambilField(alat, ["id_alat", "id"], idFallback);
+      const nama = ambilField(alat, ["nama_alat", "nama"]);
+      const merk = ambilField(alat, ["merk", "merek"]);
+      const tipe = ambilField(alat, ["tipe", "type"]);
+      const sn = ambilField(alat, ["sn", "serial_number"]);
+      const noInv = ambilField(alat, ["no_inventaris", "no_inv"]);
+      const ruangan = ambilField(alat, ["ruangan", "lokasi"]);
+      const kondisi = ambilField(alat, ["kondisi"]);
+      const resiko = ambilField(alat, ["resiko", "risiko"]);
+      const statusAlat = ambilField(alat, ["status_alat", "status"]);
+
+      const tglPlh = formatTanggal(ambilField(alat, ["tgl_pelihara", "tanggal_pelihara"], ""));
+      const jadwalLanjut = formatTanggal(ambilField(alat, ["jadwal_lanjut", "jadwal_selanjutnya"], ""));
+      const tglKlb = formatTanggal(ambilField(alat, ["tgl_kalibrasi", "exp_kalibrasi"], ""));
+
+      const tglBeliRaw = ambilField(alat, ["tgl_beli", "tahun_beli", "tahun"], "");
+      const tahunOnlyRaw = ambilField(alat, ["tahun", "tgl_beli"], "");
+      const tahunBeliTampil = formatTanggal(tglBeliRaw);
 
       document.title = `${nama} (ID ${idAlat}) • SITRA-MEDIS`;
 
@@ -1528,24 +1575,24 @@
 
       // 4. Quick Action Counters
       $("count-rekam").textContent = `${stateRekam.length} data`;
-      const sop1Ok = strVal(alat.link_sop, "") !== "" && strVal(alat.link_sop, "") !== "-";
-      const sop2Ok = strVal(alat.sop_pemeliharaan, "") !== "" && strVal(alat.sop_pemeliharaan, "") !== "-";
+      const sop1Ok = ambilField(alat, ["link_sop", "sop_penggunaan"], "") !== "";
+      const sop2Ok = ambilField(alat, ["sop_pemeliharaan", "link_sop_pemeliharaan"], "") !== "";
       const jmlSop = (sop1Ok ? 1 : 0) + (sop2Ok ? 1 : 0);
       $("count-sop").textContent = jmlSop > 0 ? `${jmlSop} tersedia` : "Belum ada";
       $("count-kalibrasi").textContent = `${stateKalibrasi.length} data`;
       $("count-berkas").textContent = `${stateBerkas.length} file`;
 
       // 5. TAB 1: DATA ALAT
-      const ket = strVal(alat.keterangan, "Standby");
+      const ket = ambilField(alat, ["keterangan", "ket"], "Standby");
       const ketClass =
         ket.toLowerCase() === "digunakan" ? "ket-digunakan" :
         ket.toLowerCase() === "standby" ? "ket-standby" :
         ket.toLowerCase() === "dalam perbaikan" ? "ket-perbaikan" : "ket-lain";
 
-      const dayaClean = strVal(alat.daya, "").replace(/va/gi, "").trim();
+      const dayaClean = ambilField(alat, ["daya", "daya_listrik"], "").replace(/va/gi, "").trim();
       const dayaFinal = (dayaClean && dayaClean !== "-") ? `${dayaClean} VA` : "-";
-      const kepemilikan = strVal(alat.kepemilikan);
-      const klasifikasi = strVal(alat.klasifikasi);
+      const kepemilikan = ambilField(alat, ["kepemilikan", "kepemilikan_alat"]);
+      const klasifikasi = ambilField(alat, ["klasifikasi", "klasifikasi_alat"]);
 
       $("wadah-info-utama").innerHTML = [
         buatRowHTML("Keterangan", `<span class="badge-ket ${ketClass}">${esc(ket)}</span>`, "", 0),
@@ -1554,7 +1601,7 @@
         buatRowHTML("Klasifikasi Alat", `<span style="font-weight:700;color:#00695C">${esc(klasifikasi)}</span>`, "", 3)
       ].join("");
 
-      // 6. TAB 2: IPM & KALIBRASI
+      // 6. TAB 2: IPM & KALIBRASI (SUDAH DISINKRONKAN DENGAN KEY API_PUBLIK_SITRAMEDIS)
       const hariIni = new Date();
       hariIni.setHours(0, 0, 0, 0);
 
@@ -1568,17 +1615,23 @@
         nextPmWarn = `<div class="data-warn">*PM sudah lewat ${esc(teksW)}, silakan lakukan PM.</div>`;
       }
 
-      const freqClean = strVal(alat.frekuensi, "").replace(/bulan/gi, "").trim();
+      const freqClean = ambilField(alat, ["frekuensi", "interval"], "").replace(/bulan/gi, "").trim();
       const freqFinal = (freqClean && freqClean !== "-") ? `${freqClean} Bulan` : "-";
 
+      const rekamTerbaru = stateRekam.length > 0 ? stateRekam[0] : null;
+      const teknisiVal = ambilField(alat, ["teknisi", "teknisi_pj"], ambilField(rekamTerbaru, ["teknisi"]));
+      const lastServiceVal = ambilField(alat, ["tindakan_terakhir", "tindakan", "last_service"], ambilField(rekamTerbaru, ["tindakan"]));
+      const sparePartVal = ambilField(alat, ["sparepart_terakhir", "suku_cadang", "sparepart", "part"], ambilField(rekamTerbaru, ["part", "sparepart", "suku_cadang"]));
+      const uraianVal = ambilField(alat, ["uraian_terakhir", "uraian", "uraian_pekerjaan"], ambilField(rekamTerbaru, ["keterangan", "uraian"]));
+
       $("wadah-pemeliharaan").innerHTML = [
-        buatRowHTML("Elektromedis", esc(strVal(alat.teknisi)), "", 0),
+        buatRowHTML("Elektromedis", esc(teknisiVal), "", 0),
         buatRowHTML("Last Maintenance", esc(tglPlh), "", 1),
         buatRowHTML("Next Maintenance", nextPmHtml, nextPmWarn, 2),
         buatRowHTML("Interval Maintenance", esc(freqFinal), "", 3),
-        buatRowHTML("Last Service", esc(strVal(alat.tindakan)), "", 4),
-        buatRowHTML("Spare Part", esc(strVal(alat.suku_cadang)), "", 5),
-        buatRowHTML("Uraian Pkj.", esc(strVal(alat.uraian)), "", 6)
+        buatRowHTML("Last Service", esc(lastServiceVal), "", 4),
+        buatRowHTML("Spare Part", esc(sparePartVal), "", 5),
+        buatRowHTML("Uraian Pkj.", esc(uraianVal).replace(/\n/g, "<br>"), "", 6)
       ].join("");
 
       let lastKlbStr = "-";
@@ -1616,15 +1669,21 @@
       $("teks-harga-besar").textContent = hargaAngka > 0 ? formatRupiahBersih(hargaAngka, "Rp. ") : strVal(alat.harga);
 
       let umurHint = "";
-      const dtBeli = parseDDMMYYYY(tahunBeli);
+      const dtBeli = parseDDMMYYYY(tahunBeliTampil);
       if (dtBeli && dtBeli <= hariIni) {
         const s = hitungSelisihWaktu(dtBeli, hariIni);
         let teksU = `${s.y > 0 ? s.y + " tahun " : ""}${s.m > 0 ? s.m + " bulan" : ""}`.trim();
         if (s.y === 0 && s.m === 0) teksU = "Alat Baru";
         umurHint = `<div class="data-hint">*Umur alat: ${esc(teksU)}</div>`;
+      } else {
+        const yrOnly = extractTahun4Digit(tahunOnlyRaw);
+        if (yrOnly && yrOnly <= hariIni.getFullYear()) {
+          const selTahun = hariIni.getFullYear() - yrOnly;
+          umurHint = `<div class="data-hint">*Umur alat: ${selTahun === 0 ? "Alat Baru" : selTahun + " tahun"}</div>`;
+        }
       }
 
-      const kontakRaw = strVal(alat.kontak_vendor);
+      const kontakRaw = ambilField(alat, ["kontak_vendor", "kontak"]);
       let kontakHtml = esc(kontakRaw);
       let kontakHint = "";
       if (kontakRaw !== "-") {
@@ -1637,18 +1696,18 @@
       }
 
       $("wadah-pembelian").innerHTML = [
-        buatRowHTML("Tahun Beli", esc(tahunBeli), umurHint, 0),
-        buatRowHTML("Sumber Dana", esc(strVal(alat.sumber_dana)), "", 1),
-        buatRowHTML("Asal Produk", esc(strVal(alat.asal_produk)), "", 2),
-        buatRowHTML("Distributor", esc(strVal(alat.distributor)), "", 3),
+        buatRowHTML("Tahun Beli", esc(tahunBeliTampil), umurHint, 0),
+        buatRowHTML("Sumber Dana", esc(ambilField(alat, ["sumber_dana", "sumber"])), "", 1),
+        buatRowHTML("Asal Produk", esc(ambilField(alat, ["asal_produk", "asal"])), "", 2),
+        buatRowHTML("Distributor", esc(ambilField(alat, ["distributor"])), "", 3),
         buatRowHTML("Kontak Vendor", kontakHtml, kontakHint, 4)
       ].join("");
 
       // 8. TAB 4: ADMINISTRASI (LCC)
-      renderLCC(alat.harga, alat.tahun, alat.usia_teknis);
+      renderLCC(alat.harga, tglBeliRaw, tahunOnlyRaw, alat.usia_teknis);
 
       // 9. TAB 5: INFO TEKNIS
-      const infoTeknis = strVal(alat.info_teknis || alat.informasi);
+      const infoTeknis = ambilField(alat, ["informasi", "info_teknis", "info"]);
       $("wadah-tambahan").innerHTML = buatRowHTML("Info Teknis", esc(infoTeknis).replace(/\n/g, "<br>"), "", 0);
 
       $("view-loading").classList.add("hidden");
@@ -1676,9 +1735,16 @@
     };
 
     // ===== LIGHTBOX =====
-    function bukaLightbox(url) {
+    function bukaLightbox(url, fallbackUrl = "") {
       const img = $("lightbox-img");
       img.classList.remove("zoomed");
+      img.dataset.fb = "";
+      img.onerror = () => {
+        if (fallbackUrl && img.dataset.fb !== "1") {
+          img.dataset.fb = "1";
+          img.src = fallbackUrl;
+        }
+      };
       img.src = url;
       $("lightbox").classList.add("open");
       document.body.style.overflow = "hidden";
@@ -1706,26 +1772,35 @@
       return "#0D47A1";
     }
 
-    function renderThumbLampiran(linkFile, tipeFile) {
-      const link = strVal(linkFile, "");
+    function renderThumbLampiran(linkFile, tipeFile, bukaLangsungSebagaiDokumen = false) {
+      const link = normUrl(linkFile);
       const tipe = strVal(tipeFile, "");
       const idDrv = getDriveId(link);
       const isPdf = tipe.toLowerCase().includes("pdf") || link.toLowerCase().includes(".pdf");
-      if (!idDrv && !link) {
+
+      if (!link) {
         return `<div class="item-thumb" style="cursor:default;color:#94A3B8;">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         </div>`;
       }
-      if (isPdf) {
-        return `<a class="item-thumb" href="${esc(link)}" target="_blank" rel="noopener" style="text-decoration:none;">
+
+      if (bukaLangsungSebagaiDokumen || isPdf) {
+        if (idDrv && !isPdf) {
+          const thumbDrv = `https://drive.google.com/thumbnail?id=${idDrv}&sz=w200`;
+          return `<a class="item-thumb" href="${esc(link)}" target="_blank" rel="noopener">
+            <img src="${esc(thumbDrv)}" alt="Dokumen" loading="lazy" onerror="this.outerHTML='<div class=\\'item-thumb-pdf\\'><span>FILE</span></div>'" />
+          </a>`;
+        }
+        return `<a class="item-thumb" href="${esc(link)}" target="_blank" rel="noopener">
           <div class="item-thumb-pdf">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            <span>PDF</span>
+            <span>${isPdf ? "PDF" : "FILE"}</span>
           </div>
         </a>`;
       }
+
       const urls = getPhotoUrls(link);
-      return `<div class="item-thumb" onclick="bukaLightbox('${esc(urls.full || link)}')">
+      return `<div class="item-thumb" onclick="bukaLightbox('${esc(urls.full || link)}','${esc(urls.fallbackFull || "")}')">
         <img src="${esc(urls.thumb || link)}" alt="Lampiran" loading="lazy" />
       </div>`;
     }
@@ -1735,21 +1810,22 @@
       const html = stateRekam.length === 0
         ? `<div class="empty-state">Belum ada riwayat rekam medis untuk alat ini.</div>`
         : stateRekam.map((r) => {
-            const tindakan = strVal(r.tindakan);
+            const tindakan = ambilField(r, ["tindakan"]);
             const aksen = warnaTindakan(tindakan);
-            const tgl = formatTanggalIndo(r.tanggal, true);
-            const ket = strVal(r.keterangan);
-            const kond = strVal(r.kondisi);
-            const stat = strVal(r.status);
-            const part = strVal(r.part || r.sparepart);
-            const teknisi = strVal(r.teknisi);
+            const tgl = formatTanggalIndo(ambilField(r, ["tanggal"], ""), true);
+            const ket = ambilField(r, ["keterangan", "uraian"]);
+            const kond = ambilField(r, ["kondisi"]);
+            const stat = ambilField(r, ["status"]);
+            const part = ambilField(r, ["part", "sparepart", "suku_cadang"]);
+            const teknisi = ambilField(r, ["teknisi"]);
+            const linkLampiran = ambilField(r, ["link_file", "link"], "");
             const wrnKond = kond.toLowerCase() === "baik" ? "#2E7D32" : (kond.toLowerCase().includes("ringan") ? "#E65100" : "#C62828");
             const wrnStat = stat.toLowerCase() === "laik pakai" ? "#2E7D32" : (stat.toLowerCase().includes("catatan") ? "#E65100" : "#C62828");
             return `
               <div class="item-card">
                 <div class="item-accent" style="background:${aksen}"></div>
                 <div class="item-content">
-                  ${renderThumbLampiran(r.link_file, r.tipe_file)}
+                  ${renderThumbLampiran(linkLampiran, r.tipe_file, false)}
                   <div class="item-main">
                     <div class="item-date">${esc(tgl)}</div>
                     <div class="item-title" style="color:${aksen}">${esc(tindakan)}</div>
@@ -1765,16 +1841,15 @@
               </div>`;
           }).join("");
 
-      bukaSheet("Riwayat Rekam Medis", `${strVal(stateAlat.nama_alat)} • ${stateRekam.length} catatan`, html);
+      bukaSheet("Riwayat Rekam Medis", `${ambilField(stateAlat, ["nama_alat"])} • ${stateRekam.length} catatan`, html);
     };
 
     $("btn-lihat-sop").onclick = () => {
       if (!stateAlat) return;
-      const sop1 = strVal(stateAlat.link_sop, "");
-      const sop2 = strVal(stateAlat.sop_pemeliharaan, "");
-      const ok1 = sop1 !== "" && sop1 !== "-";
-      const ok2 = sop2 !== "" && sop2 !== "-";
-      const normUrl = (u) => /^https?:\/\//i.test(u) ? u : `https://${u}`;
+      const sop1 = ambilField(stateAlat, ["link_sop", "sop_penggunaan"], "");
+      const sop2 = ambilField(stateAlat, ["sop_pemeliharaan", "link_sop_pemeliharaan"], "");
+      const ok1 = sop1 !== "";
+      const ok2 = sop2 !== "";
 
       const card1 = ok1
         ? `<a class="sop-card ready-blue" href="${esc(normUrl(sop1))}" target="_blank" rel="noopener">
@@ -1826,16 +1901,21 @@
       const html = stateKalibrasi.length === 0
         ? `<div class="empty-state">Belum ada sertifikat kalibrasi untuk alat ini.</div>`
         : stateKalibrasi.map((k) => {
-            const tgl = formatTanggalIndo(k.tanggal);
-            const exp = formatTanggalIndo(k.expired);
-            const ket = strVal(k.keterangan);
+            const tgl = formatTanggalIndo(ambilField(k, ["tanggal"], ""));
+            const exp = formatTanggalIndo(ambilField(k, ["exp", "expired", "tgl_expired"], ""));
+            const judul = ambilField(k, ["judul", "keterangan"], "Sertifikat Kalibrasi");
+            const ket = ambilField(k, ["keterangan"], "");
+            const status = ambilField(k, ["status"], "");
+            const linkDoc = normUrl(ambilField(k, ["link", "link_file"], ""));
             return `
               <div class="item-card">
+                <div class="item-accent" style="background:#00695C"></div>
                 <div class="item-content">
-                  ${renderThumbLampiran(k.link_file, k.tipe_file)}
+                  ${renderThumbLampiran(linkDoc, k.tipe_file, true)}
                   <div class="item-main">
-                    <div class="item-date">Diunggah: ${esc(tgl)}</div>
-                    <div class="item-title">${esc(ket)}</div>
+                    <div class="item-date">Diunggah: ${esc(tgl)}${status ? " • " + esc(status) : ""}</div>
+                    <div class="item-title">${esc(judul)}</div>
+                    ${(ket && ket !== judul) ? `<div class="item-desc">${esc(ket)}</div>` : ""}
                     <div class="exp-box">
                       <div class="exp-icon">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1850,12 +1930,13 @@
                         <div class="exp-val">${esc(exp)}</div>
                       </div>
                     </div>
+                    ${linkDoc ? `<a class="btn-open-doc" href="${esc(linkDoc)}" target="_blank" rel="noopener">Buka Sertifikat</a>` : ""}
                   </div>
                 </div>
               </div>`;
           }).join("");
 
-      bukaSheet("Sertifikat Kalibrasi", `${strVal(stateAlat.nama_alat)} • ${stateKalibrasi.length} dokumen`, html);
+      bukaSheet("Sertifikat Kalibrasi", `${ambilField(stateAlat, ["nama_alat"])} • ${stateKalibrasi.length} dokumen`, html);
     };
 
     $("btn-lihat-berkas").onclick = () => {
@@ -1863,21 +1944,26 @@
       const html = stateBerkas.length === 0
         ? `<div class="empty-state">Belum ada berkas / manual book untuk alat ini.</div>`
         : stateBerkas.map((b) => {
-            const tgl = formatTanggalIndo(b.tanggal, true);
-            const ket = strVal(b.keterangan);
+            const tgl = formatTanggalIndo(ambilField(b, ["tanggal"], ""), true);
+            const judul = ambilField(b, ["judul", "keterangan"], "Berkas Alat");
+            const ket = ambilField(b, ["keterangan"], "");
+            const linkDoc = normUrl(ambilField(b, ["link", "link_file"], ""));
             return `
               <div class="item-card">
+                <div class="item-accent" style="background:#6A1B9A"></div>
                 <div class="item-content" style="align-items:center;">
-                  ${renderThumbLampiran(b.link_file, b.tipe_file)}
+                  ${renderThumbLampiran(linkDoc, b.tipe_file, true)}
                   <div class="item-main">
                     <div class="item-date">${esc(tgl)}</div>
-                    <div class="item-title" style="color:#6A1B9A;">${esc(ket)}</div>
+                    <div class="item-title" style="color:#6A1B9A;">${esc(judul)}</div>
+                    ${(ket && ket !== judul) ? `<div class="item-desc">${esc(ket)}</div>` : ""}
+                    ${linkDoc ? `<a class="btn-open-doc" href="${esc(linkDoc)}" target="_blank" rel="noopener">Buka Berkas</a>` : ""}
                   </div>
                 </div>
               </div>`;
           }).join("");
 
-      bukaSheet("Berkas & Manual Book", `${strVal(stateAlat.nama_alat)} • ${stateBerkas.length} file`, html);
+      bukaSheet("Berkas & Manual Book", `${ambilField(stateAlat, ["nama_alat"])} • ${stateBerkas.length} file`, html);
     };
 
     // ===== TAB SWITCHING =====
