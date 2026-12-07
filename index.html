@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
-  <style id="dynamic-page-style">@page { size: 210mm 297mm; margin: 10mm; }</style>
+  <style id="dynamic-page-style">@page { size: 210mm 297mm; margin: 0 !important; }</style>
   <style>
     :root {
       --primary: #0D47A1;
@@ -55,7 +55,7 @@
     }
     .top-bar-inner {
       width: 100%;
-      max-width: 720px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -107,12 +107,42 @@
       box-shadow: 0 0 6px #4ADE80;
     }
 
-    /* ===== MAIN CONTAINER ===== */
+    /* ===== MAIN CONTAINER (RESPONSIVE MOBILE -> TABLET -> LAPTOP) ===== */
     .container {
       width: 100%;
       max-width: 720px;
       margin: 0 auto;
       padding: 14px 14px 40px;
+    }
+    .detail-layout {
+      display: block;
+    }
+    .detail-left-col, .detail-right-col {
+      min-width: 0;
+    }
+
+    @media (min-width: 900px) {
+      .top-bar { padding: 14px 28px; }
+      .container {
+        max-width: 1200px;
+        padding: 22px 28px 48px;
+      }
+      .detail-layout {
+        display: grid;
+        grid-template-columns: 390px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .detail-left-col {
+        position: sticky;
+        top: 78px;
+      }
+    }
+    @media (min-width: 1240px) {
+      .detail-layout {
+        grid-template-columns: 420px minmax(0, 1fr);
+        gap: 24px;
+      }
     }
 
     .card {
@@ -139,7 +169,8 @@
       align-items: center;
       justify-content: center;
     }
-    @media (min-width: 600px) { .main-photo-box { height: 300px; } }
+    @media (min-width: 600px) { .main-photo-box { height: 270px; } }
+    @media (min-width: 900px) { .main-photo-box { height: 245px; } }
     .main-photo-box img {
       width: 100%;
       height: 100%;
@@ -360,6 +391,10 @@
 
     .tab-panel { display: none; padding: 16px; }
     .tab-panel.active { display: block; }
+    @media (min-width: 900px) {
+      .tab-btn { padding: 15px 16px; font-size: 13px; }
+      .tab-panel { padding: 20px 24px; }
+    }
 
     @keyframes fadeUpRow {
       from { opacity: 0; transform: translateY(14px); }
@@ -385,9 +420,14 @@
     }
     .data-row:last-child { border-bottom: none; }
     .data-label { width: 130px; flex-shrink: 0; font-size: 13px; color: var(--text-muted); }
+    @media (min-width: 900px) {
+      .data-label { width: 175px; font-size: 13.5px; }
+      .data-row { padding: 11px 0; }
+    }
     .data-sep { width: 18px; flex-shrink: 0; font-size: 13px; color: var(--text-muted); text-align: center; }
     .data-val-wrap { flex: 1; min-width: 0; }
     .data-val { font-size: 13.5px; color: var(--text-body); word-break: break-word; }
+    @media (min-width: 900px) { .data-val { font-size: 14px; } }
     .data-hint { margin-top: 3px; font-size: 11px; font-style: italic; color: #757575; }
     .data-warn { margin-top: 3px; font-size: 11px; font-style: italic; color: var(--red-dark); }
     .badge-ket { display: inline-block; padding: 5px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 700; }
@@ -420,14 +460,19 @@
 
     /* ===== LCC ADMINISTRASI (TAB 4) ===== */
     .lcc-summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (min-width: 900px) {
+      .lcc-summary-grid { grid-template-columns: repeat(3, 1fr); }
+      .lcc-stat.full { grid-column: auto; }
+    }
     .lcc-stat { background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .lcc-stat.full { grid-column: 1 / -1; background: #E3F2FD; border-color: #BBDEFB; }
+    @media (min-width: 900px) { .lcc-stat.full { grid-column: auto; } }
     .lcc-stat-label { font-size: 11px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
     .lcc-stat-val { font-size: 15px; font-weight: 800; color: var(--text-main); }
-    .lcc-stat.full .lcc-stat-val { font-size: 17px; color: var(--primary); }
+    .lcc-stat.full .lcc-stat-val { font-size: 16px; color: var(--primary); }
 
     .lcc-table-wrap { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
-    .lcc-table { width: 100%; border-collapse: collapse; min-width: 440px; font-size: 11.5px; }
+    .lcc-table { width: 100%; border-collapse: collapse; min-width: 440px; font-size: 12px; }
     .lcc-table thead th { background: var(--blue-lcc); color: #fff; font-weight: 700; padding: 12px 10px; text-align: center; white-space: nowrap; }
     .lcc-table tbody td { padding: 11px 10px; text-align: center; color: #424242; white-space: nowrap; }
     .lcc-table tbody tr:nth-child(odd) { background: #FFFFFF; }
@@ -447,7 +492,8 @@
       border-radius: 18px;
       padding: 28px 20px;
       text-align: center;
-      margin-top: 24px;
+      margin: 28px auto 0;
+      max-width: 520px;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
     }
     .spinner {
@@ -514,6 +560,9 @@
       .modal-backdrop { align-items: center; padding: 20px; }
       .modal-sheet { border-radius: 20px; max-height: 86vh; }
     }
+    @media (min-width: 900px) {
+      .modal-sheet { max-width: 880px; }
+    }
     @keyframes sheetUp {
       from { transform: translateY(36px); opacity: 0.6; }
       to { transform: translateY(0); opacity: 1; }
@@ -545,6 +594,7 @@
       flex-shrink: 0;
     }
     .sheet-body { padding: 12px 14px 24px; overflow-y: auto; flex: 1; }
+    @media (min-width: 900px) { .sheet-body { padding: 16px 22px 26px; } }
 
     /* ===== RIWAYAT TOOLBAR (INFO, FILTER, GRAFIK AKTIVITAS) ===== */
     .rekam-info-box {
@@ -594,19 +644,10 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .grafik-arrow {
-      transition: transform 0.2s;
-      color: #4A148C;
-      flex-shrink: 0;
-    }
+    .grafik-arrow { transition: transform 0.2s; color: #4A148C; flex-shrink: 0; }
     .grafik-arrow.open { transform: rotate(180deg); }
     .grafik-body { padding: 12px 14px 14px; border-top: 1px solid var(--border); }
-    .grafik-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .grafik-controls { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
     .grafik-select {
       flex: 1;
       padding: 7px 10px;
@@ -632,13 +673,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .grafik-legend {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px 12px;
-      margin-bottom: 8px;
-    }
+    .grafik-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 12px; margin-bottom: 8px; }
     .legend-item {
       display: inline-flex;
       align-items: center;
@@ -669,7 +704,7 @@
       top: 50%;
       transform: translate(-50%, -50%);
     }
-    #grafik-canvas { width: 100%; height: 185px; display: block; }
+    #grafik-canvas { width: 100%; height: 195px; display: block; }
 
     /* ===== SOP CHOICE CARDS ===== */
     .sop-card {
@@ -753,23 +788,9 @@
       gap: 2px;
     }
     .item-main { flex: 1; min-width: 0; }
-    .item-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 2px;
-    }
+    .item-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
     .item-date { font-size: 11px; color: var(--text-muted); }
-    .item-id-pill {
-      font-size: 10px;
-      font-weight: 700;
-      color: #475569;
-      background: #F1F5F9;
-      padding: 2px 7px;
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
+    .item-id-pill { font-size: 10px; font-weight: 700; color: #475569; background: #F1F5F9; padding: 2px 7px; border-radius: 6px; flex-shrink: 0; }
     .item-title { font-size: 13.5px; font-weight: 700; color: var(--text-main); margin-bottom: 3px; word-break: break-word; }
     .item-desc { font-size: 12.5px; color: #475569; margin-bottom: 6px; word-break: break-word; }
     .item-meta-box {
@@ -781,13 +802,7 @@
       color: var(--text-muted);
       line-height: 1.5;
     }
-    .item-footer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 7px;
-    }
+    .item-footer-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 7px; }
     .item-footer { font-size: 11px; color: var(--text-muted); }
     .pill-lihat-laporan {
       display: inline-flex;
@@ -897,6 +912,7 @@
       scrollbar-width: none;
       flex-shrink: 0;
     }
+    @media (min-width: 900px) { .pdf-optbar { justify-content: center; } }
     .pdf-optbar::-webkit-scrollbar { display: none; }
     .opt-group {
       display: inline-flex;
@@ -925,13 +941,13 @@
     .pdf-viewport {
       flex: 1;
       overflow: auto;
-      padding: 14px 10px 22px;
+      padding: 16px 12px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    /* LEMBAR KERTAS LAPORAN RESMI */
+    /* LEMBAR KERTAS LAPORAN RESMI (IDENTIK ANTARA PREVIEW & HASIL PRINT PDF) */
     .pdf-paper {
       width: 100%;
       max-width: 794px;
@@ -939,54 +955,50 @@
       color: #0F172A;
       border-radius: 4px;
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-      padding: 28px 28px 22px;
+      padding: 26px 28px 22px;
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 12px;
-      line-height: 1.38;
+      font-size: 11.5px;
+      line-height: 1.32;
     }
     .pdf-paper.font-serif { font-family: "Times New Roman", Times, Georgia, serif; }
     .pdf-paper.size-f4 { max-width: 816px; }
     @media (max-width: 520px) {
-      .pdf-paper { padding: 18px 14px 18px; font-size: 11px; }
+      .pdf-paper { padding: 16px 12px 16px; font-size: 10.5px; }
     }
 
-    .kop-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 8px;
-      border-bottom: 3px solid #0F172A;
-      position: relative;
-      margin-bottom: 12px;
+    /* Pembungkus tabel cetak agar margin atas/bawah terjaga di semua halaman */
+    .print-wrapper { width: 100%; border-collapse: collapse; }
+    .print-wrapper > thead, .print-wrapper > tfoot { display: none; }
+    .print-body-cell { padding: 0; }
+
+    .kop-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-bottom: 2.5px solid #0F172A;
+      margin-bottom: 3px;
     }
-    .kop-wrap::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 0; bottom: -5px;
+    .kop-double-line {
       height: 1px;
       background: #475569;
+      margin-bottom: 10px;
     }
-    .kop-logo {
-      width: 54px;
-      height: 54px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-    .kop-text { flex: 1; text-align: center; }
-    .kop-line1 { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
-    .kop-line2 { font-size: 16px; font-weight: 800; letter-spacing: 0.02em; margin: 1px 0; }
-    .kop-line3 { font-size: 10px; font-style: italic; color: #475569; }
+    .kop-logo-cell { width: 58px; vertical-align: middle; padding-bottom: 6px; }
+    .kop-logo { width: 52px; height: 52px; object-fit: contain; display: block; }
+    .kop-text-cell { text-align: center; vertical-align: middle; padding-bottom: 6px; }
+    .kop-line1 { font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; }
+    .kop-line2 { font-size: 15px; font-weight: 800; letter-spacing: 0.02em; margin: 1px 0; }
+    .kop-line3 { font-size: 9.5px; font-style: italic; color: #475569; }
 
-    .doc-title-box { text-align: center; margin: 14px 0 12px; }
-    .doc-title-main { font-size: 13.5px; font-weight: 800; letter-spacing: 0.01em; }
-    .doc-title-no { font-size: 11.5px; margin-top: 3px; color: #0F172A; }
+    .doc-title-box { text-align: center; margin: 10px 0 9px; }
+    .doc-title-main { font-size: 12.5px; font-weight: 800; letter-spacing: 0.01em; }
+    .doc-title-no { font-size: 10.5px; margin-top: 2px; color: #0F172A; }
 
+    .rep-block { margin-bottom: 8px; }
     .rep-sec-bar {
       color: #fff;
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 5px 10px;
-      margin-top: 10px;
+      padding: 4.5px 9px;
       letter-spacing: 0.02em;
       break-after: avoid;
       page-break-after: avoid;
@@ -995,129 +1007,136 @@
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
-      margin-bottom: 4px;
     }
+    .rep-table tr { break-inside: avoid; page-break-inside: avoid; }
     .rep-table th, .rep-table td {
-      border: 1px solid #94A3B8;
-      padding: 5px 7px;
+      border: 0.8pt solid #94A3B8;
+      padding: 4px 6.5px;
       vertical-align: middle;
       word-break: break-word;
     }
     .rep-table th {
-      background: #EEF2F6;
+      background-color: #EEF2F6;
+      box-shadow: inset 0 0 0 1000px #EEF2F6;
       color: #0F172A;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 10px;
       text-align: center;
     }
     .rep-table th.left { text-align: left; }
     .rep-table td.lbl {
-      background: #F8FAFC;
+      background-color: #F8FAFC;
+      box-shadow: inset 0 0 0 1000px #F8FAFC;
       color: #475569;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 10px;
     }
-    .rep-table tr.zebra td { background: #F8FAFC; }
+    .rep-table tr.zebra td {
+      background-color: #F8FAFC;
+      box-shadow: inset 0 0 0 1000px #F8FAFC;
+    }
     .rep-table td.center { text-align: center; }
 
-    .chk-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      align-items: center;
-    }
+    /* Inline-block checkboxes agar posisi 100% stabil di layar maupun hasil Print PDF */
+    .chk-wrap { line-height: 1.75; }
     .chk-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
+      display: inline-block;
+      margin-right: 12px;
+      font-size: 10px;
+      white-space: nowrap;
+      vertical-align: middle;
     }
     .chk-box {
-      width: 13px;
-      height: 13px;
-      border: 1.2px solid #0F172A;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 1px solid #0F172A;
+      text-align: center;
+      line-height: 11px;
+      vertical-align: -2px;
+      margin-right: 4px;
+      background: #fff;
     }
+    .chk-box svg { display: inline-block; vertical-align: middle; }
 
     .dok-box {
-      border: 1px solid #94A3B8;
+      border: 0.8pt solid #94A3B8;
       border-top: none;
-      padding: 12px;
+      padding: 9px 10px;
       text-align: center;
       break-inside: avoid;
       page-break-inside: avoid;
     }
     .dok-foto {
       max-width: 100%;
-      max-height: 220px;
+      max-height: 185px;
       object-fit: contain;
       border: 1px solid #94A3B8;
       cursor: pointer;
+      display: inline-block;
+    }
+    .dok-foto.pdf-doc-img {
+      max-height: 440px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
     }
     .dok-qr-holder {
-      display: inline-flex;
-      padding: 6px;
+      display: inline-block;
+      padding: 5px;
       background: #fff;
       border: 1px solid #CBD5E1;
       border-radius: 6px;
     }
     .dok-caption {
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-style: italic;
       color: #475569;
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
+    .rep-sign-section {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin-top: 10px;
+    }
     .rep-closing {
-      margin-top: 12px;
       text-align: justify;
-      font-size: 11.5px;
-      break-inside: avoid;
-      page-break-inside: avoid;
+      font-size: 10.5px;
+      line-height: 1.38;
     }
 
-    .ttd-grid {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 18px;
-      break-inside: avoid;
-      page-break-inside: avoid;
+    .ttd-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
     }
     .ttd-col {
-      flex: 1;
+      width: 50%;
       text-align: center;
-      font-size: 11.5px;
-      min-width: 0;
+      vertical-align: top;
+      font-size: 10.5px;
+      padding: 0 8px;
     }
     .ttd-img-box {
-      height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 6px auto;
+      height: 58px;
+      line-height: 58px;
+      text-align: center;
+      margin: 4px auto;
     }
     .ttd-img-box img {
-      max-width: 150px;
-      max-height: 64px;
+      max-width: 135px;
+      max-height: 56px;
       object-fit: contain;
+      vertical-align: middle;
     }
-    .ttd-name {
-      font-weight: 700;
-      text-decoration: underline;
-      margin-top: 4px;
-    }
+    .ttd-name { font-weight: 700; text-decoration: underline; margin-top: 3px; }
 
     .rep-footer {
-      margin-top: 18px;
-      padding-top: 6px;
-      border-top: 1px solid #CBD5E1;
-      display: flex;
-      justify-content: space-between;
-      font-size: 9.5px;
+      margin-top: 14px;
+      padding-top: 5px;
+      border-top: 0.8pt solid #CBD5E1;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.5px;
       font-style: italic;
       color: #64748B;
     }
@@ -1128,7 +1147,14 @@
       padding: 8px 10px 10px;
       display: flex;
       gap: 8px;
+      justify-content: center;
       flex-shrink: 0;
+    }
+    .pdf-bottombar-inner {
+      width: 100%;
+      max-width: 794px;
+      display: flex;
+      gap: 8px;
     }
     .pdf-act-btn {
       flex: 1;
@@ -1189,13 +1215,22 @@
     .footer-note { text-align: center; font-size: 11px; color: #94A3B8; margin-top: 18px; }
     .hidden { display: none !important; }
 
-    /* ===== MODE CETAK / SIMPAN PDF BERSIH ===== */
+    /* ===== MODE CETAK / SIMPAN PDF PRESISI (TANPA URL & IDENTIK DENGAN PREVIEW) ===== */
     @media print {
       * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+        color-adjust: exact !important;
       }
-      body { background: #fff !important; }
+      html, body {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+      }
       .top-bar, .container, .modal-backdrop, .lightbox,
       .pdf-topbar, .pdf-optbar, .pdf-bottombar, .no-print {
         display: none !important;
@@ -1203,7 +1238,10 @@
       .pdf-modal {
         position: static !important;
         display: block !important;
-        background: #fff !important;
+        background: #FFFFFF !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
       }
       .pdf-viewport {
         overflow: visible !important;
@@ -1216,7 +1254,32 @@
         box-shadow: none !important;
         border-radius: 0 !important;
         padding: 0 !important;
+        font-size: 9.2pt !important;
+        line-height: 1.28 !important;
       }
+      .print-wrapper > thead { display: table-header-group !important; }
+      .print-wrapper > tfoot { display: table-footer-group !important; }
+      .print-margin-top { height: 10mm !important; }
+      .print-margin-bottom { height: 10mm !important; }
+      .print-body-cell { padding: 0 12mm !important; }
+
+      .kop-logo { width: 44pt !important; height: 44pt !important; }
+      .kop-logo-cell { width: 50pt !important; }
+      .kop-line1 { font-size: 10pt !important; }
+      .kop-line2 { font-size: 13pt !important; }
+      .kop-line3 { font-size: 8.2pt !important; }
+      .doc-title-main { font-size: 11pt !important; }
+      .doc-title-no { font-size: 9pt !important; }
+      .rep-sec-bar { font-size: 9pt !important; padding: 3.5pt 7pt !important; }
+      .rep-table th, .rep-table td { padding: 3pt 5.5pt !important; font-size: 8.6pt !important; }
+      .rep-table td.lbl { font-size: 8.5pt !important; }
+      .chk-item { font-size: 8.4pt !important; margin-right: 9pt !important; }
+      .dok-foto { max-height: 140pt !important; }
+      .dok-foto.pdf-doc-img { max-height: 310pt !important; }
+      .rep-closing, .ttd-col { font-size: 9pt !important; }
+      .ttd-img-box { height: 46pt !important; line-height: 46pt !important; }
+      .ttd-img-box img { max-height: 44pt !important; max-width: 115pt !important; }
+      .rep-footer { font-size: 7.5pt !important; }
     }
   </style>
 </head>
@@ -1270,174 +1333,174 @@
       </form>
     </div>
 
-    <!-- MAIN DETAIL CONTENT -->
+    <!-- MAIN DETAIL CONTENT (1 KOLOM DI HP, 2 KOLOM PROFESIONAL DI LAPTOP) -->
     <div id="view-detail" class="hidden">
+      <div class="detail-layout">
 
-      <!-- 1. GALLERY PHOTO CARD -->
-      <section class="card">
-        <div class="gallery-wrap">
-          <div class="main-photo-box" id="main-photo-box">
-            <div class="photo-placeholder" id="main-photo-placeholder">FOTO 1 KOSONG</div>
-            <img id="main-photo-img" class="hidden" alt="Foto Alat Medis" />
-            <div class="badge-zoom hidden" id="badge-zoom-hint">Ketuk untuk perbesar</div>
-          </div>
-          <div class="thumb-strip">
-            <div class="thumb-card active" id="thumb-1">
-              <div class="photo-placeholder">FOTO 1</div>
-              <img id="thumb-1-img" class="hidden" alt="Foto 1" />
+        <!-- KOLOM KIRI: FOTO, IDENTITAS + QR, 3 STATUS, 4 TOMBOL PINTAS -->
+        <div class="detail-left-col">
+          <section class="card">
+            <div class="gallery-wrap">
+              <div class="main-photo-box" id="main-photo-box">
+                <div class="photo-placeholder" id="main-photo-placeholder">FOTO 1 KOSONG</div>
+                <img id="main-photo-img" class="hidden" alt="Foto Alat Medis" />
+                <div class="badge-zoom hidden" id="badge-zoom-hint">Ketuk untuk perbesar</div>
+              </div>
+              <div class="thumb-strip">
+                <div class="thumb-card active" id="thumb-1">
+                  <div class="photo-placeholder">FOTO 1</div>
+                  <img id="thumb-1-img" class="hidden" alt="Foto 1" />
+                </div>
+                <div class="thumb-card" id="thumb-2">
+                  <div class="photo-placeholder">FOTO 2</div>
+                  <img id="thumb-2-img" class="hidden" alt="Foto 2" />
+                </div>
+              </div>
             </div>
-            <div class="thumb-card" id="thumb-2">
-              <div class="photo-placeholder">FOTO 2</div>
-              <img id="thumb-2-img" class="hidden" alt="Foto 2" />
+          </section>
+
+          <section class="card">
+            <div class="identity-wrap">
+              <div class="identity-left">
+                <h1 class="alat-title" id="teks-judul-alat">-</h1>
+                <div class="alat-tipe" id="teks-tipe-alat">-</div>
+                <div class="alat-meta" id="teks-sn-alat">SN: -</div>
+                <div class="alat-meta" id="teks-no-inv">No. Inv: -</div>
+                <div class="alat-ruangan" id="teks-ruangan-alat">-</div>
+                <div class="last-checked" id="teks-last-update">Last Checked: -</div>
+              </div>
+              <div class="qr-box">
+                <div id="qr-canvas-holder"></div>
+                <div class="qr-id-text" id="qr-teks-id">ID -</div>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- 2. IDENTITY + QR + 3 STATUS GRID CARD -->
-      <section class="card">
-        <div class="identity-wrap">
-          <div class="identity-left">
-            <h1 class="alat-title" id="teks-judul-alat">-</h1>
-            <div class="alat-tipe" id="teks-tipe-alat">-</div>
-            <div class="alat-meta" id="teks-sn-alat">SN: -</div>
-            <div class="alat-meta" id="teks-no-inv">No. Inv: -</div>
-            <div class="alat-ruangan" id="teks-ruangan-alat">-</div>
-            <div class="last-checked" id="teks-last-update">Last Checked: -</div>
-          </div>
-          <div class="qr-box">
-            <div id="qr-canvas-holder"></div>
-            <div class="qr-id-text" id="qr-teks-id">ID -</div>
-          </div>
-        </div>
-
-        <div class="status-grid">
-          <div class="status-cell">
-            <div class="status-label">Kondisi</div>
-            <div class="badge-kondisi kondisi-default" id="grid-kondisi">-</div>
-          </div>
-          <div class="status-cell">
-            <div class="status-label">Risiko</div>
-            <div class="status-val" id="grid-resiko">-</div>
-          </div>
-          <div class="status-cell">
-            <div class="status-label">Status</div>
-            <div class="status-val" id="grid-status">-</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. 4 QUICK ACTION BUTTONS (VECTOR SVG ICONS) -->
-      <section class="quick-grid">
-        <button class="quick-btn" id="btn-lihat-rekam" type="button">
-          <div class="quick-icon-box">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"></path>
-              <rect x="9" y="3" width="6" height="4" rx="1"></rect>
-              <line x1="8" y1="11" x2="16" y2="11"></line>
-              <line x1="8" y1="14.5" x2="16" y2="14.5"></line>
-              <line x1="8" y1="18" x2="13" y2="18"></line>
-            </svg>
-          </div>
-          <span class="quick-label">Riwayat</span>
-          <span class="quick-count" id="count-rekam">0 data</span>
-        </button>
-
-        <button class="quick-btn" id="btn-lihat-sop" type="button">
-          <div class="quick-icon-box">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="8" y1="13" x2="16" y2="13"></line>
-              <line x1="8" y1="16.5" x2="16" y2="16.5"></line>
-              <line x1="8" y1="20" x2="12" y2="20"></line>
-            </svg>
-          </div>
-          <span class="quick-label">SOP</span>
-          <span class="quick-count" id="count-sop">Dokumen</span>
-        </button>
-
-        <button class="quick-btn" id="btn-lihat-sertif" type="button">
-          <div class="quick-icon-box">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="9" r="6"></circle>
-              <polyline points="9.5 9.2 11.2 11 14.8 7.4"></polyline>
-              <path d="M8.8 14.3L7.5 21l4.5-2.2L16.5 21l-1.3-6.7"></path>
-            </svg>
-          </div>
-          <span class="quick-label">Kalibrasi</span>
-          <span class="quick-count" id="count-kalibrasi">0 data</span>
-        </button>
-
-        <button class="quick-btn" id="btn-lihat-berkas" type="button">
-          <div class="quick-icon-box">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
-            </svg>
-          </div>
-          <span class="quick-label">Berkas</span>
-          <span class="quick-count" id="count-berkas">0 file</span>
-        </button>
-      </section>
-
-      <!-- 4. 5 TABS DETAIL CARD -->
-      <section class="card">
-        <div class="tabs-bar" role="tablist">
-          <button class="tab-btn active" data-tab="tab-1" type="button">Data Alat</button>
-          <button class="tab-btn" data-tab="tab-2" type="button">IPM &amp; Kalibrasi</button>
-          <button class="tab-btn" data-tab="tab-3" type="button">Pembelian</button>
-          <button class="tab-btn" data-tab="tab-4" type="button">Administrasi</button>
-          <button class="tab-btn" data-tab="tab-5" type="button">Info Teknis</button>
-        </div>
-
-        <!-- TAB 1: DATA ALAT -->
-        <div class="tab-panel active" id="tab-1">
-          <div id="wadah-info-utama"></div>
-        </div>
-
-        <!-- TAB 2: IPM & KALIBRASI -->
-        <div class="tab-panel" id="tab-2">
-          <div class="section-subtitle">Pemeliharaan Preventif (IPM)</div>
-          <div id="wadah-pemeliharaan"></div>
-          <div class="divider"></div>
-          <div class="section-subtitle">Kalibrasi Alat</div>
-          <div id="wadah-kalibrasi"></div>
-        </div>
-
-        <!-- TAB 3: DATA PEMBELIAN -->
-        <div class="tab-panel" id="tab-3">
-          <div class="harga-dashed-box">
-            <div class="harga-dashed-label">Harga Pembelian</div>
-            <div class="harga-dashed-val" id="teks-harga-besar">-</div>
-          </div>
-          <div id="wadah-pembelian"></div>
-        </div>
-
-        <!-- TAB 4: ADMINISTRASI (LCC) -->
-        <div class="tab-panel" id="tab-4">
-          <div class="section-subtitle">Analisis Life Cycle Cost (LCC)</div>
-          <div class="lcc-summary-grid">
-            <div class="lcc-stat">
-              <div class="lcc-stat-label">Harga Perolehan</div>
-              <div class="lcc-stat-val" id="teks-harga-lcc">-</div>
+            <div class="status-grid">
+              <div class="status-cell">
+                <div class="status-label">Kondisi</div>
+                <div class="badge-kondisi kondisi-default" id="grid-kondisi">-</div>
+              </div>
+              <div class="status-cell">
+                <div class="status-label">Risiko</div>
+                <div class="status-val" id="grid-resiko">-</div>
+              </div>
+              <div class="status-cell">
+                <div class="status-label">Status</div>
+                <div class="status-val" id="grid-status">-</div>
+              </div>
             </div>
-            <div class="lcc-stat">
-              <div class="lcc-stat-label">Tahun Pengadaan</div>
-              <div class="lcc-stat-val" id="teks-tahun-lcc">-</div>
-            </div>
-            <div class="lcc-stat full">
-              <div class="lcc-stat-label">Estimasi Harga Pengganti (10 Tahun)</div>
-              <div class="lcc-stat-val" id="teks-harga-pengganti">-</div>
-            </div>
-          </div>
-          <div id="wadah-lcc-tabel"></div>
+          </section>
+
+          <section class="quick-grid">
+            <button class="quick-btn" id="btn-lihat-rekam" type="button">
+              <div class="quick-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"></path>
+                  <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+                  <line x1="8" y1="11" x2="16" y2="11"></line>
+                  <line x1="8" y1="14.5" x2="16" y2="14.5"></line>
+                  <line x1="8" y1="18" x2="13" y2="18"></line>
+                </svg>
+              </div>
+              <span class="quick-label">Riwayat</span>
+              <span class="quick-count" id="count-rekam">0 data</span>
+            </button>
+
+            <button class="quick-btn" id="btn-lihat-sop" type="button">
+              <div class="quick-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="16" y2="13"></line>
+                  <line x1="8" y1="16.5" x2="16" y2="16.5"></line>
+                  <line x1="8" y1="20" x2="12" y2="20"></line>
+                </svg>
+              </div>
+              <span class="quick-label">SOP</span>
+              <span class="quick-count" id="count-sop">Dokumen</span>
+            </button>
+
+            <button class="quick-btn" id="btn-lihat-sertif" type="button">
+              <div class="quick-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="9" r="6"></circle>
+                  <polyline points="9.5 9.2 11.2 11 14.8 7.4"></polyline>
+                  <path d="M8.8 14.3L7.5 21l4.5-2.2L16.5 21l-1.3-6.7"></path>
+                </svg>
+              </div>
+              <span class="quick-label">Kalibrasi</span>
+              <span class="quick-count" id="count-kalibrasi">0 data</span>
+            </button>
+
+            <button class="quick-btn" id="btn-lihat-berkas" type="button">
+              <div class="quick-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                </svg>
+              </div>
+              <span class="quick-label">Berkas</span>
+              <span class="quick-count" id="count-berkas">0 file</span>
+            </button>
+          </section>
         </div>
 
-        <!-- TAB 5: INFO TEKNIS -->
-        <div class="tab-panel" id="tab-5">
-          <div id="wadah-tambahan"></div>
+        <!-- KOLOM KANAN: 5 TAB DETAIL -->
+        <div class="detail-right-col">
+          <section class="card">
+            <div class="tabs-bar" role="tablist">
+              <button class="tab-btn active" data-tab="tab-1" type="button">Data Alat</button>
+              <button class="tab-btn" data-tab="tab-2" type="button">IPM &amp; Kalibrasi</button>
+              <button class="tab-btn" data-tab="tab-3" type="button">Pembelian</button>
+              <button class="tab-btn" data-tab="tab-4" type="button">Administrasi</button>
+              <button class="tab-btn" data-tab="tab-5" type="button">Info Teknis</button>
+            </div>
+
+            <div class="tab-panel active" id="tab-1">
+              <div id="wadah-info-utama"></div>
+            </div>
+
+            <div class="tab-panel" id="tab-2">
+              <div class="section-subtitle">Pemeliharaan Preventif (IPM)</div>
+              <div id="wadah-pemeliharaan"></div>
+              <div class="divider"></div>
+              <div class="section-subtitle">Kalibrasi Alat</div>
+              <div id="wadah-kalibrasi"></div>
+            </div>
+
+            <div class="tab-panel" id="tab-3">
+              <div class="harga-dashed-box">
+                <div class="harga-dashed-label">Harga Pembelian</div>
+                <div class="harga-dashed-val" id="teks-harga-besar">-</div>
+              </div>
+              <div id="wadah-pembelian"></div>
+            </div>
+
+            <div class="tab-panel" id="tab-4">
+              <div class="section-subtitle">Analisis Life Cycle Cost (LCC)</div>
+              <div class="lcc-summary-grid">
+                <div class="lcc-stat">
+                  <div class="lcc-stat-label">Harga Perolehan</div>
+                  <div class="lcc-stat-val" id="teks-harga-lcc">-</div>
+                </div>
+                <div class="lcc-stat">
+                  <div class="lcc-stat-label">Tahun Pengadaan</div>
+                  <div class="lcc-stat-val" id="teks-tahun-lcc">-</div>
+                </div>
+                <div class="lcc-stat full">
+                  <div class="lcc-stat-label">Estimasi Harga Pengganti (10 Tahun)</div>
+                  <div class="lcc-stat-val" id="teks-harga-pengganti">-</div>
+                </div>
+              </div>
+              <div id="wadah-lcc-tabel"></div>
+            </div>
+
+            <div class="tab-panel" id="tab-5">
+              <div id="wadah-tambahan"></div>
+            </div>
+          </section>
         </div>
-      </section>
+
+      </div>
 
       <div class="footer-note">SITRA-MEDIS • Unit Elektromedis IPSRS RSUD Sepaku</div>
     </div>
@@ -1463,7 +1526,7 @@
     </div>
   </div>
 
-  <!-- FULLSCREEN PDF REPORT PREVIEW MODAL (LEMBAR KERJA OTOMATIS + TTD + DOWNLOAD PDF) -->
+  <!-- FULLSCREEN PDF REPORT PREVIEW MODAL -->
   <div class="pdf-modal" id="pdf-modal" role="dialog" aria-modal="true">
     <div class="pdf-topbar">
       <button class="pdf-back-btn" id="btn-close-pdf-top" type="button" aria-label="Kembali">
@@ -1479,6 +1542,11 @@
     </div>
 
     <div class="pdf-optbar" id="pdf-optbar">
+      <div class="opt-group hidden" id="opt-group-lampiran">
+        <span class="opt-label">Lampiran:</span>
+        <button type="button" class="opt-chip active" data-opt="lampiran" data-val="qr">QR Code</button>
+        <button type="button" class="opt-chip" data-opt="lampiran" data-val="gambar">Gambar</button>
+      </div>
       <div class="opt-group">
         <span class="opt-label">Kertas:</span>
         <button type="button" class="opt-chip active" data-opt="kertas" data-val="A4">A4</button>
@@ -1501,29 +1569,31 @@
     </div>
 
     <div class="pdf-bottombar" id="pdf-bottombar">
-      <button type="button" class="pdf-act-btn sec hidden" id="btn-pdf-lampiran">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-          <circle cx="8.5" cy="8.5" r="1.5"></circle>
-          <polyline points="21 15 16 10 5 21"></polyline>
-        </svg>
-        <span id="lbl-pdf-lampiran">Foto</span>
-      </button>
-      <button type="button" class="pdf-act-btn" id="btn-pdf-download">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 6 2 18 2 18 9"></polyline>
-          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-          <rect x="6" y="14" width="12" height="8"></rect>
-        </svg>
-        <span>Download / Cetak PDF</span>
-      </button>
-      <button type="button" class="pdf-act-btn close-btn" id="btn-close-pdf-bot">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-        <span>Tutup</span>
-      </button>
+      <div class="pdf-bottombar-inner">
+        <button type="button" class="pdf-act-btn sec hidden" id="btn-pdf-lampiran">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span id="lbl-pdf-lampiran">Foto</span>
+        </button>
+        <button type="button" class="pdf-act-btn" id="btn-pdf-download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Download / Cetak PDF</span>
+        </button>
+        <button type="button" class="pdf-act-btn close-btn" id="btn-close-pdf-bot">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          <span>Tutup</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1535,7 +1605,7 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwNF8_mfk0NLjkGshsmZZeT0Hym7s8WL7oJR73x4HyYKzKdAPMjJcs9_-7qgplNyqA3/exec";
-    const CACHE_PREFIX = "SITRA_PUBLIK_V4_";
+    const CACHE_PREFIX = "SITRA_PUBLIK_V5_";
 
     let stateAlat = null;
     let stateRekam = [];
@@ -1546,7 +1616,7 @@
 
     // State pratinjau laporan PDF
     let activeReportItem = null;
-    let reportOpt = { isF4: false, isTimes: false, isHariIni: false };
+    let reportOpt = { isF4: false, isTimes: false, isHariIni: false, isPdfGambar: false };
 
     // State grafik aktivitas riwayat
     let chartState = {
@@ -1622,7 +1692,7 @@
       return /^https?:\/\//i.test(s) ? s : `https://${s}`;
     }
 
-    // ===== KLASIFIKASI TINDAKAN (SAMA DENGAN DAFTARREKAMACTIVITY) =====
+    // ===== KLASIFIKASI TINDAKAN =====
     function isModeKorektif(t) { return /korektif|external repair/i.test(t || ""); }
     function isModeExternal(t) { return /external pm|external repair/i.test(t || ""); }
     function isModeExternalPm(t) { return /external pm/i.test(t || ""); }
@@ -2303,7 +2373,7 @@
       if (!canvasEl) return;
       const dpr = window.devicePixelRatio || 2;
       const cssW = withExportHeader ? 720 : Math.max(canvasEl.clientWidth || 320, 280);
-      const cssH = withExportHeader ? 300 : 185;
+      const cssH = withExportHeader ? 300 : 195;
       canvasEl.width = cssW * dpr;
       canvasEl.height = cssH * dpr;
 
@@ -2480,7 +2550,6 @@
         return;
       }
 
-      // Kumpulkan daftar tahun untuk grafik aktivitas
       const setTahun = new Set();
       stateRekam.forEach((r) => {
         const thn = ekstrakBulanTahun(r.tanggal).thn;
@@ -2536,7 +2605,6 @@
 
       bukaSheet("Riwayat Rekam Medis", `${namaAlat} • ${stateRekam.length} catatan`, bodyHtml);
 
-      // Pasang event filter riwayat
       const inputCariRekam = $("input-cari-rekam");
       if (inputCariRekam) {
         inputCariRekam.addEventListener("input", () => {
@@ -2549,7 +2617,6 @@
         });
       }
 
-      // Pasang event grafik
       const btnToggle = $("btn-toggle-grafik");
       if (btnToggle) {
         btnToggle.onclick = () => {
@@ -2582,21 +2649,26 @@
     };
 
     // ====================================================================
-    // PRATINJAU LAPORAN LEMBAR KERJA + TTD + DOWNLOAD PDF
+    // PRATINJAU LAPORAN LEMBAR KERJA + TTD + TOGGLE QR/GAMBAR + PRINT PDF
     // ====================================================================
-    function svgCentang(color, size = 14) {
-      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+    function svgCentang(color, size = 12) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
     }
 
     function bukaLaporanRekam(idx) {
       const item = stateRekam[idx];
       if (!item || !stateAlat) return;
       activeReportItem = item;
-      reportOpt = { isF4: false, isTimes: false, isHariIni: false };
+      reportOpt = { isF4: false, isTimes: false, isHariIni: false, isPdfGambar: false };
 
-      // Reset tampilan chip opsi
+      const linkFile = normUrl(ambilField(item, ["link_file", "link"], ""));
+      const tipeFile = strVal(item.tipe_file, "");
+      const isDokumenPdf = Boolean(linkFile) && (tipeFile.toLowerCase().includes("pdf") || linkFile.toLowerCase().includes(".pdf"));
+      $("opt-group-lampiran").classList.toggle("hidden", !isDokumenPdf);
+
       document.querySelectorAll("#pdf-optbar .opt-chip").forEach((chip) => {
         const isDefault =
+          (chip.dataset.opt === "lampiran" && chip.dataset.val === "qr") ||
           (chip.dataset.opt === "kertas" && chip.dataset.val === "A4") ||
           (chip.dataset.opt === "huruf" && chip.dataset.val === "arial") ||
           (chip.dataset.opt === "tgl" && chip.dataset.val === "kerja");
@@ -2613,6 +2685,19 @@
       if (!$("modal-sheet-backdrop").classList.contains("open")) {
         document.body.style.overflow = "";
       }
+    }
+
+    function fallbackPdfImgKeQr(imgEl, linkPdf) {
+      const box = imgEl.closest(".dok-box");
+      if (!box) return;
+      box.innerHTML = `
+        <div class="dok-qr-holder" id="dok-pdf-qr-fallback"></div>
+        <div class="dok-caption">Pratinjau gambar tidak tersedia untuk file ini — Scan QR untuk membuka PDF</div>
+        <div class="no-print" style="margin-top:8px;">
+          <a class="btn-open-doc" href="${esc(linkPdf)}" target="_blank" rel="noopener">Buka Lampiran PDF</a>
+        </div>`;
+      const holder = $("dok-pdf-qr-fallback");
+      if (holder) renderQRToElement(holder, linkPdf, 100);
     }
 
     function renderLaporanPdf() {
@@ -2643,16 +2728,17 @@
 
       const linkFile = normUrl(ambilField(item, ["link_file", "link"], ""));
       const tipeFile = strVal(item.tipe_file, "");
-      const isDokumenPdf = tipeFile.toLowerCase().includes("pdf") || linkFile.toLowerCase().includes(".pdf");
+      const isDokumenPdf = Boolean(linkFile) && (tipeFile.toLowerCase().includes("pdf") || linkFile.toLowerCase().includes(".pdf"));
 
       const isKorektif = isModeKorektif(tindakan);
       const isExternal = isModeExternal(tindakan);
       const warnaUtama = warnaTindakan(tindakan);
+      const styleSecBar = `background-color:${warnaUtama};box-shadow:inset 0 0 0 1000px ${warnaUtama};`;
 
-      // Update header & warna chip aktif
+      const infoLampSub = isDokumenPdf ? (reportOpt.isPdfGambar ? " • Lampiran Gambar" : " • Lampiran QR") : "";
       $("pdf-modal-title").textContent = judulPratinjauTindakan(tindakan);
       $("pdf-modal-sub").textContent =
-        `${reportOpt.isF4 ? "F4 (Folio)" : "A4"} • ${reportOpt.isTimes ? "Times New Roman" : "Arial"} • Tgl TTD: ${reportOpt.isHariIni ? "Hari Ini" : "Tgl Pengerjaan"}`;
+        `${reportOpt.isF4 ? "F4 (Folio)" : "A4"} • ${reportOpt.isTimes ? "Times New Roman" : "Arial"} • Tgl TTD: ${reportOpt.isHariIni ? "Hari Ini" : "Tgl Pengerjaan"}${infoLampSub}`;
       $("pdf-modal-badge").style.background = warnaUtama;
       $("btn-pdf-download").style.background = warnaUtama;
 
@@ -2660,12 +2746,11 @@
         chip.style.background = chip.classList.contains("active") ? warnaUtama : "transparent";
       });
 
-      // Update ukuran cetak @page
+      // margin: 0 !important menghilangkan tanggal, judul & URL link browser saat print PDF
       $("dynamic-page-style").textContent = reportOpt.isF4
-        ? "@page { size: 215mm 330mm; margin: 10mm; }"
-        : "@page { size: 210mm 297mm; margin: 10mm; }";
+        ? "@page { size: 215mm 330mm; margin: 0 !important; }"
+        : "@page { size: 210mm 297mm; margin: 0 !important; }";
 
-      // Tombol lampiran di bottom bar
       const btnLamp = $("btn-pdf-lampiran");
       if (linkFile) {
         btnLamp.classList.remove("hidden");
@@ -2682,7 +2767,6 @@
         btnLamp.classList.add("hidden");
       }
 
-      // Data inspeksi kolom K - W
       const kolomK = isKorektif ? ambilField(item, ["suhu"], "") : normalisasiAngkaDariSheet(item.suhu);
       const kolomL = isKorektif ? ambilField(item, ["kelembapan"], "") : normalisasiAngkaDariSheet(item.kelembapan);
       const pembumian = normalisasiAngkaDariSheet(item.pembumian);
@@ -2703,7 +2787,6 @@
         cekKontrol, cekFungsi, pemeliharaan, hasilInspeksi
       ].some((v) => v && v !== "-");
 
-      // Format waktu pengerjaan & tanggal surat
       const tglFormatted = formatTanggalIndo(item.tanggal, true);
       let wktPengerjaan = tglFormatted;
       let tglSurat = formatTanggalIndo(item.tanggal, false);
@@ -2731,7 +2814,6 @@
           <tr><td class="lbl">Status Perbaikan</td><td style="font-weight:700;color:${wrnSp};">${esc(kolomL || "-")}</td></tr>`;
       }
 
-      // Bagian C, D, E (khusus Preventif / Kalibrasi / External PM / Uji Fungsi dengan data inspeksi)
       let bagianInspeksiHtml = "";
       if (!isKorektif && adaDataPreventif) {
         const isBaterai = !pembumian && !arusBocor && !voltase;
@@ -2777,17 +2859,15 @@
           return `<tr class="${idx % 2 === 1 ? "zebra" : ""}">
             <td class="center">${idx + 1}</td>
             <td>${esc(lbl)}</td>
-            <td class="center">${v === "baik" ? svgCentang("#1B5E20", 14) : ""}</td>
-            <td class="center">${v === "tidak baik" ? svgCentang("#B71C1C", 14) : ""}</td>
-            <td class="center">${v === "n/a" ? svgCentang("#475569", 14) : ""}</td>
+            <td class="center">${v === "baik" ? svgCentang("#1B5E20", 13) : ""}</td>
+            <td class="center">${v === "tidak baik" ? svgCentang("#B71C1C", 13) : ""}</td>
+            <td class="center">${v === "n/a" ? svgCentang("#475569", 13) : ""}</td>
           </tr>`;
         }).join("");
 
         const aksiPmHtml = ["Cleaning", "Lubricating", "Tightening", "Calibrating", "Replacing"].map((aksi) => {
           const ok = pemeliharaan.toLowerCase().includes(aksi.toLowerCase());
-          return `<span class="chk-item" style="font-weight:${ok ? "700" : "400"};">
-            <span class="chk-box">${ok ? svgCentang("#1B5E20", 11) : ""}</span>${aksi}
-          </span>`;
+          return `<span class="chk-item" style="font-weight:${ok ? "700" : "400"};"><span class="chk-box">${ok ? svgCentang("#1B5E20", 10) : "&nbsp;"}</span>${aksi}</span>`;
         }).join("");
 
         const hasilHtml = [
@@ -2797,62 +2877,87 @@
           ["Not Found", "#475569"]
         ].map(([lbl, wrn]) => {
           const ok = hasilInspeksi.toLowerCase() === lbl.toLowerCase();
-          return `<span class="chk-item" style="font-weight:${ok ? "700" : "400"};color:${ok ? wrn : "#0F172A"};">
-            <span class="chk-box">${ok ? svgCentang(wrn, 11) : ""}</span>${lbl}
-          </span>`;
+          return `<span class="chk-item" style="font-weight:${ok ? "700" : "400"};color:${ok ? wrn : "#0F172A"};"><span class="chk-box">${ok ? svgCentang(wrn, 10) : "&nbsp;"}</span>${lbl}</span>`;
         }).join("");
 
         bagianInspeksiHtml = `
-          <div class="rep-sec-bar" style="background:${warnaUtama};">C. PARAMETER LINGKUNGAN &amp; PENGUKURAN KELISTRIKAN RUANGAN</div>
-          <table class="rep-table">
-            <colgroup><col style="width:36px;"><col style="width:38%;"><col style="width:18%;"><col></colgroup>
-            <thead><tr><th>No</th><th class="left">Parameter Pengukuran</th><th>Hasil Ukur</th><th class="left">Standar &amp; Status</th></tr></thead>
-            <tbody>
-              <tr><td class="center">1</td><td>Suhu Ruangan</td><td class="center"><strong>${esc(kolomK ? kolomK + " °C" : "-")}</strong></td><td style="color:#475569;">Parameter Lingkungan</td></tr>
-              <tr class="zebra"><td class="center">2</td><td>Kelembapan Ruangan</td><td class="center"><strong>${esc(kolomL ? kolomL + " %RH" : "-")}</strong></td><td style="color:#475569;">Parameter Lingkungan</td></tr>
-              ${kelistrikanRows}
-            </tbody>
-          </table>
+          <div class="rep-block">
+            <div class="rep-sec-bar" style="${styleSecBar}">C. PARAMETER LINGKUNGAN &amp; PENGUKURAN KELISTRIKAN RUANGAN</div>
+            <table class="rep-table">
+              <colgroup><col style="width:32px;"><col style="width:38%;"><col style="width:18%;"><col></colgroup>
+              <thead><tr><th>No</th><th class="left">Parameter Pengukuran</th><th>Hasil Ukur</th><th class="left">Standar &amp; Status</th></tr></thead>
+              <tbody>
+                <tr><td class="center">1</td><td>Suhu Ruangan</td><td class="center"><strong>${esc(kolomK ? kolomK + " °C" : "-")}</strong></td><td style="color:#475569;">Parameter Lingkungan</td></tr>
+                <tr class="zebra"><td class="center">2</td><td>Kelembapan Ruangan</td><td class="center"><strong>${esc(kolomL ? kolomL + " %RH" : "-")}</strong></td><td style="color:#475569;">Parameter Lingkungan</td></tr>
+                ${kelistrikanRows}
+              </tbody>
+            </table>
+          </div>
 
-          <div class="rep-sec-bar" style="background:${warnaUtama};">D. CEKLIS INSPEKSI FISIK &amp; FUNGSI ALAT</div>
-          <table class="rep-table">
-            <colgroup><col style="width:36px;"><col><col style="width:68px;"><col style="width:76px;"><col style="width:54px;"></colgroup>
-            <thead><tr><th>No</th><th class="left">Komponen Pemeriksaan</th><th>Baik</th><th>Tidak Baik</th><th>N/A</th></tr></thead>
-            <tbody>${cekRows}</tbody>
-          </table>
+          <div class="rep-block">
+            <div class="rep-sec-bar" style="${styleSecBar}">D. CEKLIS INSPEKSI FISIK &amp; FUNGSI ALAT</div>
+            <table class="rep-table">
+              <colgroup><col style="width:32px;"><col><col style="width:62px;"><col style="width:72px;"><col style="width:48px;"></colgroup>
+              <thead><tr><th>No</th><th class="left">Komponen Pemeriksaan</th><th>Baik</th><th>Tidak Baik</th><th>N/A</th></tr></thead>
+              <tbody>${cekRows}</tbody>
+            </table>
+          </div>
 
-          <div class="rep-sec-bar" style="background:${warnaUtama};">E. TINDAKAN PEMELIHARAAN &amp; HASIL INSPEKSI</div>
-          <table class="rep-table">
-            <colgroup><col style="width:135px;"><col></colgroup>
-            <tbody>
-              <tr><td class="lbl">Pemeliharaan</td><td><div class="chk-wrap">${aksiPmHtml}</div></td></tr>
-              <tr><td class="lbl">Hasil Inspeksi</td><td><div class="chk-wrap">${hasilHtml}</div></td></tr>
-            </tbody>
-          </table>`;
+          <div class="rep-block">
+            <div class="rep-sec-bar" style="${styleSecBar}">E. TINDAKAN PEMELIHARAAN &amp; HASIL INSPEKSI</div>
+            <table class="rep-table">
+              <colgroup><col style="width:130px;"><col></colgroup>
+              <tbody>
+                <tr><td class="lbl">Pemeliharaan</td><td><div class="chk-wrap">${aksiPmHtml}</div></td></tr>
+                <tr><td class="lbl">Hasil Inspeksi</td><td><div class="chk-wrap">${hasilHtml}</div></td></tr>
+              </tbody>
+            </table>
+          </div>`;
       }
 
-      // Dokumentasi Kegiatan
+      // Dokumentasi Kegiatan (Mendukung Toggle QR Code <-> Gambar untuk Lampiran PDF)
       const kodeDok = isKorektif ? "C" : (adaDataPreventif ? "F" : "C");
       let dokHtml = "";
       if (linkFile) {
         if (isDokumenPdf) {
-          dokHtml = `
-            <div class="rep-sec-bar" style="background:${warnaUtama};">${kodeDok}. DOKUMENTASI KEGIATAN</div>
-            <div class="dok-box">
-              <div class="dok-qr-holder" id="dok-pdf-qr"></div>
-              <div class="dok-caption">Scan QR untuk melihat lampiran dokumen PDF</div>
-              <div class="no-print" style="margin-top:8px;">
-                <a class="btn-open-doc" href="${esc(linkFile)}" target="_blank" rel="noopener">Buka Lampiran PDF</a>
-              </div>
-            </div>`;
+          const uPdfImg = getPhotoUrls(linkFile);
+          if (reportOpt.isPdfGambar && uPdfImg.full) {
+            dokHtml = `
+              <div class="rep-block">
+                <div class="rep-sec-bar" style="${styleSecBar}">${kodeDok}. DOKUMENTASI KEGIATAN</div>
+                <div class="dok-box">
+                  <img class="dok-foto pdf-doc-img" src="${esc(uPdfImg.full)}" alt="Lampiran Dokumen PDF"
+                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(uPdfImg.fallbackFull)}';}else{fallbackPdfImgKeQr(this,'${esc(linkFile)}');}"
+                    onclick="bukaLightbox('${esc(uPdfImg.full)}','${esc(uPdfImg.fallbackFull)}')" />
+                  <div class="dok-caption">Lampiran Dokumen PDF (Tampilan Gambar)</div>
+                  <div class="no-print" style="margin-top:8px;">
+                    <a class="btn-open-doc" href="${esc(linkFile)}" target="_blank" rel="noopener">Buka File PDF Asli</a>
+                  </div>
+                </div>
+              </div>`;
+          } else {
+            dokHtml = `
+              <div class="rep-block">
+                <div class="rep-sec-bar" style="${styleSecBar}">${kodeDok}. DOKUMENTASI KEGIATAN</div>
+                <div class="dok-box">
+                  <div class="dok-qr-holder" id="dok-pdf-qr"></div>
+                  <div class="dok-caption">Scan QR untuk melihat lampiran dokumen PDF</div>
+                  <div class="no-print" style="margin-top:8px;">
+                    <a class="btn-open-doc" href="${esc(linkFile)}" target="_blank" rel="noopener">Buka Lampiran PDF</a>
+                  </div>
+                </div>
+              </div>`;
+          }
         } else {
           const uFoto = getPhotoUrls(linkFile);
           dokHtml = `
-            <div class="rep-sec-bar" style="background:${warnaUtama};">${kodeDok}. DOKUMENTASI KEGIATAN</div>
-            <div class="dok-box">
-              <img class="dok-foto" src="${esc(uFoto.thumb || linkFile)}" alt="Dokumentasi Kegiatan"
-                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(uFoto.fallbackFull || linkFile)}';}"
-                onclick="bukaLightbox('${esc(uFoto.full || linkFile)}','${esc(uFoto.fallbackFull || "")}')" />
+            <div class="rep-block">
+              <div class="rep-sec-bar" style="${styleSecBar}">${kodeDok}. DOKUMENTASI KEGIATAN</div>
+              <div class="dok-box">
+                <img class="dok-foto" src="${esc(uFoto.thumb || linkFile)}" alt="Dokumentasi Kegiatan"
+                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(uFoto.fallbackFull || linkFile)}';}"
+                  onclick="bukaLightbox('${esc(uFoto.full || linkFile)}','${esc(uFoto.fallbackFull || "")}')" />
+              </div>
             </div>`;
         }
       }
@@ -2864,102 +2969,125 @@
       const namaTeknisiFinal = (teknisi && teknisi !== "-") ? teknisi : "Kahfi Muhammad, A.Md.T.";
 
       const colAtasanHtml = adaAtasan ? `
-        <div class="ttd-col">
+        <td class="ttd-col">
           <div>${isExternal ? "Pihak External," : "Mengetahui,"}</div>
           <div>${esc(jabatanAtasan || "")}&nbsp;</div>
           <div class="ttd-img-box">
             ${ttdAtasanUrls.primary ? `<img src="${esc(ttdAtasanUrls.primary)}" alt="TTD ${isExternal ? "Pihak External" : "Mengetahui"}" onerror="if(!this.dataset.fb && '${esc(ttdAtasanUrls.fallback)}'){this.dataset.fb='1';this.src='${esc(ttdAtasanUrls.fallback)}';}else{this.style.display='none';}" />` : ""}
           </div>
           ${namaAtasan ? `<div class="ttd-name">${esc(namaAtasan)}</div>` : `<div>( ........................................ )</div>`}
-        </div>` : `<div class="ttd-col"></div>`;
+        </td>` : `<td class="ttd-col"></td>`;
 
       const colTeknisiHtml = `
-        <div class="ttd-col">
+        <td class="ttd-col">
           <div>Sepaku, ${esc(tglSurat)}</div>
           <div>Teknisi Elektromedis</div>
           <div class="ttd-img-box">
             ${ttdTeknisiUrls.primary ? `<img src="${esc(ttdTeknisiUrls.primary)}" alt="TTD Teknisi" onerror="if(!this.dataset.fb && '${esc(ttdTeknisiUrls.fallback)}'){this.dataset.fb='1';this.src='${esc(ttdTeknisiUrls.fallback)}';}else{this.style.display='none';}" />` : ""}
           </div>
           <div class="ttd-name">${esc(namaTeknisiFinal)}</div>
-        </div>`;
+        </td>`;
 
       const paper = $("pdf-paper");
       paper.className = `pdf-paper${reportOpt.isTimes ? " font-serif" : ""}${reportOpt.isF4 ? " size-f4" : ""}`;
       paper.innerHTML = `
-        <div class="kop-wrap">
-          <img class="kop-logo" src="logo_rs.png" alt="Logo RSUD Sepaku" onerror="this.style.display='none'" />
-          <div class="kop-text">
-            <div class="kop-line1">PEMERINTAH KABUPATEN PENAJAM PASER UTARA</div>
-            <div class="kop-line2">RUMAH SAKIT UMUM DAERAH SEPAKU</div>
-            <div class="kop-line3">Jl. Negara Km. 38, Kec. Sepaku, Kabupaten Penajam Paser Utara, Kalimantan Timur</div>
-          </div>
-        </div>
-
-        <div class="doc-title-box">
-          <div class="doc-title-main" style="color:${warnaUtama};">${esc(judulDokumenTindakan(tindakan, adaDataPreventif))}</div>
-          <div class="doc-title-no">Nomor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/LKPP-ALATMEDIS/${tahunSurat}</div>
-        </div>
-
-        <div class="rep-sec-bar" style="background:${warnaUtama};">A. IDENTITAS ALAT MEDIS</div>
-        <table class="rep-table">
-          <colgroup><col style="width:16%;"><col style="width:34%;"><col style="width:17%;"><col style="width:33%;"></colgroup>
+        <table class="print-wrapper">
+          <thead><tr><td><div class="print-margin-top"></div></td></tr></thead>
           <tbody>
             <tr>
-              <td class="lbl">ID Alat</td><td style="font-weight:700;">${esc(idAlat)}</td>
-              <td class="lbl">Ruangan</td><td style="font-weight:700;">${esc(ruangan)}</td>
-            </tr>
-            <tr>
-              <td class="lbl">Nama Alat</td><td style="font-weight:700;">${esc(namaAlat)}</td>
-              <td class="lbl">Merk / Tipe</td><td style="font-weight:700;">${esc(merkTipe)}</td>
-            </tr>
-            <tr>
-              <td class="lbl">No. Seri (SN)</td><td>${esc(sn)}</td>
-              <td class="lbl">No. Inventaris</td><td>${esc(noInv)}</td>
+              <td class="print-body-cell">
+                <table class="kop-table">
+                  <tr>
+                    <td class="kop-logo-cell">
+                      <img class="kop-logo" src="logo_rs.png" alt="Logo RSUD Sepaku" onerror="this.parentElement.style.display='none'" />
+                    </td>
+                    <td class="kop-text-cell">
+                      <div class="kop-line1">PEMERINTAH KABUPATEN PENAJAM PASER UTARA</div>
+                      <div class="kop-line2">RUMAH SAKIT UMUM DAERAH SEPAKU</div>
+                      <div class="kop-line3">Jl. Negara Km. 38, Kec. Sepaku, Kabupaten Penajam Paser Utara, Kalimantan Timur</div>
+                    </td>
+                  </tr>
+                </table>
+                <div class="kop-double-line"></div>
+
+                <div class="doc-title-box">
+                  <div class="doc-title-main" style="color:${warnaUtama};">${esc(judulDokumenTindakan(tindakan, adaDataPreventif))}</div>
+                  <div class="doc-title-no">Nomor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/LKPP-ALATMEDIS/${tahunSurat}</div>
+                </div>
+
+                <div class="rep-block">
+                  <div class="rep-sec-bar" style="${styleSecBar}">A. IDENTITAS ALAT MEDIS</div>
+                  <table class="rep-table">
+                    <colgroup><col style="width:16%;"><col style="width:34%;"><col style="width:17%;"><col style="width:33%;"></colgroup>
+                    <tbody>
+                      <tr>
+                        <td class="lbl">ID Alat</td><td style="font-weight:700;">${esc(idAlat)}</td>
+                        <td class="lbl">Ruangan</td><td style="font-weight:700;">${esc(ruangan)}</td>
+                      </tr>
+                      <tr>
+                        <td class="lbl">Nama Alat</td><td style="font-weight:700;">${esc(namaAlat)}</td>
+                        <td class="lbl">Merk / Tipe</td><td style="font-weight:700;">${esc(merkTipe)}</td>
+                      </tr>
+                      <tr>
+                        <td class="lbl">No. Seri (SN)</td><td>${esc(sn)}</td>
+                        <td class="lbl">No. Inventaris</td><td>${esc(noInv)}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="rep-block">
+                  <div class="rep-sec-bar" style="${styleSecBar}">B. RINCIAN PEKERJAAN</div>
+                  <table class="rep-table">
+                    <colgroup><col style="width:130px;"><col></colgroup>
+                    <tbody>
+                      <tr><td class="lbl">Waktu Pengerjaan</td><td>${esc(wktPengerjaan)}</td></tr>
+                      <tr><td class="lbl">Jenis Tindakan</td><td style="font-weight:700;color:${warnaUtama};">${esc(tindakan)}</td></tr>
+                      <tr><td class="lbl">Teknisi Pelaksana</td><td>${esc(teknisi)}</td></tr>
+                      <tr><td class="lbl">Uraian / Kendala</td><td>${esc(keterangan).replace(/\n/g, "<br>")}</td></tr>
+                      <tr><td class="lbl">Suku Cadang Diganti</td><td>${esc(part)}</td></tr>
+                      <tr><td class="lbl">Kondisi Akhir Alat</td><td style="font-weight:700;color:${wrnKond};">${esc(kondisi)}</td></tr>
+                      <tr><td class="lbl">Status Operasional</td><td style="font-weight:700;color:${wrnStat};">${esc(statusAkhir)}</td></tr>
+                      ${extraKorektifRows}
+                    </tbody>
+                  </table>
+                </div>
+
+                ${bagianInspeksiHtml}
+                ${dokHtml}
+
+                <div class="rep-sign-section">
+                  <p class="rep-closing">
+                    Demikian lembar kerja ini dibuat dengan sebenar-benarnya untuk dapat dipergunakan sebagaimana mestinya sebagai bukti dokumentasi tindakan pemeliharaan/perbaikan alat medis.
+                  </p>
+                  <table class="ttd-table">
+                    <tr>
+                      ${colAtasanHtml}
+                      ${colTeknisiHtml}
+                    </tr>
+                  </table>
+                </div>
+
+                <table class="rep-footer">
+                  <tr>
+                    <td style="text-align:left;">SITRA-MEDIS RSUD Sepaku • ID Alat: ${esc(idAlat)} (${esc(namaAlat)})</td>
+                    <td style="text-align:right;">Dokumen Elektronik</td>
+                  </tr>
+                </table>
+              </td>
             </tr>
           </tbody>
+          <tfoot><tr><td><div class="print-margin-bottom"></div></td></tr></tfoot>
         </table>
-
-        <div class="rep-sec-bar" style="background:${warnaUtama};">B. RINCIAN PEKERJAAN</div>
-        <table class="rep-table">
-          <colgroup><col style="width:135px;"><col></colgroup>
-          <tbody>
-            <tr><td class="lbl">Waktu Pengerjaan</td><td>${esc(wktPengerjaan)}</td></tr>
-            <tr><td class="lbl">Jenis Tindakan</td><td style="font-weight:700;color:${warnaUtama};">${esc(tindakan)}</td></tr>
-            <tr><td class="lbl">Teknisi Pelaksana</td><td>${esc(teknisi)}</td></tr>
-            <tr><td class="lbl">Uraian / Kendala</td><td>${esc(keterangan).replace(/\n/g, "<br>")}</td></tr>
-            <tr><td class="lbl">Suku Cadang Diganti</td><td>${esc(part)}</td></tr>
-            <tr><td class="lbl">Kondisi Akhir Alat</td><td style="font-weight:700;color:${wrnKond};">${esc(kondisi)}</td></tr>
-            <tr><td class="lbl">Status Operasional</td><td style="font-weight:700;color:${wrnStat};">${esc(statusAkhir)}</td></tr>
-            ${extraKorektifRows}
-          </tbody>
-        </table>
-
-        ${bagianInspeksiHtml}
-        ${dokHtml}
-
-        <p class="rep-closing">
-          Demikian lembar kerja ini dibuat dengan sebenar-benarnya untuk dapat dipergunakan sebagaimana mestinya sebagai bukti dokumentasi tindakan pemeliharaan/perbaikan alat medis.
-        </p>
-
-        <div class="ttd-grid">
-          ${colAtasanHtml}
-          ${colTeknisiHtml}
-        </div>
-
-        <div class="rep-footer">
-          <span>SITRA-MEDIS RSUD Sepaku • ID Alat: ${esc(idAlat)} (${esc(namaAlat)})</span>
-          <span>Dokumen Elektronik</span>
-        </div>
       `;
 
-      // Generate QR Code untuk lampiran PDF bila ada
       const qrDokHolder = $("dok-pdf-qr");
-      if (qrDokHolder && linkFile && isDokumenPdf) {
-        renderQRToElement(qrDokHolder, linkFile, 110);
+      if (qrDokHolder && linkFile && isDokumenPdf && !reportOpt.isPdfGambar) {
+        renderQRToElement(qrDokHolder, linkFile, 96);
       }
     }
 
-    // Event toggle opsi laporan live
+    // Event toggle opsi laporan live (Lampiran QR/Gambar, Kertas, Huruf, Tgl TTD)
     document.querySelectorAll("#pdf-optbar .opt-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         const grup = chip.dataset.opt;
@@ -2967,6 +3095,7 @@
         document.querySelectorAll(`#pdf-optbar .opt-chip[data-opt="${grup}"]`).forEach((c) => {
           c.classList.toggle("active", c === chip);
         });
+        if (grup === "lampiran") reportOpt.isPdfGambar = (val === "gambar");
         if (grup === "kertas") reportOpt.isF4 = (val === "F4");
         if (grup === "huruf") reportOpt.isTimes = (val === "times");
         if (grup === "tgl") reportOpt.isHariIni = (val === "hariini");
