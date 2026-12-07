@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <style id="dynamic-page-style">@page { size: 210mm 297mm; margin: 0 !important; }</style>
   <style>
     :root {
@@ -114,12 +115,8 @@
       margin: 0 auto;
       padding: 14px 14px 40px;
     }
-    .detail-layout {
-      display: block;
-    }
-    .detail-left-col, .detail-right-col {
-      min-width: 0;
-    }
+    .detail-layout { display: block; }
+    .detail-left-col, .detail-right-col { min-width: 0; }
 
     @media (min-width: 900px) {
       .top-bar { padding: 14px 28px; }
@@ -171,12 +168,7 @@
     }
     @media (min-width: 600px) { .main-photo-box { height: 270px; } }
     @media (min-width: 900px) { .main-photo-box { height: 245px; } }
-    .main-photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .main-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .photo-placeholder {
       color: #94A3B8;
       font-size: 14px;
@@ -197,11 +189,7 @@
       border-radius: 8px;
       backdrop-filter: blur(4px);
     }
-    .thumb-strip {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .thumb-strip { display: flex; gap: 8px; margin-top: 10px; }
     .thumb-card {
       width: 96px;
       height: 68px;
@@ -460,10 +448,7 @@
 
     /* ===== LCC ADMINISTRASI (TAB 4) ===== */
     .lcc-summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
-    @media (min-width: 900px) {
-      .lcc-summary-grid { grid-template-columns: repeat(3, 1fr); }
-      .lcc-stat.full { grid-column: auto; }
-    }
+    @media (min-width: 900px) { .lcc-summary-grid { grid-template-columns: repeat(3, 1fr); } }
     .lcc-stat { background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .lcc-stat.full { grid-column: 1 / -1; background: #E3F2FD; border-color: #BBDEFB; }
     @media (min-width: 900px) { .lcc-stat.full { grid-column: auto; } }
@@ -560,9 +545,7 @@
       .modal-backdrop { align-items: center; padding: 20px; }
       .modal-sheet { border-radius: 20px; max-height: 86vh; }
     }
-    @media (min-width: 900px) {
-      .modal-sheet { max-width: 880px; }
-    }
+    @media (min-width: 900px) { .modal-sheet { max-width: 880px; } }
     @keyframes sheetUp {
       from { transform: translateY(36px); opacity: 0.6; }
       to { transform: translateY(0); opacity: 1; }
@@ -857,7 +840,7 @@
 
     .empty-state { text-align: center; padding: 28px 16px; color: var(--text-muted); font-size: 13px; }
 
-    /* ===== PDF REPORT PREVIEW VIEWER (FULLSCREEN MODAL — ALA DAFTARREKAMACTIVITY) ===== */
+    /* ===== PDF REPORT PREVIEW VIEWER (EXACT PAGINATED SHEETS ALA BUKTI_KERJA_HP) ===== */
     .pdf-modal {
       position: fixed;
       inset: 0;
@@ -941,77 +924,112 @@
     .pdf-viewport {
       flex: 1;
       overflow: auto;
-      padding: 16px 12px 24px;
+      padding: 16px 12px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
-
-    /* LEMBAR KERTAS LAPORAN RESMI (IDENTIK ANTARA PREVIEW & HASIL PRINT PDF) */
-    .pdf-paper {
+    .pdf-pages-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
       width: 100%;
-      max-width: 794px;
-      background: #fff;
-      color: #0F172A;
+    }
+
+    /* PEMBUNGKUS SKALA PER HALAMAN (SUPAYA HP & LAPTOP PERSIS SAMA KAYA HASIL CETAK) */
+    .pdf-page-wrap {
+      position: relative;
+      flex-shrink: 0;
+      overflow: hidden;
       border-radius: 4px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-      padding: 26px 28px 22px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+      background: #FFFFFF;
+    }
+
+    /* LEMBAR KERTAS NYATA (A4: 794x1120px | F4: 816x1244px — IDENTIK DENGAN PDF ANDROID) */
+    .pdf-sheet {
+      position: relative;
+      width: 794px;
+      height: 1120px;
+      background: #FFFFFF;
+      color: #0F172A;
+      padding: 36px 56px 54px 56px;
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 11.5px;
+      font-size: 12.2px;
       line-height: 1.32;
+      transform-origin: top left;
+      overflow: hidden;
     }
-    .pdf-paper.font-serif { font-family: "Times New Roman", Times, Georgia, serif; }
-    .pdf-paper.size-f4 { max-width: 816px; }
-    @media (max-width: 520px) {
-      .pdf-paper { padding: 16px 12px 16px; font-size: 10.5px; }
+    .pdf-sheet.size-f4 {
+      width: 816px;
+      height: 1244px;
+    }
+    .pdf-sheet.font-serif {
+      font-family: "Times New Roman", Times, Georgia, serif;
     }
 
-    /* Pembungkus tabel cetak agar margin atas/bawah terjaga di semua halaman */
-    .print-wrapper { width: 100%; border-collapse: collapse; }
-    .print-wrapper > thead, .print-wrapper > tfoot { display: none; }
-    .print-body-cell { padding: 0; }
+    /* HEADER HALAMAN 2+ (PERSIS HP: "Lanjutan Lembar Kerja — Nama Alat (ID: X)") */
+    .pdf-cont-header {
+      font-size: 12px;
+      font-weight: 700;
+      padding-bottom: 6px;
+      border-bottom: 1.2px solid #94A3B8;
+      margin-bottom: 14px;
+    }
 
+    /* FOOTER HALAMAN (TERKUNCI DI BAWAH SETIAP HALAMAN PERSIS HP: "Halaman 1", "Halaman 2") */
+    .pdf-sheet-footer {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      bottom: 22px;
+      padding-top: 6px;
+      border-top: 1px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-style: italic;
+      color: #64748B;
+      background: #FFFFFF;
+    }
+
+    /* KOP SURAT HALAMAN 1 */
     .kop-table {
       width: 100%;
       border-collapse: collapse;
-      border-bottom: 2.5px solid #0F172A;
+      border-bottom: 2.8px solid #0F172A;
       margin-bottom: 3px;
     }
-    .kop-double-line {
-      height: 1px;
-      background: #475569;
-      margin-bottom: 10px;
-    }
-    .kop-logo-cell { width: 58px; vertical-align: middle; padding-bottom: 6px; }
-    .kop-logo { width: 52px; height: 52px; object-fit: contain; display: block; }
-    .kop-text-cell { text-align: center; vertical-align: middle; padding-bottom: 6px; }
-    .kop-line1 { font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; }
-    .kop-line2 { font-size: 15px; font-weight: 800; letter-spacing: 0.02em; margin: 1px 0; }
-    .kop-line3 { font-size: 9.5px; font-style: italic; color: #475569; }
+    .kop-double-line { height: 1px; background: #475569; margin-bottom: 13px; }
+    .kop-logo-cell { width: 72px; vertical-align: middle; padding-bottom: 8px; }
+    .kop-logo { width: 64px; height: 64px; object-fit: contain; display: block; }
+    .kop-text-cell { text-align: center; vertical-align: middle; padding-bottom: 8px; }
+    .kop-line1 { font-size: 13.5px; font-weight: 700; letter-spacing: 0.02em; }
+    .kop-line2 { font-size: 17.5px; font-weight: 800; letter-spacing: 0.02em; margin: 1px 0; }
+    .kop-line3 { font-size: 11px; font-style: italic; color: #475569; }
 
-    .doc-title-box { text-align: center; margin: 10px 0 9px; }
-    .doc-title-main { font-size: 12.5px; font-weight: 800; letter-spacing: 0.01em; }
-    .doc-title-no { font-size: 10.5px; margin-top: 2px; color: #0F172A; }
+    .doc-title-box { text-align: center; margin: 12px 0 12px; }
+    .doc-title-main { font-size: 14.8px; font-weight: 800; letter-spacing: 0.01em; }
+    .doc-title-no { font-size: 12.5px; margin-top: 3px; color: #0F172A; }
 
-    .rep-block { margin-bottom: 8px; }
+    .rep-block { margin-bottom: 11px; }
     .rep-sec-bar {
-      color: #fff;
-      font-size: 10.5px;
+      color: #FFFFFF;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 4.5px 9px;
+      padding: 5.5px 10px;
       letter-spacing: 0.02em;
-      break-after: avoid;
-      page-break-after: avoid;
     }
     .rep-table {
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
     }
-    .rep-table tr { break-inside: avoid; page-break-inside: avoid; }
     .rep-table th, .rep-table td {
-      border: 0.8pt solid #94A3B8;
-      padding: 4px 6.5px;
+      border: 1px solid #94A3B8;
+      padding: 5px 8px;
       vertical-align: middle;
       word-break: break-word;
     }
@@ -1020,7 +1038,7 @@
       box-shadow: inset 0 0 0 1000px #EEF2F6;
       color: #0F172A;
       font-weight: 700;
-      font-size: 10px;
+      font-size: 11.8px;
       text-align: center;
     }
     .rep-table th.left { text-align: left; }
@@ -1029,7 +1047,7 @@
       box-shadow: inset 0 0 0 1000px #F8FAFC;
       color: #475569;
       font-weight: 700;
-      font-size: 10px;
+      font-size: 11.8px;
     }
     .rep-table tr.zebra td {
       background-color: #F8FAFC;
@@ -1037,109 +1055,121 @@
     }
     .rep-table td.center { text-align: center; }
 
-    /* Inline-block checkboxes agar posisi 100% stabil di layar maupun hasil Print PDF */
-    .chk-wrap { line-height: 1.75; }
+    /* CHECKBOX INLINE-BLOCK STABIL DI LAYAR & PRINT */
+    .chk-wrap { line-height: 1.85; }
     .chk-item {
       display: inline-block;
-      margin-right: 12px;
-      font-size: 10px;
+      margin-right: 14px;
+      font-size: 11.2px;
       white-space: nowrap;
       vertical-align: middle;
     }
     .chk-box {
       display: inline-block;
-      width: 12px;
-      height: 12px;
-      border: 1px solid #0F172A;
+      width: 13px;
+      height: 13px;
+      border: 1.2px solid #0F172A;
       text-align: center;
       line-height: 11px;
       vertical-align: -2px;
-      margin-right: 4px;
-      background: #fff;
+      margin-right: 5px;
+      background: #FFFFFF;
     }
     .chk-box svg { display: inline-block; vertical-align: middle; }
 
+    /* KOTAK DOKUMENTASI TUNGGAL & GRID 2 KOLOM MULTI-GAMBAR / MULTI-HALAMAN PDF */
     .dok-box {
-      border: 0.8pt solid #94A3B8;
+      border: 1px solid #94A3B8;
       border-top: none;
-      padding: 9px 10px;
+      padding: 12px;
       text-align: center;
-      break-inside: avoid;
-      page-break-inside: avoid;
+      background: #FFFFFF;
     }
     .dok-foto {
       max-width: 100%;
-      max-height: 185px;
+      max-height: 290px;
+      object-fit: contain;
+      border: 1.2px solid #94A3B8;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .dok-foto.single-pdf-img {
+      max-height: 520px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .dok-grid-row {
+      border: 1px solid #94A3B8;
+      border-top: none;
+      padding: 10px 10px 8px;
+      background: #FFFFFF;
+    }
+    .dok-grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .dok-grid-cell {
+      width: 50%;
+      padding: 4px 7px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .dok-grid-cell.full-center { width: 100%; }
+    .dok-grid-img {
+      max-width: 100%;
+      max-height: 390px;
       object-fit: contain;
       border: 1px solid #94A3B8;
       cursor: pointer;
       display: inline-block;
-    }
-    .dok-foto.pdf-doc-img {
-      max-height: 440px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+      background: #FFFFFF;
     }
     .dok-qr-holder {
       display: inline-block;
-      padding: 5px;
-      background: #fff;
+      padding: 6px;
+      background: #FFFFFF;
       border: 1px solid #CBD5E1;
       border-radius: 6px;
     }
     .dok-caption {
-      font-size: 9.5px;
+      font-size: 10.8px;
       font-style: italic;
       color: #475569;
       margin-top: 5px;
     }
 
-    .rep-sign-section {
-      break-inside: avoid;
-      page-break-inside: avoid;
-      margin-top: 10px;
-    }
+    /* BLOK PENUTUP & TANDA TANGAN */
+    .rep-sign-section { margin-top: 14px; }
     .rep-closing {
       text-align: justify;
-      font-size: 10.5px;
-      line-height: 1.38;
+      font-size: 12.2px;
+      line-height: 1.4;
     }
-
     .ttd-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 14px;
+      margin-top: 20px;
     }
     .ttd-col {
       width: 50%;
       text-align: center;
       vertical-align: top;
-      font-size: 10.5px;
-      padding: 0 8px;
+      font-size: 12.4px;
+      padding: 0 10px;
     }
     .ttd-img-box {
-      height: 58px;
-      line-height: 58px;
+      height: 76px;
+      line-height: 76px;
       text-align: center;
       margin: 4px auto;
     }
     .ttd-img-box img {
-      max-width: 135px;
-      max-height: 56px;
+      max-width: 165px;
+      max-height: 72px;
       object-fit: contain;
       vertical-align: middle;
     }
-    .ttd-name { font-weight: 700; text-decoration: underline; margin-top: 3px; }
-
-    .rep-footer {
-      margin-top: 14px;
-      padding-top: 5px;
-      border-top: 0.8pt solid #CBD5E1;
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 8.5px;
-      font-style: italic;
-      color: #64748B;
-    }
+    .ttd-name { font-weight: 700; text-decoration: underline; margin-top: 4px; }
 
     .pdf-bottombar {
       background: #1E293B;
@@ -1215,7 +1245,7 @@
     .footer-note { text-align: center; font-size: 11px; color: #94A3B8; margin-top: 18px; }
     .hidden { display: none !important; }
 
-    /* ===== MODE CETAK / SIMPAN PDF PRESISI (TANPA URL & IDENTIK DENGAN PREVIEW) ===== */
+    /* ===== MODE CETAK PDF 1:1 WYSIWYG (IDENTIK PERSIS DENGAN CETAKAN HP) ===== */
     @media print {
       * {
         -webkit-print-color-adjust: exact !important;
@@ -1248,38 +1278,33 @@
         padding: 0 !important;
         display: block !important;
       }
-      .pdf-paper {
-        max-width: 100% !important;
-        width: 100% !important;
+      .pdf-pages-container {
+        display: block !important;
+        gap: 0 !important;
+      }
+      .pdf-page-wrap {
+        width: 794px !important;
+        height: 1120px !important;
+        margin: 0 auto !important;
         box-shadow: none !important;
         border-radius: 0 !important;
-        padding: 0 !important;
-        font-size: 9.2pt !important;
-        line-height: 1.28 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        overflow: hidden !important;
       }
-      .print-wrapper > thead { display: table-header-group !important; }
-      .print-wrapper > tfoot { display: table-footer-group !important; }
-      .print-margin-top { height: 10mm !important; }
-      .print-margin-bottom { height: 10mm !important; }
-      .print-body-cell { padding: 0 12mm !important; }
-
-      .kop-logo { width: 44pt !important; height: 44pt !important; }
-      .kop-logo-cell { width: 50pt !important; }
-      .kop-line1 { font-size: 10pt !important; }
-      .kop-line2 { font-size: 13pt !important; }
-      .kop-line3 { font-size: 8.2pt !important; }
-      .doc-title-main { font-size: 11pt !important; }
-      .doc-title-no { font-size: 9pt !important; }
-      .rep-sec-bar { font-size: 9pt !important; padding: 3.5pt 7pt !important; }
-      .rep-table th, .rep-table td { padding: 3pt 5.5pt !important; font-size: 8.6pt !important; }
-      .rep-table td.lbl { font-size: 8.5pt !important; }
-      .chk-item { font-size: 8.4pt !important; margin-right: 9pt !important; }
-      .dok-foto { max-height: 140pt !important; }
-      .dok-foto.pdf-doc-img { max-height: 310pt !important; }
-      .rep-closing, .ttd-col { font-size: 9pt !important; }
-      .ttd-img-box { height: 46pt !important; line-height: 46pt !important; }
-      .ttd-img-box img { max-height: 44pt !important; max-width: 115pt !important; }
-      .rep-footer { font-size: 7.5pt !important; }
+      .pdf-page-wrap.size-f4 {
+        width: 816px !important;
+        height: 1244px !important;
+      }
+      .pdf-page-wrap:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      .pdf-sheet {
+        transform: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
     }
   </style>
 </head>
@@ -1343,17 +1368,17 @@
             <div class="gallery-wrap">
               <div class="main-photo-box" id="main-photo-box">
                 <div class="photo-placeholder" id="main-photo-placeholder">FOTO 1 KOSONG</div>
-                <img id="main-photo-img" class="hidden" alt="Foto Alat Medis" />
+                <img id="main-photo-img" class="hidden" referrerpolicy="no-referrer" alt="Foto Alat Medis" />
                 <div class="badge-zoom hidden" id="badge-zoom-hint">Ketuk untuk perbesar</div>
               </div>
               <div class="thumb-strip">
                 <div class="thumb-card active" id="thumb-1">
                   <div class="photo-placeholder">FOTO 1</div>
-                  <img id="thumb-1-img" class="hidden" alt="Foto 1" />
+                  <img id="thumb-1-img" class="hidden" referrerpolicy="no-referrer" alt="Foto 1" />
                 </div>
                 <div class="thumb-card" id="thumb-2">
                   <div class="photo-placeholder">FOTO 2</div>
-                  <img id="thumb-2-img" class="hidden" alt="Foto 2" />
+                  <img id="thumb-2-img" class="hidden" referrerpolicy="no-referrer" alt="Foto 2" />
                 </div>
               </div>
             </div>
@@ -1564,8 +1589,8 @@
       </div>
     </div>
 
-    <div class="pdf-viewport">
-      <article class="pdf-paper" id="pdf-paper"></article>
+    <div class="pdf-viewport" id="pdf-viewport">
+      <div class="pdf-pages-container" id="pdf-pages-container"></div>
     </div>
 
     <div class="pdf-bottombar" id="pdf-bottombar">
@@ -1584,7 +1609,7 @@
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
           </svg>
-          <span>Download / Cetak PDF</span>
+          <span id="lbl-pdf-download">Download / Cetak PDF</span>
         </button>
         <button type="button" class="pdf-act-btn close-btn" id="btn-close-pdf-bot">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -1600,12 +1625,11 @@
   <!-- FULLSCREEN IMAGE LIGHTBOX -->
   <div class="lightbox" id="lightbox">
     <button class="lightbox-close" id="btn-close-lightbox" type="button">TUTUP (X)</button>
-    <img id="lightbox-img" alt="Pratinjau Foto Penuh" />
+    <img id="lightbox-img" referrerpolicy="no-referrer" alt="Pratinjau Foto Penuh" />
   </div>
-
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwNF8_mfk0NLjkGshsmZZeT0Hym7s8WL7oJR73x4HyYKzKdAPMjJcs9_-7qgplNyqA3/exec";
-    const CACHE_PREFIX = "SITRA_PUBLIK_V5_";
+    const CACHE_PREFIX = "SITRA_PUBLIK_V6_";
 
     let stateAlat = null;
     let stateRekam = [];
@@ -1617,6 +1641,7 @@
     // State pratinjau laporan PDF
     let activeReportItem = null;
     let reportOpt = { isF4: false, isTimes: false, isHariIni: false, isPdfGambar: false };
+    let renderToken = 0;
 
     // State grafik aktivitas riwayat
     let chartState = {
@@ -1666,23 +1691,25 @@
     }
 
     function getPhotoUrls(rawUrl) {
-      const idDrive = getDriveId(rawUrl);
-      if (!idDrive) return { thumb: "", full: "", fallbackFull: "" };
+      const s = normUrl(rawUrl);
+      const idDrive = getDriveId(s);
+      if (!idDrive) return { thumb: s, full: s, fallbackFull: s };
       return {
-        thumb: `https://drive.google.com/thumbnail?id=${idDrive}&sz=w800`,
+        thumb: `https://drive.google.com/thumbnail?id=${idDrive}&sz=w1000`,
         full: `https://drive.google.com/thumbnail?id=${idDrive}&sz=w1600`,
         fallbackFull: `https://lh3.googleusercontent.com/d/${idDrive}=s1600`
       };
     }
 
     function getTtdUrls(rawUrl) {
-      const s = strVal(rawUrl, "");
-      if (!s || s === "-") return { primary: "", fallback: "" };
+      const s = normUrl(rawUrl);
+      if (!s) return { primary: "", fallback1: "", fallback2: "" };
       const idDrive = getDriveId(s);
-      if (!idDrive) return { primary: s, fallback: "" };
+      if (!idDrive) return { primary: s, fallback1: "", fallback2: "" };
       return {
         primary: `https://lh3.googleusercontent.com/d/${idDrive}=s0`,
-        fallback: `https://drive.google.com/thumbnail?id=${idDrive}&sz=w600`
+        fallback1: `https://drive.google.com/thumbnail?id=${idDrive}&sz=w600`,
+        fallback2: `https://drive.google.com/uc?export=view&id=${idDrive}`
       };
     }
 
@@ -1690,6 +1717,36 @@
       const s = strVal(u, "");
       if (!s || s === "-") return "";
       return /^https?:\/\//i.test(s) ? s : `https://${s}`;
+    }
+
+    // Ekstrak SEMUA tautan dokumentasi jika ada lebih dari satu (dipisah koma, baris baru, titik koma, atau |)
+    function ekstrakDaftarLampiran(item) {
+      const mentahList = [];
+      const kandidatKeys = ["link_file", "link", "link_foto", "link_foto1", "link_foto2", "lampiran"];
+      for (const k of kandidatKeys) {
+        if (!item || !item[k]) continue;
+        if (Array.isArray(item[k])) {
+          item[k].forEach((x) => { const v = strVal(x, ""); if (v && v !== "-") mentahList.push(v); });
+        } else {
+          const raw = strVal(item[k], "");
+          if (raw && raw !== "-") {
+            raw.split(/[\n,;|]+/).forEach((part) => {
+              const p = part.trim();
+              if (p && p !== "-") mentahList.push(p);
+            });
+          }
+        }
+      }
+      const unik = [];
+      const seen = new Set();
+      for (const raw of mentahList) {
+        const u = normUrl(raw);
+        if (u && !seen.has(u)) {
+          seen.add(u);
+          unik.push(u);
+        }
+      }
+      return unik;
     }
 
     // ===== KLASIFIKASI TINDAKAN =====
@@ -2327,7 +2384,7 @@
         if (idDrv && !isPdf) {
           const thumbDrv = `https://drive.google.com/thumbnail?id=${idDrv}&sz=w200`;
           return `<a class="item-thumb" href="${esc(link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-            <img src="${esc(thumbDrv)}" alt="Dokumen" loading="lazy" onerror="this.outerHTML='<div class=\\'item-thumb-pdf\\'><span>FILE</span></div>'" />
+            <img src="${esc(thumbDrv)}" referrerpolicy="no-referrer" alt="Dokumen" loading="lazy" onerror="this.outerHTML='<div class=\\'item-thumb-pdf\\'><span>FILE</span></div>'" />
           </a>`;
         }
         return `<a class="item-thumb" href="${esc(link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
@@ -2340,7 +2397,7 @@
 
       const urls = getPhotoUrls(link);
       return `<div class="item-thumb" onclick="event.stopPropagation(); bukaLightbox('${esc(urls.full || link)}','${esc(urls.fallbackFull || "")}')">
-        <img src="${esc(urls.thumb || link)}" alt="Lampiran" loading="lazy" />
+        <img src="${esc(urls.thumb || link)}" referrerpolicy="no-referrer" alt="Lampiran" loading="lazy" />
       </div>`;
     }
 
@@ -2508,7 +2565,8 @@
         const stat = ambilField(r, ["status"]);
         const part = ambilField(r, ["part", "sparepart", "suku_cadang"]);
         const teknisi = ambilField(r, ["teknisi"]);
-        const linkLampiran = ambilField(r, ["link_file", "link"], "");
+        const semuaLampiran = ekstrakDaftarLampiran(r);
+        const linkUtama = semuaLampiran[0] || "";
         const wrnKond = kond.toLowerCase() === "baik" ? "#2E7D32" : (kond.toLowerCase().includes("ringan") ? "#E65100" : "#C62828");
         const wrnStat = stat.toLowerCase() === "laik pakai" ? "#2E7D32" : (stat.toLowerCase().includes("catatan") ? "#E65100" : "#C62828");
 
@@ -2516,7 +2574,7 @@
           <div class="item-card clickable" onclick="bukaLaporanRekam(${idxAsli})">
             <div class="item-accent" style="background:${aksen}"></div>
             <div class="item-content">
-              ${renderThumbLampiran(linkLampiran, r.tipe_file, false)}
+              ${renderThumbLampiran(linkUtama, r.tipe_file, false)}
               <div class="item-main">
                 <div class="item-header-row">
                   <div class="item-date">${esc(tgl)}</div>
@@ -2649,11 +2707,97 @@
     };
 
     // ====================================================================
-    // PRATINJAU LAPORAN LEMBAR KERJA + TTD + TOGGLE QR/GAMBAR + PRINT PDF
+    // MESIN PAGINASI LAPORAN PDF 1:1 (IDENTIK DENGAN BUKTI_KERJA_HP.PDF)
     // ====================================================================
-    function svgCentang(color, size = 12) {
+    function svgCentang(color, size = 13) {
       return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
     }
+
+    function tungguSemuaGambarDiWadah(containerEl, timeoutMs = 4000) {
+      const imgs = Array.from(containerEl.querySelectorAll("img"));
+      if (!imgs.length) return Promise.resolve();
+      return new Promise((resolve) => {
+        let selesai = false;
+        const done = () => { if (!selesai) { selesai = true; resolve(); } };
+        const timer = setTimeout(done, timeoutMs);
+        let pending = 0;
+        imgs.forEach((img) => {
+          if (img.complete && img.naturalWidth > 0) return;
+          pending++;
+          const onFinish = () => {
+            pending--;
+            if (pending <= 0) { clearTimeout(timer); done(); }
+          };
+          img.addEventListener("load", onFinish, { once: true });
+          img.addEventListener("error", onFinish, { once: true });
+        });
+        if (pending === 0) { clearTimeout(timer); done(); }
+      });
+    }
+
+    // Render semua halaman PDF lampiran ke DataURL (jika PDF dapat diunduh langsung via CORS/API), fallback ke thumbnail Drive
+    async function cobaRenderHalamanPdfLampiran(pdfUrl) {
+      const hasil = [];
+      const idDrv = getDriveId(pdfUrl);
+      if (typeof pdfjsLib !== "undefined") {
+        try {
+          pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          const targetFetch = idDrv ? `https://drive.google.com/uc?export=download&id=${idDrv}` : pdfUrl;
+          const res = await fetch(targetFetch, { mode: "cors" });
+          if (res.ok) {
+            const buf = await res.arrayBuffer();
+            const pdfDoc = await pdfjsLib.getDocument({ data: buf }).promise;
+            for (let p = 1; p <= pdfDoc.numPages; p++) {
+              const page = await pdfDoc.getPage(p);
+              const vp = page.getViewport({ scale: 1.5 });
+              const c = document.createElement("canvas");
+              c.width = vp.width;
+              c.height = vp.height;
+              await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+              hasil.push({
+                src: c.toDataURL("image/jpeg", 0.88),
+                fallback: "",
+                caption: `Halaman ${p} / ${pdfDoc.numPages}`
+              });
+            }
+          }
+        } catch (_) {}
+      }
+      if (hasil.length === 0) {
+        const u = getPhotoUrls(pdfUrl);
+        if (u.full) {
+          hasil.push({
+            src: u.full,
+            fallback: u.fallbackFull,
+            caption: "Lampiran Dokumen PDF (Halaman 1)"
+          });
+        }
+      }
+      return hasil;
+    }
+
+    function sesuaikanSkalaHalamanKeLayar() {
+      const viewport = $("pdf-viewport");
+      const container = $("pdf-pages-container");
+      if (!viewport || !container) return;
+      const availW = Math.max((viewport.clientWidth || window.innerWidth) - 24, 260);
+      const sheetW = reportOpt.isF4 ? 816 : 794;
+      const sheetH = reportOpt.isF4 ? 1244 : 1120;
+      const ratio = Math.min(1, availW / sheetW);
+
+      container.querySelectorAll(".pdf-page-wrap").forEach((wrap) => {
+        wrap.style.width = `${Math.round(sheetW * ratio)}px`;
+        wrap.style.height = `${Math.round(sheetH * ratio)}px`;
+        const sheet = wrap.querySelector(".pdf-sheet");
+        if (sheet) {
+          sheet.style.transform = ratio < 1 ? `scale(${ratio})` : "none";
+        }
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      if ($("pdf-modal").classList.contains("open")) sesuaikanSkalaHalamanKeLayar();
+    });
 
     function bukaLaporanRekam(idx) {
       const item = stateRekam[idx];
@@ -2661,10 +2805,10 @@
       activeReportItem = item;
       reportOpt = { isF4: false, isTimes: false, isHariIni: false, isPdfGambar: false };
 
-      const linkFile = normUrl(ambilField(item, ["link_file", "link"], ""));
+      const semuaLampiran = ekstrakDaftarLampiran(item);
       const tipeFile = strVal(item.tipe_file, "");
-      const isDokumenPdf = Boolean(linkFile) && (tipeFile.toLowerCase().includes("pdf") || linkFile.toLowerCase().includes(".pdf"));
-      $("opt-group-lampiran").classList.toggle("hidden", !isDokumenPdf);
+      const adaPdf = semuaLampiran.some((u) => tipeFile.toLowerCase().includes("pdf") || u.toLowerCase().includes(".pdf"));
+      $("opt-group-lampiran").classList.toggle("hidden", !adaPdf);
 
       document.querySelectorAll("#pdf-optbar .opt-chip").forEach((chip) => {
         const isDefault =
@@ -2675,9 +2819,9 @@
         chip.classList.toggle("active", isDefault);
       });
 
-      renderLaporanPdf();
       $("pdf-modal").classList.add("open");
       document.body.style.overflow = "hidden";
+      renderLaporanPdf();
     }
 
     function tutupLaporanRekam() {
@@ -2687,20 +2831,35 @@
       }
     }
 
+    function fallbackTtdError(imgEl, fb1, fb2) {
+      const step = parseInt(imgEl.dataset.step || "0", 10);
+      if (step === 0 && fb1) {
+        imgEl.dataset.step = "1";
+        imgEl.src = fb1;
+      } else if (step <= 1 && fb2) {
+        imgEl.dataset.step = "2";
+        imgEl.src = fb2;
+      } else {
+        imgEl.style.display = "none";
+      }
+    }
+
     function fallbackPdfImgKeQr(imgEl, linkPdf) {
       const box = imgEl.closest(".dok-box");
       if (!box) return;
+      const qrId = "dok-pdf-qr-fb-" + Math.floor(Math.random() * 100000);
       box.innerHTML = `
-        <div class="dok-qr-holder" id="dok-pdf-qr-fallback"></div>
-        <div class="dok-caption">Pratinjau gambar tidak tersedia untuk file ini — Scan QR untuk membuka PDF</div>
+        <div class="dok-qr-holder" id="${qrId}"></div>
+        <div class="dok-caption">Scan QR untuk melihat lampiran dokumen PDF</div>
         <div class="no-print" style="margin-top:8px;">
           <a class="btn-open-doc" href="${esc(linkPdf)}" target="_blank" rel="noopener">Buka Lampiran PDF</a>
         </div>`;
-      const holder = $("dok-pdf-qr-fallback");
-      if (holder) renderQRToElement(holder, linkPdf, 100);
+      const holder = $(qrId);
+      if (holder) renderQRToElement(holder, linkPdf, 115);
     }
 
-    function renderLaporanPdf() {
+    async function renderLaporanPdf() {
+      const myToken = ++renderToken;
       const item = activeReportItem;
       const alat = stateAlat;
       if (!item || !alat) return;
@@ -2726,19 +2885,17 @@
       const namaAtasan = ambilField(item, ["nama_mengetahui"], "");
       const urlTtdAtasan = ambilField(item, ["ttd_mengetahui"], "");
 
-      const linkFile = normUrl(ambilField(item, ["link_file", "link"], ""));
+      const semuaLampiran = ekstrakDaftarLampiran(item);
+      const linkUtama = semuaLampiran[0] || "";
       const tipeFile = strVal(item.tipe_file, "");
-      const isDokumenPdf = Boolean(linkFile) && (tipeFile.toLowerCase().includes("pdf") || linkFile.toLowerCase().includes(".pdf"));
+      const isLampiranUtamaPdf = Boolean(linkUtama) && (tipeFile.toLowerCase().includes("pdf") || linkUtama.toLowerCase().includes(".pdf"));
 
       const isKorektif = isModeKorektif(tindakan);
       const isExternal = isModeExternal(tindakan);
       const warnaUtama = warnaTindakan(tindakan);
       const styleSecBar = `background-color:${warnaUtama};box-shadow:inset 0 0 0 1000px ${warnaUtama};`;
 
-      const infoLampSub = isDokumenPdf ? (reportOpt.isPdfGambar ? " • Lampiran Gambar" : " • Lampiran QR") : "";
       $("pdf-modal-title").textContent = judulPratinjauTindakan(tindakan);
-      $("pdf-modal-sub").textContent =
-        `${reportOpt.isF4 ? "F4 (Folio)" : "A4"} • ${reportOpt.isTimes ? "Times New Roman" : "Arial"} • Tgl TTD: ${reportOpt.isHariIni ? "Hari Ini" : "Tgl Pengerjaan"}${infoLampSub}`;
       $("pdf-modal-badge").style.background = warnaUtama;
       $("btn-pdf-download").style.background = warnaUtama;
 
@@ -2746,27 +2903,27 @@
         chip.style.background = chip.classList.contains("active") ? warnaUtama : "transparent";
       });
 
-      // margin: 0 !important menghilangkan tanggal, judul & URL link browser saat print PDF
       $("dynamic-page-style").textContent = reportOpt.isF4
         ? "@page { size: 215mm 330mm; margin: 0 !important; }"
         : "@page { size: 210mm 297mm; margin: 0 !important; }";
 
       const btnLamp = $("btn-pdf-lampiran");
-      if (linkFile) {
+      if (linkUtama) {
         btnLamp.classList.remove("hidden");
-        $("lbl-pdf-lampiran").textContent = isDokumenPdf ? "Dokumen" : "Foto";
+        $("lbl-pdf-lampiran").textContent = isLampiranUtamaPdf ? "Dokumen" : (semuaLampiran.length > 1 ? `Foto (${semuaLampiran.length})` : "Foto");
         btnLamp.onclick = () => {
-          if (isDokumenPdf) {
-            window.open(linkFile, "_blank", "noopener");
+          if (isLampiranUtamaPdf) {
+            window.open(linkUtama, "_blank", "noopener");
           } else {
-            const u = getPhotoUrls(linkFile);
-            bukaLightbox(u.full || linkFile, u.fallbackFull || "");
+            const u = getPhotoUrls(linkUtama);
+            bukaLightbox(u.full || linkUtama, u.fallbackFull || "");
           }
         };
       } else {
         btnLamp.classList.add("hidden");
       }
 
+      // Data inspeksi kolom K - W
       const kolomK = isKorektif ? ambilField(item, ["suhu"], "") : normalisasiAngkaDariSheet(item.suhu);
       const kolomL = isKorektif ? ambilField(item, ["kelembapan"], "") : normalisasiAngkaDariSheet(item.kelembapan);
       const pembumian = normalisasiAngkaDariSheet(item.pembumian);
@@ -2806,6 +2963,35 @@
       const wrnKond = kondisi.toLowerCase() === "baik" ? "#1B5E20" : (kondisi.toLowerCase().includes("ringan") ? "#E65100" : (kondisi.toLowerCase().includes("berat") ? "#B71C1C" : "#0F172A"));
       const wrnStat = statusAkhir.toLowerCase() === "laik pakai" ? "#1B5E20" : (statusAkhir.toLowerCase().includes("catatan") ? "#E65100" : (statusAkhir.toLowerCase().includes("tidak") ? "#B71C1C" : "#0F172A"));
 
+      // ===== KUMPULKAN BLOK-BLOK KONTEN UNTUK DIPAGINASI OTOMATIS =====
+      const blokKonten = [];
+
+      // Blok A: Identitas Alat
+      blokKonten.push({
+        html: `
+          <div class="rep-block">
+            <div class="rep-sec-bar" style="${styleSecBar}">A. IDENTITAS ALAT MEDIS</div>
+            <table class="rep-table">
+              <colgroup><col style="width:16%;"><col style="width:34%;"><col style="width:17%;"><col style="width:33%;"></colgroup>
+              <tbody>
+                <tr>
+                  <td class="lbl">ID Alat</td><td style="font-weight:700;">${esc(idAlat)}</td>
+                  <td class="lbl">Ruangan</td><td style="font-weight:700;">${esc(ruangan)}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">Nama Alat</td><td style="font-weight:700;">${esc(namaAlat)}</td>
+                  <td class="lbl">Merk / Tipe</td><td style="font-weight:700;">${esc(merkTipe)}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">No. Seri (SN)</td><td>${esc(sn)}</td>
+                  <td class="lbl">No. Inventaris</td><td>${esc(noInv)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>`
+      });
+
+      // Blok B: Rincian Pekerjaan
       let extraKorektifRows = "";
       if (isKorektif) {
         const wrnSp = kolomL.toLowerCase() === "selesai" ? "#1B5E20" : (kolomL.toLowerCase().includes("belum") ? "#E65100" : "#475569");
@@ -2813,12 +2999,30 @@
           <tr><td class="lbl">Tindak Lanjut</td><td style="font-weight:700;">${esc(kolomK || "-")}</td></tr>
           <tr><td class="lbl">Status Perbaikan</td><td style="font-weight:700;color:${wrnSp};">${esc(kolomL || "-")}</td></tr>`;
       }
+      blokKonten.push({
+        html: `
+          <div class="rep-block">
+            <div class="rep-sec-bar" style="${styleSecBar}">B. RINCIAN PEKERJAAN</div>
+            <table class="rep-table">
+              <colgroup><col style="width:155px;"><col></colgroup>
+              <tbody>
+                <tr><td class="lbl">Waktu Pengerjaan</td><td>${esc(wktPengerjaan)}</td></tr>
+                <tr><td class="lbl">Jenis Tindakan</td><td style="font-weight:700;color:${warnaUtama};">${esc(tindakan)}</td></tr>
+                <tr><td class="lbl">Teknisi Pelaksana</td><td>${esc(teknisi)}</td></tr>
+                <tr><td class="lbl">Uraian / Kendala</td><td>${esc(keterangan).replace(/\n/g, "<br>")}</td></tr>
+                <tr><td class="lbl">Suku Cadang Diganti</td><td>${esc(part)}</td></tr>
+                <tr><td class="lbl">Kondisi Akhir Alat</td><td style="font-weight:700;color:${wrnKond};">${esc(kondisi)}</td></tr>
+                <tr><td class="lbl">Status Operasional</td><td style="font-weight:700;color:${wrnStat};">${esc(statusAkhir)}</td></tr>
+                ${extraKorektifRows}
+              </tbody>
+            </table>
+          </div>`
+      });
 
-      let bagianInspeksiHtml = "";
+      // Blok C, D, E (Preventif / Kalibrasi / External PM / Uji Fungsi)
       if (!isKorektif && adaDataPreventif) {
         const isBaterai = !pembumian && !arusBocor && !voltase;
         let kelistrikanRows = "";
-
         if (isBaterai) {
           kelistrikanRows = `
             <tr><td class="center">3</td><td>Resistansi Pembumian</td><td class="center"><strong>-</strong></td><td style="color:#475569;">Alat Baterai / N/A (&lt; 0,5 &Omega;)</td></tr>
@@ -2846,6 +3050,22 @@
             <tr><td class="center">5</td><td>Voltase Ruangan</td><td class="center"><strong>${esc(voltase ? voltase + " V" : "-")}</strong></td><td style="color:${wrnVolt};font-weight:${wrnVolt === "#475569" ? "400" : "700"};">${esc(ketVolt)}</td></tr>`;
         }
 
+        blokKonten.push({
+          html: `
+            <div class="rep-block">
+              <div class="rep-sec-bar" style="${styleSecBar}">C. PARAMETER LINGKUNGAN &amp; PENGUKURAN KELISTRIKAN RUANGAN</div>
+              <table class="rep-table">
+                <colgroup><col style="width:36px;"><col style="width:38%;"><col style="width:18%;"><col></colgroup>
+                <thead><tr><th>No</th><th class="left">Parameter Pengukuran</th><th>Hasil Ukur</th><th class="left">Standar &amp; Status</th></tr></thead>
+                <tbody>
+                  <tr><td class="center">1</td><td>Suhu Ruangan</td><td class="center"><strong>${esc(kolomK ? kolomK + " °C" : "-")}</strong></td><td style="color:#475569;">Parameter Lingkungan</td></tr>
+                  <tr class="zebra"><td class="center">2</td><td>Kelembapan Ruangan</td><td class="center"><strong>${esc(kolomL ? kolomL + " %RH" : "-")}</strong></td><td style="color:#475569;">Parameter Lingkungan</td></tr>
+                  ${kelistrikanRows}
+                </tbody>
+              </table>
+            </div>`
+        });
+
         const cekItems = [
           ["Fisik & Casing (Kebersihan, Bodi, Label)", cekFisik],
           ["Kelistrikan & Power (Kabel, Steker, Grounding)", cekKelistrikan],
@@ -2859,15 +3079,27 @@
           return `<tr class="${idx % 2 === 1 ? "zebra" : ""}">
             <td class="center">${idx + 1}</td>
             <td>${esc(lbl)}</td>
-            <td class="center">${v === "baik" ? svgCentang("#1B5E20", 13) : ""}</td>
-            <td class="center">${v === "tidak baik" ? svgCentang("#B71C1C", 13) : ""}</td>
-            <td class="center">${v === "n/a" ? svgCentang("#475569", 13) : ""}</td>
+            <td class="center">${v === "baik" ? svgCentang("#1B5E20", 14) : ""}</td>
+            <td class="center">${v === "tidak baik" ? svgCentang("#B71C1C", 14) : ""}</td>
+            <td class="center">${v === "n/a" ? svgCentang("#475569", 14) : ""}</td>
           </tr>`;
         }).join("");
 
+        blokKonten.push({
+          html: `
+            <div class="rep-block">
+              <div class="rep-sec-bar" style="${styleSecBar}">D. CEKLIS INSPEKSI FISIK &amp; FUNGSI ALAT</div>
+              <table class="rep-table">
+                <colgroup><col style="width:36px;"><col><col style="width:74px;"><col style="width:84px;"><col style="width:58px;"></colgroup>
+                <thead><tr><th>No</th><th class="left">Komponen Pemeriksaan</th><th>Baik</th><th>Tidak Baik</th><th>N/A</th></tr></thead>
+                <tbody>${cekRows}</tbody>
+              </table>
+            </div>`
+        });
+
         const aksiPmHtml = ["Cleaning", "Lubricating", "Tightening", "Calibrating", "Replacing"].map((aksi) => {
           const ok = pemeliharaan.toLowerCase().includes(aksi.toLowerCase());
-          return `<span class="chk-item" style="font-weight:${ok ? "700" : "400"};"><span class="chk-box">${ok ? svgCentang("#1B5E20", 10) : "&nbsp;"}</span>${aksi}</span>`;
+          return `<span class="chk-item" style="font-weight:${ok ? "700" : "400"};"><span class="chk-box">${ok ? svgCentang("#1B5E20", 11) : "&nbsp;"}</span>${aksi}</span>`;
         }).join("");
 
         const hasilHtml = [
@@ -2877,92 +3109,139 @@
           ["Not Found", "#475569"]
         ].map(([lbl, wrn]) => {
           const ok = hasilInspeksi.toLowerCase() === lbl.toLowerCase();
-          return `<span class="chk-item" style="font-weight:${ok ? "700" : "400"};color:${ok ? wrn : "#0F172A"};"><span class="chk-box">${ok ? svgCentang(wrn, 10) : "&nbsp;"}</span>${lbl}</span>`;
+          return `<span class="chk-item" style="font-weight:${ok ? "700" : "400"};color:${ok ? wrn : "#0F172A"};"><span class="chk-box">${ok ? svgCentang(wrn, 11) : "&nbsp;"}</span>${lbl}</span>`;
         }).join("");
 
-        bagianInspeksiHtml = `
-          <div class="rep-block">
-            <div class="rep-sec-bar" style="${styleSecBar}">C. PARAMETER LINGKUNGAN &amp; PENGUKURAN KELISTRIKAN RUANGAN</div>
-            <table class="rep-table">
-              <colgroup><col style="width:32px;"><col style="width:38%;"><col style="width:18%;"><col></colgroup>
-              <thead><tr><th>No</th><th class="left">Parameter Pengukuran</th><th>Hasil Ukur</th><th class="left">Standar &amp; Status</th></tr></thead>
-              <tbody>
-                <tr><td class="center">1</td><td>Suhu Ruangan</td><td class="center"><strong>${esc(kolomK ? kolomK + " °C" : "-")}</strong></td><td style="color:#475569;">Parameter Lingkungan</td></tr>
-                <tr class="zebra"><td class="center">2</td><td>Kelembapan Ruangan</td><td class="center"><strong>${esc(kolomL ? kolomL + " %RH" : "-")}</strong></td><td style="color:#475569;">Parameter Lingkungan</td></tr>
-                ${kelistrikanRows}
-              </tbody>
-            </table>
-          </div>
-
-          <div class="rep-block">
-            <div class="rep-sec-bar" style="${styleSecBar}">D. CEKLIS INSPEKSI FISIK &amp; FUNGSI ALAT</div>
-            <table class="rep-table">
-              <colgroup><col style="width:32px;"><col><col style="width:62px;"><col style="width:72px;"><col style="width:48px;"></colgroup>
-              <thead><tr><th>No</th><th class="left">Komponen Pemeriksaan</th><th>Baik</th><th>Tidak Baik</th><th>N/A</th></tr></thead>
-              <tbody>${cekRows}</tbody>
-            </table>
-          </div>
-
-          <div class="rep-block">
-            <div class="rep-sec-bar" style="${styleSecBar}">E. TINDAKAN PEMELIHARAAN &amp; HASIL INSPEKSI</div>
-            <table class="rep-table">
-              <colgroup><col style="width:130px;"><col></colgroup>
-              <tbody>
-                <tr><td class="lbl">Pemeliharaan</td><td><div class="chk-wrap">${aksiPmHtml}</div></td></tr>
-                <tr><td class="lbl">Hasil Inspeksi</td><td><div class="chk-wrap">${hasilHtml}</div></td></tr>
-              </tbody>
-            </table>
-          </div>`;
+        blokKonten.push({
+          html: `
+            <div class="rep-block">
+              <div class="rep-sec-bar" style="${styleSecBar}">E. TINDAKAN PEMELIHARAAN &amp; HASIL INSPEKSI</div>
+              <table class="rep-table">
+                <colgroup><col style="width:155px;"><col></colgroup>
+                <tbody>
+                  <tr><td class="lbl">Pemeliharaan</td><td><div class="chk-wrap">${aksiPmHtml}</div></td></tr>
+                  <tr><td class="lbl">Hasil Inspeksi</td><td><div class="chk-wrap">${hasilHtml}</div></td></tr>
+                </tbody>
+              </table>
+            </div>`
+        });
       }
 
-      // Dokumentasi Kegiatan (Mendukung Toggle QR Code <-> Gambar untuk Lampiran PDF)
+      // ===== BLOK DOKUMENTASI KEGIATAN (MENDUKUNG 1 FOTO, MULTI-FOTO & PDF QR/GAMBAR MULTI-HALAMAN) =====
       const kodeDok = isKorektif ? "C" : (adaDataPreventif ? "F" : "C");
-      let dokHtml = "";
-      if (linkFile) {
-        if (isDokumenPdf) {
-          const uPdfImg = getPhotoUrls(linkFile);
-          if (reportOpt.isPdfGambar && uPdfImg.full) {
-            dokHtml = `
-              <div class="rep-block">
-                <div class="rep-sec-bar" style="${styleSecBar}">${kodeDok}. DOKUMENTASI KEGIATAN</div>
-                <div class="dok-box">
-                  <img class="dok-foto pdf-doc-img" src="${esc(uPdfImg.full)}" alt="Lampiran Dokumen PDF"
-                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(uPdfImg.fallbackFull)}';}else{fallbackPdfImgKeQr(this,'${esc(linkFile)}');}"
-                    onclick="bukaLightbox('${esc(uPdfImg.full)}','${esc(uPdfImg.fallbackFull)}')" />
-                  <div class="dok-caption">Lampiran Dokumen PDF (Tampilan Gambar)</div>
-                  <div class="no-print" style="margin-top:8px;">
-                    <a class="btn-open-doc" href="${esc(linkFile)}" target="_blank" rel="noopener">Buka File PDF Asli</a>
-                  </div>
-                </div>
-              </div>`;
+      const qrPendingList = [];
+
+      if (semuaLampiran.length > 0) {
+        const daftarMedia = [];
+        for (let i = 0; i < semuaLampiran.length; i++) {
+          const urlItem = semuaLampiran[i];
+          const itemIsPdf = (i === 0 && tipeFile.toLowerCase().includes("pdf")) || urlItem.toLowerCase().includes(".pdf");
+          if (itemIsPdf) {
+            if (reportOpt.isPdfGambar) {
+              $("pdf-modal-sub").textContent = "Merender halaman gambar lampiran PDF...";
+              const pagesPdf = await cobaRenderHalamanPdfLampiran(urlItem);
+              if (myToken !== renderToken) return;
+              if (pagesPdf.length > 0) {
+                pagesPdf.forEach((pg) => daftarMedia.push({ tipe: "pdf_img", src: pg.src, fallback: pg.fallback, link: urlItem, caption: pg.caption }));
+              } else {
+                daftarMedia.push({ tipe: "qr", link: urlItem, caption: "Scan QR untuk melihat lampiran dokumen PDF" });
+              }
+            } else {
+              daftarMedia.push({ tipe: "qr", link: urlItem, caption: "Scan QR untuk melihat lampiran dokumen PDF" });
+            }
           } else {
-            dokHtml = `
-              <div class="rep-block">
-                <div class="rep-sec-bar" style="${styleSecBar}">${kodeDok}. DOKUMENTASI KEGIATAN</div>
-                <div class="dok-box">
-                  <div class="dok-qr-holder" id="dok-pdf-qr"></div>
-                  <div class="dok-caption">Scan QR untuk melihat lampiran dokumen PDF</div>
-                  <div class="no-print" style="margin-top:8px;">
-                    <a class="btn-open-doc" href="${esc(linkFile)}" target="_blank" rel="noopener">Buka Lampiran PDF</a>
-                  </div>
-                </div>
-              </div>`;
+            const uFoto = getPhotoUrls(urlItem);
+            daftarMedia.push({
+              tipe: "foto",
+              src: uFoto.thumb || urlItem,
+              full: uFoto.full || urlItem,
+              fallback: uFoto.fallbackFull || urlItem,
+              link: urlItem,
+              caption: semuaLampiran.length > 1 ? `Dokumentasi Foto ${i + 1} / ${semuaLampiran.length}` : ""
+            });
           }
-        } else {
-          const uFoto = getPhotoUrls(linkFile);
-          dokHtml = `
-            <div class="rep-block">
-              <div class="rep-sec-bar" style="${styleSecBar}">${kodeDok}. DOKUMENTASI KEGIATAN</div>
-              <div class="dok-box">
-                <img class="dok-foto" src="${esc(uFoto.thumb || linkFile)}" alt="Dokumentasi Kegiatan"
-                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(uFoto.fallbackFull || linkFile)}';}"
-                  onclick="bukaLightbox('${esc(uFoto.full || linkFile)}','${esc(uFoto.fallbackFull || "")}')" />
-              </div>
-            </div>`;
+        }
+
+        if (daftarMedia.length === 1) {
+          const m = daftarMedia[0];
+          if (m.tipe === "qr") {
+            const qrId = `dok-qr-${myToken}-0`;
+            qrPendingList.push({ id: qrId, text: m.link, size: 112 });
+            blokKonten.push({
+              html: `
+                <div class="rep-block">
+                  <div class="rep-sec-bar" style="${styleSecBar}">${kodeDok}. DOKUMENTASI KEGIATAN</div>
+                  <div class="dok-box">
+                    <div class="dok-qr-holder" id="${qrId}"></div>
+                    <div class="dok-caption">${esc(m.caption)}</div>
+                    <div class="no-print" style="margin-top:8px;">
+                      <a class="btn-open-doc" href="${esc(m.link)}" target="_blank" rel="noopener">Buka Lampiran PDF</a>
+                    </div>
+                  </div>
+                </div>`
+            });
+          } else {
+            const isPdfImg = m.tipe === "pdf_img";
+            blokKonten.push({
+              html: `
+                <div class="rep-block">
+                  <div class="rep-sec-bar" style="${styleSecBar}">${kodeDok}. DOKUMENTASI KEGIATAN</div>
+                  <div class="dok-box">
+                    <img class="dok-foto ${isPdfImg ? "single-pdf-img" : ""}" src="${esc(m.src)}" referrerpolicy="no-referrer" alt="Dokumentasi Kegiatan"
+                      onerror="${isPdfImg
+                        ? `if(!this.dataset.fb && '${esc(m.fallback)}'){this.dataset.fb='1';this.src='${esc(m.fallback)}';}else{fallbackPdfImgKeQr(this,'${esc(m.link)}');}`
+                        : `if(!this.dataset.fb && '${esc(m.fallback)}'){this.dataset.fb='1';this.src='${esc(m.fallback)}';}`}"
+                      onclick="bukaLightbox('${esc(m.full || m.src)}','${esc(m.fallback || "")}')" />
+                    ${m.caption ? `<div class="dok-caption">${esc(m.caption)}</div>` : ""}
+                    ${isPdfImg ? `<div class="no-print" style="margin-top:8px;"><a class="btn-open-doc" href="${esc(m.link)}" target="_blank" rel="noopener">Buka File PDF Asli</a></div>` : ""}
+                  </div>
+                </div>`
+            });
+          }
+        } else if (daftarMedia.length > 1) {
+          // Multi-gambar / Multi-halaman PDF: susun rapi dalam grid 2 kolom per baris (identik cetak HP)
+          const totalM = daftarMedia.length;
+          for (let idx = 0; idx < totalM; idx += 2) {
+            const kiri = daftarMedia[idx];
+            const kanan = daftarMedia[idx + 1] || null;
+            const isBarisPertamaDok = (idx === 0);
+
+            const renderSelMedia = (m, subIdx) => {
+              if (!m) return "";
+              if (m.tipe === "qr") {
+                const qrId = `dok-qr-${myToken}-${subIdx}`;
+                qrPendingList.push({ id: qrId, text: m.link, size: 105 });
+                return `
+                  <div class="dok-qr-holder" id="${qrId}"></div>
+                  <div class="dok-caption">${esc(m.caption)}</div>`;
+              }
+              return `
+                <img class="dok-grid-img" src="${esc(m.src)}" referrerpolicy="no-referrer" alt="Dokumentasi ${subIdx + 1}"
+                  onerror="if(!this.dataset.fb && '${esc(m.fallback)}'){this.dataset.fb='1';this.src='${esc(m.fallback)}';}"
+                  onclick="bukaLightbox('${esc(m.full || m.src)}','${esc(m.fallback || "")}')" />
+                <div class="dok-caption">${esc(m.caption || `Lampiran ${subIdx + 1} / ${totalM}`)}</div>`;
+            };
+
+            const selHtml = kanan
+              ? `<tr><td class="dok-grid-cell">${renderSelMedia(kiri, idx)}</td><td class="dok-grid-cell">${renderSelMedia(kanan, idx + 1)}</td></tr>`
+              : `<tr><td class="dok-grid-cell full-center">${renderSelMedia(kiri, idx)}</td></tr>`;
+
+            blokKonten.push({
+              isDokGridRow: true,
+              dokHeaderUtama: `${kodeDok}. DOKUMENTASI KEGIATAN (${totalM} Lampiran)`,
+              dokHeaderLanjut: `${kodeDok}. DOKUMENTASI KEGIATAN (Lanjutan)`,
+              isBarisPertamaDok,
+              styleSecBar,
+              html: `
+                <div class="dok-grid-row">
+                  <table class="dok-grid-table"><tbody>${selHtml}</tbody></table>
+                </div>`
+            });
+          }
         }
       }
 
-      // Blok Tanda Tangan
+      // ===== BLOK PENUTUP & TANDA TANGAN (KIRI KOSONG JIKA TIDAK ADA MENGETAHUI) =====
       const adaAtasan = Boolean(namaAtasan || jabatanAtasan || urlTtdAtasan);
       const ttdAtasanUrls = getTtdUrls(urlTtdAtasan);
       const ttdTeknisiUrls = getTtdUrls(urlTtdTeknisi);
@@ -2973,7 +3252,10 @@
           <div>${isExternal ? "Pihak External," : "Mengetahui,"}</div>
           <div>${esc(jabatanAtasan || "")}&nbsp;</div>
           <div class="ttd-img-box">
-            ${ttdAtasanUrls.primary ? `<img src="${esc(ttdAtasanUrls.primary)}" alt="TTD ${isExternal ? "Pihak External" : "Mengetahui"}" onerror="if(!this.dataset.fb && '${esc(ttdAtasanUrls.fallback)}'){this.dataset.fb='1';this.src='${esc(ttdAtasanUrls.fallback)}';}else{this.style.display='none';}" />` : ""}
+            ${ttdAtasanUrls.primary
+              ? `<img src="${esc(ttdAtasanUrls.primary)}" referrerpolicy="no-referrer" alt="TTD ${isExternal ? "Pihak External" : "Mengetahui"}"
+                   onerror="fallbackTtdError(this,'${esc(ttdAtasanUrls.fallback1)}','${esc(ttdAtasanUrls.fallback2)}')" />`
+              : ""}
           </div>
           ${namaAtasan ? `<div class="ttd-name">${esc(namaAtasan)}</div>` : `<div>( ........................................ )</div>`}
         </td>` : `<td class="ttd-col"></td>`;
@@ -2983,107 +3265,187 @@
           <div>Sepaku, ${esc(tglSurat)}</div>
           <div>Teknisi Elektromedis</div>
           <div class="ttd-img-box">
-            ${ttdTeknisiUrls.primary ? `<img src="${esc(ttdTeknisiUrls.primary)}" alt="TTD Teknisi" onerror="if(!this.dataset.fb && '${esc(ttdTeknisiUrls.fallback)}'){this.dataset.fb='1';this.src='${esc(ttdTeknisiUrls.fallback)}';}else{this.style.display='none';}" />` : ""}
+            ${ttdTeknisiUrls.primary
+              ? `<img src="${esc(ttdTeknisiUrls.primary)}" referrerpolicy="no-referrer" alt="TTD Teknisi"
+                   onerror="fallbackTtdError(this,'${esc(ttdTeknisiUrls.fallback1)}','${esc(ttdTeknisiUrls.fallback2)}')" />`
+              : ""}
           </div>
           <div class="ttd-name">${esc(namaTeknisiFinal)}</div>
         </td>`;
 
-      const paper = $("pdf-paper");
-      paper.className = `pdf-paper${reportOpt.isTimes ? " font-serif" : ""}${reportOpt.isF4 ? " size-f4" : ""}`;
-      paper.innerHTML = `
-        <table class="print-wrapper">
-          <thead><tr><td><div class="print-margin-top"></div></td></tr></thead>
-          <tbody>
-            <tr>
-              <td class="print-body-cell">
-                <table class="kop-table">
-                  <tr>
-                    <td class="kop-logo-cell">
-                      <img class="kop-logo" src="logo_rs.png" alt="Logo RSUD Sepaku" onerror="this.parentElement.style.display='none'" />
-                    </td>
-                    <td class="kop-text-cell">
-                      <div class="kop-line1">PEMERINTAH KABUPATEN PENAJAM PASER UTARA</div>
-                      <div class="kop-line2">RUMAH SAKIT UMUM DAERAH SEPAKU</div>
-                      <div class="kop-line3">Jl. Negara Km. 38, Kec. Sepaku, Kabupaten Penajam Paser Utara, Kalimantan Timur</div>
-                    </td>
-                  </tr>
-                </table>
-                <div class="kop-double-line"></div>
+      blokKonten.push({
+        html: `
+          <div class="rep-sign-section">
+            <p class="rep-closing">
+              Demikian lembar kerja ini dibuat dengan sebenar-benarnya untuk dapat dipergunakan sebagaimana mestinya sebagai bukti dokumentasi tindakan pemeliharaan/perbaikan alat medis.
+            </p>
+            <table class="ttd-table">
+              <tr>
+                ${colAtasanHtml}
+                ${colTeknisiHtml}
+              </tr>
+            </table>
+          </div>`
+      });
 
-                <div class="doc-title-box">
-                  <div class="doc-title-main" style="color:${warnaUtama};">${esc(judulDokumenTindakan(tindakan, adaDataPreventif))}</div>
-                  <div class="doc-title-no">Nomor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/LKPP-ALATMEDIS/${tahunSurat}</div>
-                </div>
+      // ===== RAKIT HALAMAN PER KERTAS NYATA (A4 / F4) DENGAN PAGINASI OTOMATIS =====
+      const container = $("pdf-pages-container");
+      container.innerHTML = "";
 
-                <div class="rep-block">
-                  <div class="rep-sec-bar" style="${styleSecBar}">A. IDENTITAS ALAT MEDIS</div>
-                  <table class="rep-table">
-                    <colgroup><col style="width:16%;"><col style="width:34%;"><col style="width:17%;"><col style="width:33%;"></colgroup>
-                    <tbody>
-                      <tr>
-                        <td class="lbl">ID Alat</td><td style="font-weight:700;">${esc(idAlat)}</td>
-                        <td class="lbl">Ruangan</td><td style="font-weight:700;">${esc(ruangan)}</td>
-                      </tr>
-                      <tr>
-                        <td class="lbl">Nama Alat</td><td style="font-weight:700;">${esc(namaAlat)}</td>
-                        <td class="lbl">Merk / Tipe</td><td style="font-weight:700;">${esc(merkTipe)}</td>
-                      </tr>
-                      <tr>
-                        <td class="lbl">No. Seri (SN)</td><td>${esc(sn)}</td>
-                        <td class="lbl">No. Inventaris</td><td>${esc(noInv)}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+      const sheetH = reportOpt.isF4 ? 1244 : 1120;
+      const batasIsiBawahPx = sheetH - 54; // Ruang footer terkunci di bawah tiap halaman
+      const footerLeftText = `SITRA-MEDIS RSUD Sepaku • ID Alat: ${idAlat} (${namaAlat})`;
+      const contHeaderText = `Lanjutan Lembar Kerja — ${namaAlat} (ID: ${idAlat})`;
 
-                <div class="rep-block">
-                  <div class="rep-sec-bar" style="${styleSecBar}">B. RINCIAN PEKERJAAN</div>
-                  <table class="rep-table">
-                    <colgroup><col style="width:130px;"><col></colgroup>
-                    <tbody>
-                      <tr><td class="lbl">Waktu Pengerjaan</td><td>${esc(wktPengerjaan)}</td></tr>
-                      <tr><td class="lbl">Jenis Tindakan</td><td style="font-weight:700;color:${warnaUtama};">${esc(tindakan)}</td></tr>
-                      <tr><td class="lbl">Teknisi Pelaksana</td><td>${esc(teknisi)}</td></tr>
-                      <tr><td class="lbl">Uraian / Kendala</td><td>${esc(keterangan).replace(/\n/g, "<br>")}</td></tr>
-                      <tr><td class="lbl">Suku Cadang Diganti</td><td>${esc(part)}</td></tr>
-                      <tr><td class="lbl">Kondisi Akhir Alat</td><td style="font-weight:700;color:${wrnKond};">${esc(kondisi)}</td></tr>
-                      <tr><td class="lbl">Status Operasional</td><td style="font-weight:700;color:${wrnStat};">${esc(statusAkhir)}</td></tr>
-                      ${extraKorektifRows}
-                    </tbody>
-                  </table>
-                </div>
+      const daftarSheet = [];
 
-                ${bagianInspeksiHtml}
-                ${dokHtml}
+      function buatHalamanBaru(isFirst) {
+        const pageNo = daftarSheet.length + 1;
+        const wrap = document.createElement("div");
+        wrap.className = `pdf-page-wrap${reportOpt.isF4 ? " size-f4" : ""}`;
 
-                <div class="rep-sign-section">
-                  <p class="rep-closing">
-                    Demikian lembar kerja ini dibuat dengan sebenar-benarnya untuk dapat dipergunakan sebagaimana mestinya sebagai bukti dokumentasi tindakan pemeliharaan/perbaikan alat medis.
-                  </p>
-                  <table class="ttd-table">
-                    <tr>
-                      ${colAtasanHtml}
-                      ${colTeknisiHtml}
-                    </tr>
-                  </table>
-                </div>
+        const sheet = document.createElement("div");
+        sheet.className = `pdf-sheet${reportOpt.isF4 ? " size-f4" : ""}${reportOpt.isTimes ? " font-serif" : ""}`;
 
-                <table class="rep-footer">
-                  <tr>
-                    <td style="text-align:left;">SITRA-MEDIS RSUD Sepaku • ID Alat: ${esc(idAlat)} (${esc(namaAlat)})</td>
-                    <td style="text-align:right;">Dokumen Elektronik</td>
-                  </tr>
-                </table>
-              </td>
-            </tr>
-          </tbody>
-          <tfoot><tr><td><div class="print-margin-bottom"></div></td></tr></tfoot>
-        </table>
-      `;
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "pdf-sheet-body";
 
-      const qrDokHolder = $("dok-pdf-qr");
-      if (qrDokHolder && linkFile && isDokumenPdf && !reportOpt.isPdfGambar) {
-        renderQRToElement(qrDokHolder, linkFile, 96);
+        if (isFirst) {
+          bodyDiv.innerHTML = `
+            <table class="kop-table">
+              <tr>
+                <td class="kop-logo-cell">
+                  <img class="kop-logo" src="logo_rs.png" alt="Logo RSUD Sepaku" onerror="this.parentElement.style.display='none'" />
+                </td>
+                <td class="kop-text-cell">
+                  <div class="kop-line1">PEMERINTAH KABUPATEN PENAJAM PASER UTARA</div>
+                  <div class="kop-line2">RUMAH SAKIT UMUM DAERAH SEPAKU</div>
+                  <div class="kop-line3">Jl. Negara Km. 38, Kec. Sepaku, Kabupaten Penajam Paser Utara, Kalimantan Timur</div>
+                </td>
+              </tr>
+            </table>
+            <div class="kop-double-line"></div>
+            <div class="doc-title-box">
+              <div class="doc-title-main" style="color:${warnaUtama};">${esc(judulDokumenTindakan(tindakan, adaDataPreventif))}</div>
+              <div class="doc-title-no">Nomor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/LKPP-ALATMEDIS/${tahunSurat}</div>
+            </div>`;
+        } else {
+          bodyDiv.innerHTML = `<div class="pdf-cont-header" style="color:${warnaUtama};">${esc(contHeaderText)}</div>`;
+        }
+
+        const footerDiv = document.createElement("div");
+        footerDiv.className = "pdf-sheet-footer";
+        footerDiv.innerHTML = `<span>${esc(footerLeftText)}</span><span>Halaman ${pageNo}</span>`;
+
+        sheet.appendChild(bodyDiv);
+        sheet.appendChild(footerDiv);
+        wrap.appendChild(sheet);
+        container.appendChild(wrap);
+
+        const obj = { wrap, sheet, bodyDiv, pageNo };
+        daftarSheet.push(obj);
+        return obj;
+      }
+
+      function buatElemenDariHtml(htmlStr) {
+        const temp = document.createElement("div");
+        temp.innerHTML = htmlStr.trim();
+        return temp.firstElementChild;
+      }
+
+      let currentSheet = buatHalamanBaru(true);
+
+      // Fungsi ukur apakah tinggi konten saat ini masih muat di dalam kertas
+      function apakahMelebihiBatas(sheetObj) {
+        const paddingAtas = 36;
+        return (paddingAtas + sheetObj.bodyDiv.offsetHeight) > batasIsiBawahPx;
+      }
+
+      // Masukkan blok satu per satu; jika meluber ke footer, pindahkan utuh ke halaman baru
+      let dokHeaderSudahDipasangDiHalamanIni = false;
+
+      for (const blk of blokKonten) {
+        if (blk.isDokGridRow) {
+          const elBaris = buatElemenDariHtml(blk.html);
+          let elHeaderDok = null;
+
+          if (blk.isBarisPertamaDok) {
+            elHeaderDok = buatElemenDariHtml(`<div class="rep-sec-bar" style="${blk.styleSecBar}">${esc(blk.dokHeaderUtama)}</div>`);
+            currentSheet.bodyDiv.appendChild(elHeaderDok);
+            dokHeaderSudahDipasangDiHalamanIni = true;
+          }
+          currentSheet.bodyDiv.appendChild(elBaris);
+
+          if (apakahMelebihiBatas(currentSheet) && currentSheet.bodyDiv.children.length > 2) {
+            currentSheet.bodyDiv.removeChild(elBaris);
+            if (elHeaderDok) currentSheet.bodyDiv.removeChild(elHeaderDok);
+
+            currentSheet = buatHalamanBaru(false);
+            const judulBar = blk.isBarisPertamaDok ? blk.dokHeaderUtama : blk.dokHeaderLanjut;
+            currentSheet.bodyDiv.appendChild(buatElemenDariHtml(`<div class="rep-sec-bar" style="${blk.styleSecBar}">${esc(judulBar)}</div>`));
+            currentSheet.bodyDiv.appendChild(elBaris);
+            dokHeaderSudahDipasangDiHalamanIni = true;
+          }
+        } else {
+          dokHeaderSudahDipasangDiHalamanIni = false;
+          const el = buatElemenDariHtml(blk.html);
+          currentSheet.bodyDiv.appendChild(el);
+
+          if (apakahMelebihiBatas(currentSheet) && currentSheet.bodyDiv.children.length > 2) {
+            currentSheet.bodyDiv.removeChild(el);
+            currentSheet = buatHalamanBaru(false);
+            currentSheet.bodyDiv.appendChild(el);
+          }
+        }
+      }
+
+      // Render semua QR Code yang tertunda di dalam halaman
+      for (const q of qrPendingList) {
+        const elQr = $(q.id);
+        if (elQr) renderQRToElement(elQr, q.text, q.size);
+      }
+
+      // Terapkan skala responsif ke layar HP/laptop
+      sesuaikanSkalaHalamanKeLayar();
+
+      const totalHal = daftarSheet.length;
+      const infoLampSub = isLampiranUtamaPdf ? (reportOpt.isPdfGambar ? " • Gambar" : " • QR") : "";
+      $("pdf-modal-sub").textContent =
+        `${totalHal} Halaman (${reportOpt.isF4 ? "F4" : "A4"} • ${reportOpt.isTimes ? "Times New Roman" : "Arial"}${infoLampSub})`;
+
+      // Setelah gambar (foto dokumentasi/TTD) selesai dimuat, cek ulang paginasi kalau ada foto tinggi yang meluber
+      await tungguSemuaGambarDiWadah(container, 4500);
+      if (myToken !== renderToken) return;
+
+      let perluRebalance = false;
+      for (const sh of daftarSheet) {
+        if (apakahMelebihiBatas(sh)) { perluRebalance = true; break; }
+      }
+      if (perluRebalance) {
+        // Pindahkan elemen terakhir yang meluber ke halaman berikutnya secara presisi
+        for (let i = 0; i < daftarSheet.length; i++) {
+          const sh = daftarSheet[i];
+          while (apakahMelebihiBatas(sh) && sh.bodyDiv.children.length > 2) {
+            const lastChild = sh.bodyDiv.lastElementChild;
+            if (!lastChild) break;
+            let nextSh = daftarSheet[i + 1];
+            if (!nextSh) {
+              nextSh = buatHalamanBaru(false);
+            }
+            sh.bodyDiv.removeChild(lastChild);
+            // Sisipkan tepat setelah header "Lanjutan Lembar Kerja"
+            const insertBeforeEl = nextSh.bodyDiv.children[1] || null;
+            nextSh.bodyDiv.insertBefore(lastChild, insertBeforeEl);
+          }
+        }
+        // Perbarui nomor halaman jika bertambah
+        daftarSheet.forEach((sh, idx) => {
+          const spans = sh.sheet.querySelectorAll(".pdf-sheet-footer span");
+          if (spans.length >= 2) spans[1].textContent = `Halaman ${idx + 1}`;
+        });
+        sesuaikanSkalaHalamanKeLayar();
+        $("pdf-modal-sub").textContent =
+          `${daftarSheet.length} Halaman (${reportOpt.isF4 ? "F4" : "A4"} • ${reportOpt.isTimes ? "Times New Roman" : "Arial"}${infoLampSub})`;
       }
     }
 
@@ -3105,11 +3467,21 @@
 
     $("btn-close-pdf-top").onclick = tutupLaporanRekam;
     $("btn-close-pdf-bot").onclick = tutupLaporanRekam;
-    $("btn-pdf-download").onclick = () => {
+    $("btn-pdf-download").onclick = async () => {
+      const btn = $("btn-pdf-download");
+      const lbl = $("lbl-pdf-download");
+      btn.disabled = true;
+      lbl.textContent = "Menyiapkan PDF...";
+
+      await tungguSemuaGambarDiWadah($("pdf-pages-container"), 4000);
+
       const judulAsli = document.title;
       const idAlat = ambilField(stateAlat, ["id_alat"], "Alat");
       const namaAlat = ambilField(stateAlat, ["nama_alat"], "Medis").replace(/[^A-Za-z0-9_-]+/g, "_");
       document.title = `BUKTI_KERJA_ID${idAlat}_${namaAlat}`;
+
+      btn.disabled = false;
+      lbl.textContent = "Download / Cetak PDF";
       window.print();
       setTimeout(() => { document.title = judulAsli; }, 1200);
     };
