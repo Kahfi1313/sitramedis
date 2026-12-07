@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <style id="dynamic-page-style">@page { size: 210mm 297mm; margin: 10mm; }</style>
   <style>
     :root {
       --primary: #0D47A1;
@@ -183,19 +184,9 @@
       justify-content: center;
       transition: border-color 0.15s, transform 0.15s;
     }
-    .thumb-card.active {
-      border: 3px solid var(--primary);
-    }
-    .thumb-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .thumb-card .photo-placeholder {
-      font-size: 9px;
-      padding: 4px;
-    }
+    .thumb-card.active { border: 3px solid var(--primary); }
+    .thumb-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-card .photo-placeholder { font-size: 9px; padding: 4px; }
 
     /* ===== IDENTITY + QR HEADER ===== */
     .identity-wrap {
@@ -214,17 +205,8 @@
       margin-bottom: 4px;
       word-break: break-word;
     }
-    .alat-tipe {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 6px;
-    }
-    .alat-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
+    .alat-tipe { font-size: 13.5px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+    .alat-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 2px; }
     .alat-ruangan {
       display: inline-block;
       margin-top: 6px;
@@ -235,12 +217,7 @@
       font-size: 12px;
       font-weight: 700;
     }
-    .last-checked {
-      margin-top: 8px;
-      font-size: 11px;
-      color: #64748B;
-      font-style: italic;
-    }
+    .last-checked { margin-top: 8px; font-size: 11px; color: #64748B; font-style: italic; }
     .qr-box {
       flex-shrink: 0;
       display: flex;
@@ -262,10 +239,7 @@
       border-radius: 6px;
       overflow: hidden;
     }
-    #qr-canvas-holder img, #qr-canvas-holder canvas {
-      width: 80px !important;
-      height: 80px !important;
-    }
+    #qr-canvas-holder img, #qr-canvas-holder canvas { width: 80px !important; height: 80px !important; }
     .qr-id-text {
       margin-top: 5px;
       font-size: 11px;
@@ -300,12 +274,7 @@
       text-transform: uppercase;
       margin-bottom: 6px;
     }
-    .status-val {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-body);
-      line-height: 1.25;
-    }
+    .status-val { font-size: 12px; font-weight: 700; color: var(--text-body); line-height: 1.25; }
     .badge-kondisi {
       display: inline-block;
       padding: 5px 10px;
@@ -354,18 +323,8 @@
       justify-content: center;
       color: var(--primary);
     }
-    .quick-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #1E293B;
-      text-align: center;
-    }
-    .quick-count {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-top: -4px;
-    }
+    .quick-label { font-size: 11.5px; font-weight: 700; color: #1E293B; text-align: center; }
+    .quick-count { font-size: 10px; font-weight: 600; color: var(--text-muted); margin-top: -4px; }
 
     /* ===== 5 TABS (DETAIL ACTIVITY STYLE) ===== */
     .tabs-bar {
@@ -390,11 +349,7 @@
       white-space: nowrap;
       transition: background 0.2s, color 0.2s;
     }
-    .tab-btn.active {
-      color: var(--cyan);
-      font-weight: 700;
-      background: var(--cyan-bg);
-    }
+    .tab-btn.active { color: var(--cyan); font-weight: 700; background: var(--cyan-bg); }
     .tab-btn.active::after {
       content: '';
       position: absolute;
@@ -403,19 +358,14 @@
       background: var(--cyan);
     }
 
-    .tab-panel {
-      display: none;
-      padding: 16px;
-    }
+    .tab-panel { display: none; padding: 16px; }
     .tab-panel.active { display: block; }
 
     @keyframes fadeUpRow {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .anim-row {
-      animation: fadeUpRow 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    .anim-row { animation: fadeUpRow 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     /* ===== DATA ROWS ===== */
     .section-subtitle {
@@ -426,11 +376,7 @@
       letter-spacing: 0.04em;
       margin: 4px 0 8px;
     }
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 14px 0;
-    }
+    .divider { height: 1px; background: var(--border); margin: 14px 0; }
     .data-row {
       display: flex;
       align-items: flex-start;
@@ -438,55 +384,19 @@
       border-bottom: 1px solid #F1F5F9;
     }
     .data-row:last-child { border-bottom: none; }
-    .data-label {
-      width: 130px;
-      flex-shrink: 0;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .data-sep {
-      width: 18px;
-      flex-shrink: 0;
-      font-size: 13px;
-      color: var(--text-muted);
-      text-align: center;
-    }
+    .data-label { width: 130px; flex-shrink: 0; font-size: 13px; color: var(--text-muted); }
+    .data-sep { width: 18px; flex-shrink: 0; font-size: 13px; color: var(--text-muted); text-align: center; }
     .data-val-wrap { flex: 1; min-width: 0; }
-    .data-val {
-      font-size: 13.5px;
-      color: var(--text-body);
-      word-break: break-word;
-    }
-    .data-hint {
-      margin-top: 3px;
-      font-size: 11px;
-      font-style: italic;
-      color: #757575;
-    }
-    .data-warn {
-      margin-top: 3px;
-      font-size: 11px;
-      font-style: italic;
-      color: var(--red-dark);
-    }
-    .badge-ket {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
+    .data-val { font-size: 13.5px; color: var(--text-body); word-break: break-word; }
+    .data-hint { margin-top: 3px; font-size: 11px; font-style: italic; color: #757575; }
+    .data-warn { margin-top: 3px; font-size: 11px; font-style: italic; color: var(--red-dark); }
+    .badge-ket { display: inline-block; padding: 5px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 700; }
     .ket-digunakan { background: var(--primary); color: #fff; }
     .ket-standby { background: var(--green); color: #fff; }
     .ket-perbaikan { background: var(--red); color: #fff; }
     .ket-lain { background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; }
 
-    .wa-link {
-      color: var(--green-dark);
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-block;
-    }
+    .wa-link { color: var(--green-dark); font-weight: 600; text-decoration: none; display: inline-block; }
     .wa-link:hover { text-decoration: underline; }
 
     /* ===== HARGA BESAR DASHED BORDER (TAB 3) ===== */
@@ -506,70 +416,27 @@
       text-transform: uppercase;
       margin-bottom: 4px;
     }
-    .harga-dashed-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary);
-      word-break: break-word;
-    }
+    .harga-dashed-val { font-size: 22px; font-weight: 800; color: var(--primary); word-break: break-word; }
 
     /* ===== LCC ADMINISTRASI (TAB 4) ===== */
-    .lcc-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .lcc-stat {
-      background: #F8FAFC;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
+    .lcc-summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .lcc-stat { background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .lcc-stat.full { grid-column: 1 / -1; background: #E3F2FD; border-color: #BBDEFB; }
     .lcc-stat-label { font-size: 11px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
     .lcc-stat-val { font-size: 15px; font-weight: 800; color: var(--text-main); }
     .lcc-stat.full .lcc-stat-val { font-size: 17px; color: var(--primary); }
 
-    .lcc-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-    .lcc-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 440px;
-      font-size: 11.5px;
-    }
-    .lcc-table thead th {
-      background: var(--blue-lcc);
-      color: #fff;
-      font-weight: 700;
-      padding: 12px 10px;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .lcc-table tbody td {
-      padding: 11px 10px;
-      text-align: center;
-      color: #424242;
-      white-space: nowrap;
-    }
+    .lcc-table-wrap { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    .lcc-table { width: 100%; border-collapse: collapse; min-width: 440px; font-size: 11.5px; }
+    .lcc-table thead th { background: var(--blue-lcc); color: #fff; font-weight: 700; padding: 12px 10px; text-align: center; white-space: nowrap; }
+    .lcc-table tbody td { padding: 11px 10px; text-align: center; color: #424242; white-space: nowrap; }
     .lcc-table tbody tr:nth-child(odd) { background: #FFFFFF; }
     .lcc-table tbody tr:nth-child(even) { background: #F8FAFC; }
     .lcc-col-tahun { font-weight: 700; color: #102A43 !important; }
     .lcc-mmel-ok { font-weight: 700; color: var(--blue-lcc) !important; }
     .lcc-mmel-zero { font-weight: 700; color: var(--red-dark) !important; }
 
-    .lcc-empty {
-      background: #F4F7F7;
-      border: 1px solid #FFE082;
-      border-radius: 12px;
-      padding: 24px 18px;
-      text-align: center;
-    }
+    .lcc-empty { background: #F4F7F7; border: 1px solid #FFE082; border-radius: 12px; padding: 24px 18px; text-align: center; }
     .lcc-empty-title { font-size: 14px; font-weight: 700; color: #F57C00; margin: 8px 0 4px; }
     .lcc-empty-desc { font-size: 12px; color: #757575; line-height: 1.5; }
 
@@ -594,11 +461,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .search-box-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 16px;
-    }
+    .search-box-row { display: flex; gap: 8px; margin-top: 16px; }
     .search-input {
       flex: 1;
       padding: 12px 14px;
@@ -638,9 +501,9 @@
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
       width: 100%;
-      max-width: 680px;
-      max-height: 86vh;
-      background: #F8FAFC;
+      max-width: 720px;
+      max-height: 90vh;
+      background: #F1F5F9;
       border-radius: 24px 24px 0 0;
       display: flex;
       flex-direction: column;
@@ -649,20 +512,13 @@
     }
     @media (min-width: 640px) {
       .modal-backdrop { align-items: center; padding: 20px; }
-      .modal-sheet { border-radius: 20px; max-height: 82vh; }
+      .modal-sheet { border-radius: 20px; max-height: 86vh; }
     }
     @keyframes sheetUp {
       from { transform: translateY(36px); opacity: 0.6; }
       to { transform: translateY(0); opacity: 1; }
     }
-    .sheet-handle {
-      width: 40px;
-      height: 4px;
-      border-radius: 99px;
-      background: #CBD5E1;
-      margin: 10px auto 4px;
-      flex-shrink: 0;
-    }
+    .sheet-handle { width: 40px; height: 4px; border-radius: 99px; background: #CBD5E1; margin: 10px auto 4px; flex-shrink: 0; }
     .sheet-header {
       background: #fff;
       padding: 10px 18px 14px;
@@ -688,11 +544,132 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-    .sheet-body {
-      padding: 14px 16px 24px;
-      overflow-y: auto;
-      flex: 1;
+    .sheet-body { padding: 12px 14px 24px; overflow-y: auto; flex: 1; }
+
+    /* ===== RIWAYAT TOOLBAR (INFO, FILTER, GRAFIK AKTIVITAS) ===== */
+    .rekam-info-box {
+      background: #E1F5FE;
+      border: 1px solid #B3E5FC;
+      color: #01579B;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
     }
+    .rekam-filter-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .rekam-filter-input:focus { border-color: var(--primary); }
+
+    .grafik-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .grafik-header {
+      background: #F8FAFC;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .grafik-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1A237E;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .grafik-arrow {
+      transition: transform 0.2s;
+      color: #4A148C;
+      flex-shrink: 0;
+    }
+    .grafik-arrow.open { transform: rotate(180deg); }
+    .grafik-body { padding: 12px 14px 14px; border-top: 1px solid var(--border); }
+    .grafik-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .grafik-select {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .btn-save-grafik {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #BAE6FD;
+      background: #E1F5FE;
+      color: #0277BD;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .grafik-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px 12px;
+      margin-bottom: 8px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      color: #424242;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .legend-item.off { opacity: 0.35; }
+    .legend-swatch {
+      width: 16px;
+      height: 3px;
+      border-radius: 2px;
+      position: relative;
+      display: inline-block;
+    }
+    .legend-swatch::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid currentColor;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+    #grafik-canvas { width: 100%; height: 185px; display: block; }
 
     /* ===== SOP CHOICE CARDS ===== */
     .sop-card {
@@ -734,7 +711,10 @@
       margin-bottom: 10px;
       overflow: hidden;
       display: flex;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
+    .item-card.clickable { cursor: pointer; }
+    .item-card.clickable:hover { border-color: #93C5FD; box-shadow: 0 3px 10px rgba(13, 71, 161, 0.08); }
     .item-accent { width: 4px; flex-shrink: 0; }
     .item-content {
       flex: 1;
@@ -773,7 +753,23 @@
       gap: 2px;
     }
     .item-main { flex: 1; min-width: 0; }
-    .item-date { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+    .item-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .item-date { font-size: 11px; color: var(--text-muted); }
+    .item-id-pill {
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+      background: #F1F5F9;
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
     .item-title { font-size: 13.5px; font-weight: 700; color: var(--text-main); margin-bottom: 3px; word-break: break-word; }
     .item-desc { font-size: 12.5px; color: #475569; margin-bottom: 6px; word-break: break-word; }
     .item-meta-box {
@@ -785,7 +781,26 @@
       color: var(--text-muted);
       line-height: 1.5;
     }
-    .item-footer { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+    .item-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+    }
+    .item-footer { font-size: 11px; color: var(--text-muted); }
+    .pill-lihat-laporan {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
     .btn-open-doc {
       display: inline-flex;
       align-items: center;
@@ -825,18 +840,320 @@
     .exp-label { font-size: 9.5px; font-weight: 800; color: #C2410C; letter-spacing: 0.04em; }
     .exp-val { font-size: 13px; font-weight: 700; color: #9A3412; }
 
-    .empty-state {
-      text-align: center;
-      padding: 28px 16px;
-      color: var(--text-muted);
-      font-size: 13px;
+    .empty-state { text-align: center; padding: 28px 16px; color: var(--text-muted); font-size: 13px; }
+
+    /* ===== PDF REPORT PREVIEW VIEWER (FULLSCREEN MODAL — ALA DAFTARREKAMACTIVITY) ===== */
+    .pdf-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: #334155;
+      display: none;
+      flex-direction: column;
     }
+    .pdf-modal.open { display: flex; }
+
+    .pdf-topbar {
+      background: #1E293B;
+      color: #fff;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .pdf-back-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .pdf-title-col { flex: 1; min-width: 0; }
+    .pdf-title-main { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-title-sub { font-size: 11px; color: #CBD5E1; margin-top: 1px; }
+    .pdf-badge-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .pdf-optbar {
+      background: #0F172A;
+      border-bottom: 1px solid #334155;
+      padding: 8px 12px;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .pdf-optbar::-webkit-scrollbar { display: none; }
+    .opt-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 4px 5px 4px 9px;
+      flex-shrink: 0;
+    }
+    .opt-label { font-size: 10.5px; font-weight: 700; color: #94A3B8; margin-right: 4px; }
+    .opt-chip {
+      border: none;
+      background: transparent;
+      color: #CBD5E1;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .opt-chip.active { color: #fff; font-weight: 700; }
+
+    .pdf-viewport {
+      flex: 1;
+      overflow: auto;
+      padding: 14px 10px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* LEMBAR KERTAS LAPORAN RESMI */
+    .pdf-paper {
+      width: 100%;
+      max-width: 794px;
+      background: #fff;
+      color: #0F172A;
+      border-radius: 4px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      padding: 28px 28px 22px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      line-height: 1.38;
+    }
+    .pdf-paper.font-serif { font-family: "Times New Roman", Times, Georgia, serif; }
+    .pdf-paper.size-f4 { max-width: 816px; }
+    @media (max-width: 520px) {
+      .pdf-paper { padding: 18px 14px 18px; font-size: 11px; }
+    }
+
+    .kop-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid #0F172A;
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .kop-wrap::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -5px;
+      height: 1px;
+      background: #475569;
+    }
+    .kop-logo {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .kop-text { flex: 1; text-align: center; }
+    .kop-line1 { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+    .kop-line2 { font-size: 16px; font-weight: 800; letter-spacing: 0.02em; margin: 1px 0; }
+    .kop-line3 { font-size: 10px; font-style: italic; color: #475569; }
+
+    .doc-title-box { text-align: center; margin: 14px 0 12px; }
+    .doc-title-main { font-size: 13.5px; font-weight: 800; letter-spacing: 0.01em; }
+    .doc-title-no { font-size: 11.5px; margin-top: 3px; color: #0F172A; }
+
+    .rep-sec-bar {
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      margin-top: 10px;
+      letter-spacing: 0.02em;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .rep-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      margin-bottom: 4px;
+    }
+    .rep-table th, .rep-table td {
+      border: 1px solid #94A3B8;
+      padding: 5px 7px;
+      vertical-align: middle;
+      word-break: break-word;
+    }
+    .rep-table th {
+      background: #EEF2F6;
+      color: #0F172A;
+      font-weight: 700;
+      font-size: 11px;
+      text-align: center;
+    }
+    .rep-table th.left { text-align: left; }
+    .rep-table td.lbl {
+      background: #F8FAFC;
+      color: #475569;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .rep-table tr.zebra td { background: #F8FAFC; }
+    .rep-table td.center { text-align: center; }
+
+    .chk-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: center;
+    }
+    .chk-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+    }
+    .chk-box {
+      width: 13px;
+      height: 13px;
+      border: 1.2px solid #0F172A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dok-box {
+      border: 1px solid #94A3B8;
+      border-top: none;
+      padding: 12px;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .dok-foto {
+      max-width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border: 1px solid #94A3B8;
+      cursor: pointer;
+    }
+    .dok-qr-holder {
+      display: inline-flex;
+      padding: 6px;
+      background: #fff;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+    }
+    .dok-caption {
+      font-size: 10.5px;
+      font-style: italic;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    .rep-closing {
+      margin-top: 12px;
+      text-align: justify;
+      font-size: 11.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .ttd-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .ttd-col {
+      flex: 1;
+      text-align: center;
+      font-size: 11.5px;
+      min-width: 0;
+    }
+    .ttd-img-box {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px auto;
+    }
+    .ttd-img-box img {
+      max-width: 150px;
+      max-height: 64px;
+      object-fit: contain;
+    }
+    .ttd-name {
+      font-weight: 700;
+      text-decoration: underline;
+      margin-top: 4px;
+    }
+
+    .rep-footer {
+      margin-top: 18px;
+      padding-top: 6px;
+      border-top: 1px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-style: italic;
+      color: #64748B;
+    }
+
+    .pdf-bottombar {
+      background: #1E293B;
+      border-top: 1px solid #334155;
+      padding: 8px 10px 10px;
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .pdf-act-btn {
+      flex: 1;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      padding: 9px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+    }
+    .pdf-act-btn.sec { background: #334155; border-color: #475569; }
+    .pdf-act-btn.close-btn { background: #0F172A; border-color: #475569; color: #CBD5E1; }
 
     /* ===== FULLSCREEN IMAGE LIGHTBOX ===== */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 200;
+      z-index: 250;
       background: rgba(0, 0, 0, 0.94);
       display: none;
       flex-direction: column;
@@ -867,18 +1184,40 @@
       transition: transform 0.2s ease;
       cursor: zoom-in;
     }
-    .lightbox img.zoomed {
-      transform: scale(1.75);
-      cursor: zoom-out;
-    }
+    .lightbox img.zoomed { transform: scale(1.75); cursor: zoom-out; }
 
-    .footer-note {
-      text-align: center;
-      font-size: 11px;
-      color: #94A3B8;
-      margin-top: 18px;
-    }
+    .footer-note { text-align: center; font-size: 11px; color: #94A3B8; margin-top: 18px; }
     .hidden { display: none !important; }
+
+    /* ===== MODE CETAK / SIMPAN PDF BERSIH ===== */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #fff !important; }
+      .top-bar, .container, .modal-backdrop, .lightbox,
+      .pdf-topbar, .pdf-optbar, .pdf-bottombar, .no-print {
+        display: none !important;
+      }
+      .pdf-modal {
+        position: static !important;
+        display: block !important;
+        background: #fff !important;
+      }
+      .pdf-viewport {
+        overflow: visible !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .pdf-paper {
+        max-width: 100% !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1104,7 +1443,7 @@
     </div>
   </main>
 
-  <!-- MODAL / BOTTOM SHEET -->
+  <!-- MODAL / BOTTOM SHEET (RIWAYAT, SOP, KALIBRASI, BERKAS) -->
   <div class="modal-backdrop" id="modal-sheet-backdrop">
     <div class="modal-sheet" role="dialog" aria-modal="true">
       <div class="sheet-handle"></div>
@@ -1124,6 +1463,70 @@
     </div>
   </div>
 
+  <!-- FULLSCREEN PDF REPORT PREVIEW MODAL (LEMBAR KERJA OTOMATIS + TTD + DOWNLOAD PDF) -->
+  <div class="pdf-modal" id="pdf-modal" role="dialog" aria-modal="true">
+    <div class="pdf-topbar">
+      <button class="pdf-back-btn" id="btn-close-pdf-top" type="button" aria-label="Kembali">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="pdf-title-col">
+        <div class="pdf-title-main" id="pdf-modal-title">Pratinjau Laporan</div>
+        <div class="pdf-title-sub" id="pdf-modal-sub">A4 • Arial • Tgl Pengerjaan</div>
+      </div>
+      <div class="pdf-badge-tag" id="pdf-modal-badge">PDF PREVIEW</div>
+    </div>
+
+    <div class="pdf-optbar" id="pdf-optbar">
+      <div class="opt-group">
+        <span class="opt-label">Kertas:</span>
+        <button type="button" class="opt-chip active" data-opt="kertas" data-val="A4">A4</button>
+        <button type="button" class="opt-chip" data-opt="kertas" data-val="F4">F4</button>
+      </div>
+      <div class="opt-group">
+        <span class="opt-label">Huruf:</span>
+        <button type="button" class="opt-chip active" data-opt="huruf" data-val="arial">Arial</button>
+        <button type="button" class="opt-chip" data-opt="huruf" data-val="times">Times New Roman</button>
+      </div>
+      <div class="opt-group">
+        <span class="opt-label">Tgl TTD:</span>
+        <button type="button" class="opt-chip active" data-opt="tgl" data-val="kerja">Tgl Pengerjaan</button>
+        <button type="button" class="opt-chip" data-opt="tgl" data-val="hariini">Hari Ini</button>
+      </div>
+    </div>
+
+    <div class="pdf-viewport">
+      <article class="pdf-paper" id="pdf-paper"></article>
+    </div>
+
+    <div class="pdf-bottombar" id="pdf-bottombar">
+      <button type="button" class="pdf-act-btn sec hidden" id="btn-pdf-lampiran">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        <span id="lbl-pdf-lampiran">Foto</span>
+      </button>
+      <button type="button" class="pdf-act-btn" id="btn-pdf-download">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span>Download / Cetak PDF</span>
+      </button>
+      <button type="button" class="pdf-act-btn close-btn" id="btn-close-pdf-bot">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+        <span>Tutup</span>
+      </button>
+    </div>
+  </div>
+
   <!-- FULLSCREEN IMAGE LIGHTBOX -->
   <div class="lightbox" id="lightbox">
     <button class="lightbox-close" id="btn-close-lightbox" type="button">TUTUP (X)</button>
@@ -1132,7 +1535,7 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwNF8_mfk0NLjkGshsmZZeT0Hym7s8WL7oJR73x4HyYKzKdAPMjJcs9_-7qgplNyqA3/exec";
-    const CACHE_PREFIX = "SITRA_PUBLIK_V3_";
+    const CACHE_PREFIX = "SITRA_PUBLIK_V4_";
 
     let stateAlat = null;
     let stateRekam = [];
@@ -1140,6 +1543,20 @@
     let stateBerkas = [];
     let activeFullUrl = "";
     let activeFallbackUrl = "";
+
+    // State pratinjau laporan PDF
+    let activeReportItem = null;
+    let reportOpt = { isF4: false, isTimes: false, isHariIni: false };
+
+    // State grafik aktivitas riwayat
+    let chartState = {
+      tahun: "",
+      showPrev: true,
+      showKor: true,
+      showKal: true,
+      showExtPm: true,
+      showExtRep: true
+    };
 
     const $ = (id) => document.getElementById(id);
 
@@ -1159,7 +1576,6 @@
       return (!s || s.toLowerCase() === "null" || s.toLowerCase() === "undefined") ? fallback : s;
     }
 
-    // Ambil nilai pertama yang terisi (bukan kosong / bukan "-") dari daftar kemungkinan key API
     function ambilField(obj, keys, fallback = "-") {
       if (!obj || typeof obj !== "object") return fallback;
       for (const k of keys) {
@@ -1189,25 +1605,88 @@
       };
     }
 
+    function getTtdUrls(rawUrl) {
+      const s = strVal(rawUrl, "");
+      if (!s || s === "-") return { primary: "", fallback: "" };
+      const idDrive = getDriveId(s);
+      if (!idDrive) return { primary: s, fallback: "" };
+      return {
+        primary: `https://lh3.googleusercontent.com/d/${idDrive}=s0`,
+        fallback: `https://drive.google.com/thumbnail?id=${idDrive}&sz=w600`
+      };
+    }
+
     function normUrl(u) {
       const s = strVal(u, "");
       if (!s || s === "-") return "";
       return /^https?:\/\//i.test(s) ? s : `https://${s}`;
     }
 
-    // ===== FORMAT TANGGAL PERSIS DETAILACTIVITY (dd-MM-yyyy) =====
+    // ===== KLASIFIKASI TINDAKAN (SAMA DENGAN DAFTARREKAMACTIVITY) =====
+    function isModeKorektif(t) { return /korektif|external repair/i.test(t || ""); }
+    function isModeExternal(t) { return /external pm|external repair/i.test(t || ""); }
+    function isModeExternalPm(t) { return /external pm/i.test(t || ""); }
+    function isModeExternalRepair(t) { return /external repair/i.test(t || ""); }
+    function isModeKalibrasi(t) { return /kalibrasi/i.test(t || ""); }
+    function isModeUjiFungsi(t) { return /uji fungsi/i.test(t || ""); }
+
+    function warnaTindakan(t) {
+      if (isModeExternalRepair(t)) return "#E65100";
+      if (isModeKorektif(t)) return "#BF360C";
+      if (isModeExternalPm(t)) return "#6A1B9A";
+      if (isModeKalibrasi(t)) return "#00695C";
+      if (isModeUjiFungsi(t)) return "#00838F";
+      return "#0D47A1";
+    }
+
+    function judulPratinjauTindakan(t) {
+      if (isModeExternalRepair(t)) return "Pratinjau Laporan External Repair";
+      if (isModeKorektif(t)) return "Pratinjau Laporan Korektif";
+      if (isModeExternalPm(t)) return "Pratinjau Laporan External PM";
+      if (isModeKalibrasi(t)) return "Pratinjau Laporan Kalibrasi";
+      if (isModeUjiFungsi(t)) return "Pratinjau Laporan Uji Fungsi Baru";
+      return "Pratinjau Laporan Preventif";
+    }
+
+    function judulDokumenTindakan(t, adaDataPreventif) {
+      if (isModeExternalRepair(t)) return "LEMBAR KERJA EXTERNAL REPAIR / PERBAIKAN ALAT MEDIS";
+      if (isModeKorektif(t)) return "LEMBAR KERJA PEMELIHARAAN KOREKTIF / PERBAIKAN ALAT MEDIS";
+      if (isModeExternalPm(t)) return "LEMBAR KERJA EXTERNAL PM & INSPEKSI ALAT MEDIS";
+      if (isModeKalibrasi(t)) return "LEMBAR KERJA KALIBRASI & INSPEKSI ALAT MEDIS";
+      if (isModeUjiFungsi(t)) return "LEMBAR KERJA UJI FUNGSI BARU & INSPEKSI ALAT MEDIS";
+      if (adaDataPreventif) return "LEMBAR KERJA PEMELIHARAAN PREVENTIF & INSPEKSI ALAT MEDIS";
+      return "LEMBAR KERJA PEMELIHARAAN / PERBAIKAN ALAT MEDIS";
+    }
+
+    function normalisasiAngkaDariSheet(nilaiMentah) {
+      const bersih = strVal(nilaiMentah, "");
+      if (!bersih || bersih === "-") return "";
+      if (bersih.includes("T") && bersih.includes("Z")) {
+        const dt = new Date(bersih);
+        if (!isNaN(dt.getTime())) {
+          const d = new Date(dt.getTime());
+          if (d.getHours() >= 18) d.setDate(d.getDate() + 1);
+          return `${d.getDate()}.${d.getMonth() + 1}`;
+        }
+      }
+      const bagianTgl = bersih.split(" ")[0];
+      const mYmd = bagianTgl.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+      if (mYmd) return `${parseInt(mYmd[3], 10)}.${parseInt(mYmd[2], 10)}`;
+      const mDmy = bagianTgl.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+      if (mDmy) return `${parseInt(mDmy[1], 10)}.${parseInt(mDmy[2], 10)}`;
+      return bersih;
+    }
+
+    // ===== FORMAT TANGGAL =====
     function formatTanggal(tglMentah) {
       const s = strVal(tglMentah, "");
       if (!s || s === "-") return "-";
-      if (/^\d{4}$/.test(s)) return s; // Jika hanya 4 digit tahun (mis. "2023")
+      if (/^\d{4}$/.test(s)) return s;
       try {
         if (s.includes("T")) {
           const d = new Date(s);
           if (!isNaN(d.getTime())) {
-            const dd = String(d.getDate()).padStart(2, "0");
-            const mm = String(d.getMonth() + 1).padStart(2, "0");
-            const yyyy = d.getFullYear();
-            return `${dd}-${mm}-${yyyy}`;
+            return `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()}`;
           }
         }
         const clean = s.substring(0, 10).replace(/\//g, "-");
@@ -1230,9 +1709,7 @@
           const dt = new Date(s);
           if (!isNaN(dt.getTime())) {
             d = dt.getDate(); m = dt.getMonth(); y = dt.getFullYear();
-            const hh = String(dt.getHours()).padStart(2, "0");
-            const mi = String(dt.getMinutes()).padStart(2, "0");
-            jam = `${hh}.${mi}`;
+            jam = `${String(dt.getHours()).padStart(2, "0")}.${String(dt.getMinutes()).padStart(2, "0")}`;
           }
         } else if (s.length >= 10) {
           const p = s.substring(0, 10).replace(/\//g, "-").split("-");
@@ -1240,9 +1717,7 @@
             if (p[0].length === 4) { y = parseInt(p[0], 10); m = parseInt(p[1], 10) - 1; d = parseInt(p[2], 10); }
             else { d = parseInt(p[0], 10); m = parseInt(p[1], 10) - 1; y = parseInt(p[2], 10); }
           }
-          if (s.includes(" ")) {
-            jam = s.split(" ")[1].substring(0, 5).replace(":", ".");
-          }
+          if (s.includes(" ")) jam = s.split(" ")[1].substring(0, 5).replace(":", ".");
         }
         if (d && m >= 0 && m <= 11 && y) {
           const base = `${d} ${bln[m]} ${y}`;
@@ -1250,6 +1725,23 @@
         }
       } catch (e) {}
       return s;
+    }
+
+    function ekstrakBulanTahun(tglMentah) {
+      const s = strVal(tglMentah, "");
+      try {
+        if (s.includes("T") && s.includes("Z")) {
+          const dt = new Date(s);
+          if (!isNaN(dt.getTime())) return { bln: dt.getMonth(), thn: String(dt.getFullYear()) };
+        } else if (s.length >= 10) {
+          const p = s.substring(0, 10).replace(/\//g, "-").split("-");
+          if (p.length === 3) {
+            if (p[0].length === 4) return { bln: parseInt(p[1], 10) - 1, thn: p[0] };
+            return { bln: parseInt(p[1], 10) - 1, thn: p[2] };
+          }
+        }
+      } catch (e) {}
+      return { bln: -1, thn: "" };
     }
 
     function parseDDMMYYYY(str) {
@@ -1279,10 +1771,7 @@
         m--;
         d += prevMonthLastDay;
       }
-      if (m < 0) {
-        y--;
-        m += 12;
-      }
+      if (m < 0) { y--; m += 12; }
       return { y, m, d };
     }
 
@@ -1296,22 +1785,16 @@
       }
       raw = raw.replace(/[^0-9.,]/g, "");
       if (raw.includes(",") && raw.includes(".")) {
-        if (raw.lastIndexOf(",") > raw.lastIndexOf(".")) {
-          raw = raw.replace(/\./g, "").replace(",", ".");
-        } else {
-          raw = raw.replace(/,/g, "");
-        }
+        if (raw.lastIndexOf(",") > raw.lastIndexOf(".")) raw = raw.replace(/\./g, "").replace(",", ".");
+        else raw = raw.replace(/,/g, "");
       } else if (raw.includes(",")) {
         raw = raw.replace(",", ".");
       } else if (raw.includes(".")) {
         const dotCount = (raw.match(/\./g) || []).length;
-        if (dotCount > 1) {
-          raw = raw.replace(/\./g, "");
-        } else {
+        if (dotCount > 1) raw = raw.replace(/\./g, "");
+        else {
           const parts = raw.split(".");
-          if (parts.length === 2 && parts[1].length === 3) {
-            raw = raw.replace(/\./g, "");
-          }
+          if (parts.length === 2 && parts[1].length === 3) raw = raw.replace(/\./g, "");
         }
       }
       const val = parseFloat(raw);
@@ -1328,7 +1811,6 @@
       return `${prefix}${bersih}`;
     }
 
-    // ===== BUILD ROW HELPER =====
     function buatRowHTML(label, valueHtml, extraHtml = "", idx = 0) {
       return `
         <div class="data-row anim-row" style="animation-delay:${idx * 45}ms">
@@ -1417,32 +1899,31 @@
       setBig(true);
     }
 
-    // ===== RENDER QR CODE =====
-    function renderQR(idAlat) {
-      const holder = $("qr-canvas-holder");
-      holder.innerHTML = "";
+    function renderQRToElement(el, textVal, sizePx = 80) {
+      el.innerHTML = "";
       if (typeof QRCode !== "undefined") {
-        new QRCode(holder, {
-          text: String(idAlat),
-          width: 80,
-          height: 80,
+        new QRCode(el, {
+          text: String(textVal),
+          width: sizePx,
+          height: sizePx,
           colorDark: "#0F172A",
           colorLight: "#FFFFFF",
           correctLevel: QRCode.CorrectLevel.M
         });
       } else {
         const img = document.createElement("img");
-        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(idAlat)}`;
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=${sizePx * 2}x${sizePx * 2}&data=${encodeURIComponent(textVal)}`;
+        img.width = sizePx;
+        img.height = sizePx;
         img.alt = "QR Code";
-        holder.appendChild(img);
+        el.appendChild(img);
       }
     }
 
-    // ===== RENDER LCC TAB 4 (100% SAMA DENGAN DETAILACTIVITY) =====
+    // ===== RENDER LCC TAB 4 =====
     function renderLCC(hargaMentah, tglBeliMentah, tahunMentah, usiaTeknisRaw) {
       const hargaBeli = parseHargaAngka(hargaMentah);
       const extractedYear = extractTahun4Digit(tahunMentah) || extractTahun4Digit(formatTanggal(tglBeliMentah));
-
       const wadahTabel = $("wadah-lcc-tabel");
 
       if (hargaBeli <= 0 || !extractedYear || extractedYear < 1900) {
@@ -1543,10 +2024,8 @@
 
       document.title = `${nama} (ID ${idAlat}) • SITRA-MEDIS`;
 
-      // 1. Gallery
       setupGallery(alat.link_foto1, alat.link_foto2);
 
-      // 2. Identity & QR
       $("teks-judul-alat").textContent = (merk !== "-" && merk) ? `${nama} (${merk})` : nama;
       $("teks-tipe-alat").textContent = tipe;
       $("teks-sn-alat").textContent = `SN: ${sn}`;
@@ -1554,9 +2033,8 @@
       $("teks-ruangan-alat").textContent = ruangan;
       $("teks-last-update").textContent = `Last Checked: ${tglPlh !== "-" ? tglPlh : "Belum ada PM"}`;
       $("qr-teks-id").textContent = `ID ${idAlat}`;
-      renderQR(idAlat);
+      renderQRToElement($("qr-canvas-holder"), idAlat, 80);
 
-      // 3. Status Grid
       const elKondisi = $("grid-kondisi");
       elKondisi.textContent = kondisi;
       elKondisi.className = "badge-kondisi " + (
@@ -1573,7 +2051,6 @@
 
       $("grid-status").textContent = statusAlat;
 
-      // 4. Quick Action Counters
       $("count-rekam").textContent = `${stateRekam.length} data`;
       const sop1Ok = ambilField(alat, ["link_sop", "sop_penggunaan"], "") !== "";
       const sop2Ok = ambilField(alat, ["sop_pemeliharaan", "link_sop_pemeliharaan"], "") !== "";
@@ -1582,7 +2059,7 @@
       $("count-kalibrasi").textContent = `${stateKalibrasi.length} data`;
       $("count-berkas").textContent = `${stateBerkas.length} file`;
 
-      // 5. TAB 1: DATA ALAT
+      // TAB 1: DATA ALAT
       const ket = ambilField(alat, ["keterangan", "ket"], "Standby");
       const ketClass =
         ket.toLowerCase() === "digunakan" ? "ket-digunakan" :
@@ -1601,7 +2078,7 @@
         buatRowHTML("Klasifikasi Alat", `<span style="font-weight:700;color:#00695C">${esc(klasifikasi)}</span>`, "", 3)
       ].join("");
 
-      // 6. TAB 2: IPM & KALIBRASI (SUDAH DISINKRONKAN DENGAN KEY API_PUBLIK_SITRAMEDIS)
+      // TAB 2: IPM & KALIBRASI
       const hariIni = new Date();
       hariIni.setHours(0, 0, 0, 0);
 
@@ -1664,7 +2141,7 @@
         buatRowHTML("Next Calibration", nextKlbHtml, nextKlbWarn, 2)
       ].join("");
 
-      // 7. TAB 3: PEMBELIAN
+      // TAB 3: PEMBELIAN
       const hargaAngka = parseHargaAngka(alat.harga);
       $("teks-harga-besar").textContent = hargaAngka > 0 ? formatRupiahBersih(hargaAngka, "Rp. ") : strVal(alat.harga);
 
@@ -1703,10 +2180,10 @@
         buatRowHTML("Kontak Vendor", kontakHtml, kontakHint, 4)
       ].join("");
 
-      // 8. TAB 4: ADMINISTRASI (LCC)
+      // TAB 4: ADMINISTRASI (LCC)
       renderLCC(alat.harga, tglBeliRaw, tahunOnlyRaw, alat.usia_teknis);
 
-      // 9. TAB 5: INFO TEKNIS
+      // TAB 5: INFO TEKNIS
       const infoTeknis = ambilField(alat, ["informasi", "info_teknis", "info"]);
       $("wadah-tambahan").innerHTML = buatRowHTML("Info Teknis", esc(infoTeknis).replace(/\n/g, "<br>"), "", 0);
 
@@ -1726,7 +2203,9 @@
 
     function tutupSheet() {
       $("modal-sheet-backdrop").classList.remove("open");
-      document.body.style.overflow = "";
+      if (!$("pdf-modal").classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
     }
 
     $("btn-close-sheet").onclick = tutupSheet;
@@ -1752,26 +2231,16 @@
 
     function tutupLightbox() {
       $("lightbox").classList.remove("open");
-      document.body.style.overflow = "";
+      if (!$("modal-sheet-backdrop").classList.contains("open") && !$("pdf-modal").classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
     }
 
     $("btn-close-lightbox").onclick = tutupLightbox;
-    $("lightbox").onclick = (e) => {
-      if (e.target === $("lightbox")) tutupLightbox();
-    };
+    $("lightbox").onclick = (e) => { if (e.target === $("lightbox")) tutupLightbox(); };
     $("lightbox-img").onclick = () => $("lightbox-img").classList.toggle("zoomed");
 
-    // ===== 4 QUICK BUTTON MODALS =====
-    function warnaTindakan(tindakan) {
-      const t = (tindakan || "").toLowerCase();
-      if (t.includes("external repair")) return "#E65100";
-      if (t.includes("korektif")) return "#BF360C";
-      if (t.includes("external pm")) return "#6A1B9A";
-      if (t.includes("kalibrasi")) return "#00695C";
-      if (t.includes("uji fungsi")) return "#00838F";
-      return "#0D47A1";
-    }
-
+    // ===== LAMPIRAN THUMBNAIL HELPER =====
     function renderThumbLampiran(linkFile, tipeFile, bukaLangsungSebagaiDokumen = false) {
       const link = normUrl(linkFile);
       const tipe = strVal(tipeFile, "");
@@ -1779,7 +2248,7 @@
       const isPdf = tipe.toLowerCase().includes("pdf") || link.toLowerCase().includes(".pdf");
 
       if (!link) {
-        return `<div class="item-thumb" style="cursor:default;color:#94A3B8;">
+        return `<div class="item-thumb" style="cursor:default;color:#94A3B8;" onclick="event.stopPropagation()">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         </div>`;
       }
@@ -1787,11 +2256,11 @@
       if (bukaLangsungSebagaiDokumen || isPdf) {
         if (idDrv && !isPdf) {
           const thumbDrv = `https://drive.google.com/thumbnail?id=${idDrv}&sz=w200`;
-          return `<a class="item-thumb" href="${esc(link)}" target="_blank" rel="noopener">
+          return `<a class="item-thumb" href="${esc(link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
             <img src="${esc(thumbDrv)}" alt="Dokumen" loading="lazy" onerror="this.outerHTML='<div class=\\'item-thumb-pdf\\'><span>FILE</span></div>'" />
           </a>`;
         }
-        return `<a class="item-thumb" href="${esc(link)}" target="_blank" rel="noopener">
+        return `<a class="item-thumb" href="${esc(link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
           <div class="item-thumb-pdf">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             <span>${isPdf ? "PDF" : "FILE"}</span>
@@ -1800,50 +2269,723 @@
       }
 
       const urls = getPhotoUrls(link);
-      return `<div class="item-thumb" onclick="bukaLightbox('${esc(urls.full || link)}','${esc(urls.fallbackFull || "")}')">
+      return `<div class="item-thumb" onclick="event.stopPropagation(); bukaLightbox('${esc(urls.full || link)}','${esc(urls.fallbackFull || "")}')">
         <img src="${esc(urls.thumb || link)}" alt="Lampiran" loading="lazy" />
       </div>`;
     }
 
+    // ====================================================================
+    // GRAFIK AKTIVITAS 5 KATEGORI (IDENTIK DENGAN DAFTARREKAMACTIVITY)
+    // ====================================================================
+    function hitungDataGrafikTahun(tahunTarget) {
+      const prev = new Array(12).fill(0);
+      const kor = new Array(12).fill(0);
+      const kal = new Array(12).fill(0);
+      const extPm = new Array(12).fill(0);
+      const extRep = new Array(12).fill(0);
+
+      for (const item of stateRekam) {
+        const { bln, thn } = ekstrakBulanTahun(item.tanggal);
+        if (thn !== tahunTarget || bln < 0 || bln > 11) continue;
+        const t = (item.tindakan || "").toLowerCase();
+        if (t.includes("external repair")) extRep[bln]++;
+        else if (t.includes("external pm")) extPm[bln]++;
+        else if (t.includes("kalibrasi")) kal[bln]++;
+        else if (t.includes("korektif")) kor[bln]++;
+        else if (t.includes("preventif") || t.includes("prefentif") || t.includes("uji fungsi")) prev[bln]++;
+        else if (t.includes("perbaikan") || t.includes("rusak")) kor[bln]++;
+        else if (t.includes("pemeliharaan")) prev[bln]++;
+      }
+      return { prev, kor, kal, extPm, extRep };
+    }
+
+    function gambarCanvasGrafik(canvasEl, tahunTarget, withExportHeader = false) {
+      if (!canvasEl) return;
+      const dpr = window.devicePixelRatio || 2;
+      const cssW = withExportHeader ? 720 : Math.max(canvasEl.clientWidth || 320, 280);
+      const cssH = withExportHeader ? 300 : 185;
+      canvasEl.width = cssW * dpr;
+      canvasEl.height = cssH * dpr;
+
+      const ctx = canvasEl.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      let offsetTop = 0;
+      if (withExportHeader) {
+        const namaAlat = ambilField(stateAlat, ["nama_alat"]);
+        const idAlat = ambilField(stateAlat, ["id_alat"]);
+        ctx.fillStyle = "#1A237E";
+        ctx.font = "bold 15px Inter, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`Grafik Aktivitas ${namaAlat} (ID: ${idAlat})`, cssW / 2, 26);
+
+        ctx.fillStyle = "#616161";
+        ctx.font = "bold 12px Inter, Arial, sans-serif";
+        ctx.fillText(`Tahun: ${tahunTarget}`, cssW / 2, 44);
+
+        const legItems = [
+          { lbl: "Preventif", c: "#4CAF50", on: chartState.showPrev },
+          { lbl: "Korektif", c: "#F44336", on: chartState.showKor },
+          { lbl: "Kalibrasi", c: "#2196F3", on: chartState.showKal },
+          { lbl: "External PM", c: "#9C27B0", on: chartState.showExtPm },
+          { lbl: "External Repair", c: "#FF9800", on: chartState.showExtRep }
+        ];
+        ctx.font = "600 11px Inter, Arial, sans-serif";
+        ctx.textAlign = "left";
+        let lx = 24;
+        for (const it of legItems) {
+          ctx.globalAlpha = it.on ? 1 : 0.35;
+          ctx.strokeStyle = it.c;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(lx, 66); ctx.lineTo(lx + 16, 66); ctx.stroke();
+          ctx.fillStyle = it.c;
+          ctx.beginPath(); ctx.arc(lx + 8, 66, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#424242";
+          ctx.fillText(it.lbl, lx + 22, 70);
+          lx += 22 + ctx.measureText(it.lbl).width + 18;
+        }
+        ctx.globalAlpha = 1;
+        offsetTop = 82;
+      }
+
+      const d = hitungDataGrafikTahun(tahunTarget);
+      const maxVal = Math.max(5, ...d.prev, ...d.kor, ...d.kal, ...d.extPm, ...d.extRep);
+
+      const padL = 28, padR = 14, padT = offsetTop + 12, padB = 24;
+      const w = cssW - padL - padR;
+      const h = cssH - padT - padB;
+      const steps = 5;
+
+      ctx.font = "10px Inter, Arial, sans-serif";
+      for (let i = 0; i <= steps; i++) {
+        const y = padT + h - (i * h / steps);
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(cssW - padR, y); ctx.stroke();
+        ctx.fillStyle = "#757575";
+        ctx.textAlign = "right";
+        ctx.fillText(String(Math.round(maxVal * i / steps)), padL - 6, y + 3.5);
+      }
+
+      const bulan = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Ags","Sep","Okt","Nov","Des"];
+      const stepX = w / 11;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#757575";
+      for (let i = 0; i < 12; i++) {
+        if (i % 2 === 0 || cssW > 460) {
+          ctx.fillText(bulan[i], padL + i * stepX, cssH - 6);
+        }
+      }
+
+      function drawSeries(arr, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let i = 0; i < 12; i++) {
+          const x = padL + i * stepX;
+          const y = padT + h - ((arr[i] / maxVal) * h);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        for (let i = 0; i < 12; i++) {
+          const x = padL + i * stepX;
+          const y = padT + h - ((arr[i] / maxVal) * h);
+          ctx.fillStyle = color;
+          ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#FFFFFF";
+          ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      if (chartState.showPrev) drawSeries(d.prev, "#4CAF50");
+      if (chartState.showKor) drawSeries(d.kor, "#F44336");
+      if (chartState.showKal) drawSeries(d.kal, "#2196F3");
+      if (chartState.showExtPm) drawSeries(d.extPm, "#9C27B0");
+      if (chartState.showExtRep) drawSeries(d.extRep, "#FF9800");
+    }
+
+    function unduhGrafikPng() {
+      if (!chartState.tahun) return;
+      const offCanvas = document.createElement("canvas");
+      gambarCanvasGrafik(offCanvas, chartState.tahun, true);
+      const link = document.createElement("a");
+      const idAlat = ambilField(stateAlat, ["id_alat"], "Alat");
+      link.download = `Grafik_Aktivitas_ID${idAlat}_${chartState.tahun}.png`;
+      link.href = offCanvas.toDataURL("image/png");
+      link.click();
+    }
+
+    // ===== RENDER DAFTAR RIWAYAT REKAM MEDIS (+ FILTER & GRAFIK) =====
+    function renderKartuRiwayat(listItems) {
+      const idAlat = ambilField(stateAlat, ["id_alat"]);
+      const namaAlat = ambilField(stateAlat, ["nama_alat"]);
+
+      if (!listItems.length) {
+        return `<div class="empty-state">Tidak ada riwayat rekam medis yang cocok.</div>`;
+      }
+
+      return listItems.map((entry) => {
+        const r = entry.data;
+        const idxAsli = entry.idx;
+        const tindakan = ambilField(r, ["tindakan"]);
+        const aksen = warnaTindakan(tindakan);
+        const tgl = formatTanggalIndo(ambilField(r, ["tanggal"], ""), true);
+        const ket = ambilField(r, ["keterangan", "uraian"]);
+        const kond = ambilField(r, ["kondisi"]);
+        const stat = ambilField(r, ["status"]);
+        const part = ambilField(r, ["part", "sparepart", "suku_cadang"]);
+        const teknisi = ambilField(r, ["teknisi"]);
+        const linkLampiran = ambilField(r, ["link_file", "link"], "");
+        const wrnKond = kond.toLowerCase() === "baik" ? "#2E7D32" : (kond.toLowerCase().includes("ringan") ? "#E65100" : "#C62828");
+        const wrnStat = stat.toLowerCase() === "laik pakai" ? "#2E7D32" : (stat.toLowerCase().includes("catatan") ? "#E65100" : "#C62828");
+
+        return `
+          <div class="item-card clickable" onclick="bukaLaporanRekam(${idxAsli})">
+            <div class="item-accent" style="background:${aksen}"></div>
+            <div class="item-content">
+              ${renderThumbLampiran(linkLampiran, r.tipe_file, false)}
+              <div class="item-main">
+                <div class="item-header-row">
+                  <div class="item-date">${esc(tgl)}</div>
+                  <div class="item-id-pill">ID: ${esc(idAlat)}</div>
+                </div>
+                <div class="item-title">${esc(namaAlat)}</div>
+                <div style="font-size:12px;font-weight:700;color:${aksen};margin-bottom:3px;">${esc(tindakan)}</div>
+                <div class="item-desc">${esc(ket)}</div>
+                <div class="item-meta-box">
+                  Kondisi: <strong style="color:${wrnKond}">${esc(kond)}</strong> &bull;
+                  Status: <strong style="color:${wrnStat}">${esc(stat)}</strong><br>
+                  Part: <span style="color:${part === "-" ? "#64748B" : "#C2410C"}">${esc(part)}</span>
+                </div>
+                <div class="item-footer-row">
+                  <div class="item-footer">Oleh: ${esc(teknisi)}</div>
+                  <span class="pill-lihat-laporan">Laporan PDF &rsaquo;</span>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
     $("btn-lihat-rekam").onclick = () => {
       if (!stateAlat) return;
-      const html = stateRekam.length === 0
-        ? `<div class="empty-state">Belum ada riwayat rekam medis untuk alat ini.</div>`
-        : stateRekam.map((r) => {
-            const tindakan = ambilField(r, ["tindakan"]);
-            const aksen = warnaTindakan(tindakan);
-            const tgl = formatTanggalIndo(ambilField(r, ["tanggal"], ""), true);
-            const ket = ambilField(r, ["keterangan", "uraian"]);
-            const kond = ambilField(r, ["kondisi"]);
-            const stat = ambilField(r, ["status"]);
-            const part = ambilField(r, ["part", "sparepart", "suku_cadang"]);
-            const teknisi = ambilField(r, ["teknisi"]);
-            const linkLampiran = ambilField(r, ["link_file", "link"], "");
-            const wrnKond = kond.toLowerCase() === "baik" ? "#2E7D32" : (kond.toLowerCase().includes("ringan") ? "#E65100" : "#C62828");
-            const wrnStat = stat.toLowerCase() === "laik pakai" ? "#2E7D32" : (stat.toLowerCase().includes("catatan") ? "#E65100" : "#C62828");
-            return `
-              <div class="item-card">
-                <div class="item-accent" style="background:${aksen}"></div>
-                <div class="item-content">
-                  ${renderThumbLampiran(linkLampiran, r.tipe_file, false)}
-                  <div class="item-main">
-                    <div class="item-date">${esc(tgl)}</div>
-                    <div class="item-title" style="color:${aksen}">${esc(tindakan)}</div>
-                    <div class="item-desc">${esc(ket)}</div>
-                    <div class="item-meta-box">
-                      Kondisi: <strong style="color:${wrnKond}">${esc(kond)}</strong> &bull;
-                      Status: <strong style="color:${wrnStat}">${esc(stat)}</strong><br>
-                      Part: <span style="color:${part === "-" ? "#64748B" : "#C2410C"}">${esc(part)}</span>
-                    </div>
-                    <div class="item-footer">Oleh: ${esc(teknisi)}</div>
-                  </div>
-                </div>
-              </div>`;
-          }).join("");
+      const namaAlat = ambilField(stateAlat, ["nama_alat"]);
+      const idAlat = ambilField(stateAlat, ["id_alat"]);
 
-      bukaSheet("Riwayat Rekam Medis", `${ambilField(stateAlat, ["nama_alat"])} • ${stateRekam.length} catatan`, html);
+      if (stateRekam.length === 0) {
+        bukaSheet("Riwayat Rekam Medis", `${namaAlat} • 0 catatan`, `<div class="empty-state">Belum ada riwayat rekam medis untuk alat ini.</div>`);
+        return;
+      }
+
+      // Kumpulkan daftar tahun untuk grafik aktivitas
+      const setTahun = new Set();
+      stateRekam.forEach((r) => {
+        const thn = ekstrakBulanTahun(r.tanggal).thn;
+        if (thn) setTahun.add(thn);
+      });
+      const listTahun = Array.from(setTahun).sort().reverse();
+      chartState.tahun = listTahun[0] || "";
+      chartState.showPrev = true;
+      chartState.showKor = true;
+      chartState.showKal = true;
+      chartState.showExtPm = true;
+      chartState.showExtRep = true;
+
+      const grafikHtml = listTahun.length > 0 ? `
+        <div class="grafik-card">
+          <div class="grafik-header" id="btn-toggle-grafik">
+            <div class="grafik-title">Grafik Aktivitas ${esc(namaAlat)} (ID: ${esc(idAlat)})</div>
+            <svg class="grafik-arrow" id="ikon-arrow-grafik" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 10l5 5 5-5z"></path>
+            </svg>
+          </div>
+          <div class="grafik-body hidden" id="grafik-body">
+            <div class="grafik-controls">
+              <span style="font-size:12px;font-weight:700;color:#616161;">Tahun:</span>
+              <select class="grafik-select" id="select-tahun-grafik">
+                ${listTahun.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("")}
+              </select>
+              <button type="button" class="btn-save-grafik" id="btn-download-grafik">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Simpan</span>
+              </button>
+            </div>
+            <div class="grafik-legend" id="grafik-legend">
+              <span class="legend-item" data-key="showPrev"><span class="legend-swatch" style="background:#4CAF50;color:#4CAF50;"></span>Preventif</span>
+              <span class="legend-item" data-key="showKor"><span class="legend-swatch" style="background:#F44336;color:#F44336;"></span>Korektif</span>
+              <span class="legend-item" data-key="showKal"><span class="legend-swatch" style="background:#2196F3;color:#2196F3;"></span>Kalibrasi</span>
+              <span class="legend-item" data-key="showExtPm"><span class="legend-swatch" style="background:#9C27B0;color:#9C27B0;"></span>External PM</span>
+              <span class="legend-item" data-key="showExtRep"><span class="legend-swatch" style="background:#FF9800;color:#FF9800;"></span>External Repair</span>
+            </div>
+            <canvas id="grafik-canvas"></canvas>
+          </div>
+        </div>` : "";
+
+      const indexedAll = stateRekam.map((data, idx) => ({ data, idx }));
+      const bodyHtml = `
+        <div class="rekam-info-box">
+          Ketuk kartu riwayat untuk membuka pratinjau <strong>Laporan Lembar Kerja</strong> beserta tanda tangan digital dan tombol <strong>Download PDF</strong>.
+        </div>
+        <input type="text" class="rekam-filter-input" id="input-cari-rekam" placeholder="Filter riwayat (Misal: Preventif, Kalibrasi, External, Baik...)" />
+        ${grafikHtml}
+        <div id="wadah-list-rekam">${renderKartuRiwayat(indexedAll)}</div>
+      `;
+
+      bukaSheet("Riwayat Rekam Medis", `${namaAlat} • ${stateRekam.length} catatan`, bodyHtml);
+
+      // Pasang event filter riwayat
+      const inputCariRekam = $("input-cari-rekam");
+      if (inputCariRekam) {
+        inputCariRekam.addEventListener("input", () => {
+          const q = inputCariRekam.value.trim().toLowerCase();
+          const filtered = indexedAll.filter(({ data: r }) => {
+            const gab = `${formatTanggalIndo(r.tanggal)} ${r.tindakan || ""} ${r.keterangan || ""} ${r.kondisi || ""} ${r.teknisi || ""}`.toLowerCase();
+            return gab.includes(q);
+          });
+          $("wadah-list-rekam").innerHTML = renderKartuRiwayat(filtered);
+        });
+      }
+
+      // Pasang event grafik
+      const btnToggle = $("btn-toggle-grafik");
+      if (btnToggle) {
+        btnToggle.onclick = () => {
+          const body = $("grafik-body");
+          const arrow = $("ikon-arrow-grafik");
+          const willOpen = body.classList.contains("hidden");
+          body.classList.toggle("hidden", !willOpen);
+          arrow.classList.toggle("open", willOpen);
+          if (willOpen) {
+            requestAnimationFrame(() => gambarCanvasGrafik($("grafik-canvas"), chartState.tahun, false));
+          }
+        };
+
+        $("select-tahun-grafik").onchange = (e) => {
+          chartState.tahun = e.target.value;
+          gambarCanvasGrafik($("grafik-canvas"), chartState.tahun, false);
+        };
+
+        $("btn-download-grafik").onclick = unduhGrafikPng;
+
+        $("grafik-legend").querySelectorAll(".legend-item").forEach((el) => {
+          el.onclick = () => {
+            const k = el.dataset.key;
+            chartState[k] = !chartState[k];
+            el.classList.toggle("off", !chartState[k]);
+            gambarCanvasGrafik($("grafik-canvas"), chartState.tahun, false);
+          };
+        });
+      }
     };
 
+    // ====================================================================
+    // PRATINJAU LAPORAN LEMBAR KERJA + TTD + DOWNLOAD PDF
+    // ====================================================================
+    function svgCentang(color, size = 14) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+    }
+
+    function bukaLaporanRekam(idx) {
+      const item = stateRekam[idx];
+      if (!item || !stateAlat) return;
+      activeReportItem = item;
+      reportOpt = { isF4: false, isTimes: false, isHariIni: false };
+
+      // Reset tampilan chip opsi
+      document.querySelectorAll("#pdf-optbar .opt-chip").forEach((chip) => {
+        const isDefault =
+          (chip.dataset.opt === "kertas" && chip.dataset.val === "A4") ||
+          (chip.dataset.opt === "huruf" && chip.dataset.val === "arial") ||
+          (chip.dataset.opt === "tgl" && chip.dataset.val === "kerja");
+        chip.classList.toggle("active", isDefault);
+      });
+
+      renderLaporanPdf();
+      $("pdf-modal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function tutupLaporanRekam() {
+      $("pdf-modal").classList.remove("open");
+      if (!$("modal-sheet-backdrop").classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function renderLaporanPdf() {
+      const item = activeReportItem;
+      const alat = stateAlat;
+      if (!item || !alat) return;
+
+      const idAlat = ambilField(alat, ["id_alat"]);
+      const namaAlat = ambilField(alat, ["nama_alat"]);
+      const ruangan = ambilField(alat, ["ruangan"]);
+      const merk = ambilField(alat, ["merk"]);
+      const tipe = ambilField(alat, ["tipe"]);
+      const sn = ambilField(alat, ["sn"]);
+      const noInv = ambilField(alat, ["no_inventaris"]);
+      const merkTipe = (merk === "-" && tipe === "-") ? "-" : `${merk} / ${tipe}`;
+
+      const tindakan = ambilField(item, ["tindakan"]);
+      const keterangan = ambilField(item, ["keterangan", "uraian"]);
+      const kondisi = ambilField(item, ["kondisi"]);
+      const statusAkhir = ambilField(item, ["status"]);
+      const teknisi = ambilField(item, ["teknisi"]);
+      const part = ambilField(item, ["part", "sparepart", "suku_cadang"]);
+
+      const urlTtdTeknisi = ambilField(item, ["ttd_teknisi"], "");
+      const jabatanAtasan = ambilField(item, ["jabatan_mengetahui"], "");
+      const namaAtasan = ambilField(item, ["nama_mengetahui"], "");
+      const urlTtdAtasan = ambilField(item, ["ttd_mengetahui"], "");
+
+      const linkFile = normUrl(ambilField(item, ["link_file", "link"], ""));
+      const tipeFile = strVal(item.tipe_file, "");
+      const isDokumenPdf = tipeFile.toLowerCase().includes("pdf") || linkFile.toLowerCase().includes(".pdf");
+
+      const isKorektif = isModeKorektif(tindakan);
+      const isExternal = isModeExternal(tindakan);
+      const warnaUtama = warnaTindakan(tindakan);
+
+      // Update header & warna chip aktif
+      $("pdf-modal-title").textContent = judulPratinjauTindakan(tindakan);
+      $("pdf-modal-sub").textContent =
+        `${reportOpt.isF4 ? "F4 (Folio)" : "A4"} • ${reportOpt.isTimes ? "Times New Roman" : "Arial"} • Tgl TTD: ${reportOpt.isHariIni ? "Hari Ini" : "Tgl Pengerjaan"}`;
+      $("pdf-modal-badge").style.background = warnaUtama;
+      $("btn-pdf-download").style.background = warnaUtama;
+
+      document.querySelectorAll("#pdf-optbar .opt-chip").forEach((chip) => {
+        chip.style.background = chip.classList.contains("active") ? warnaUtama : "transparent";
+      });
+
+      // Update ukuran cetak @page
+      $("dynamic-page-style").textContent = reportOpt.isF4
+        ? "@page { size: 215mm 330mm; margin: 10mm; }"
+        : "@page { size: 210mm 297mm; margin: 10mm; }";
+
+      // Tombol lampiran di bottom bar
+      const btnLamp = $("btn-pdf-lampiran");
+      if (linkFile) {
+        btnLamp.classList.remove("hidden");
+        $("lbl-pdf-lampiran").textContent = isDokumenPdf ? "Dokumen" : "Foto";
+        btnLamp.onclick = () => {
+          if (isDokumenPdf) {
+            window.open(linkFile, "_blank", "noopener");
+          } else {
+            const u = getPhotoUrls(linkFile);
+            bukaLightbox(u.full || linkFile, u.fallbackFull || "");
+          }
+        };
+      } else {
+        btnLamp.classList.add("hidden");
+      }
+
+      // Data inspeksi kolom K - W
+      const kolomK = isKorektif ? ambilField(item, ["suhu"], "") : normalisasiAngkaDariSheet(item.suhu);
+      const kolomL = isKorektif ? ambilField(item, ["kelembapan"], "") : normalisasiAngkaDariSheet(item.kelembapan);
+      const pembumian = normalisasiAngkaDariSheet(item.pembumian);
+      const arusBocor = normalisasiAngkaDariSheet(item.arus_bocor);
+      const voltase = normalisasiAngkaDariSheet(item.voltase);
+      const cekFisik = ambilField(item, ["cek_fisik"], "");
+      const cekKelistrikan = ambilField(item, ["cek_kelistrikan"], "");
+      const cekBaterai = ambilField(item, ["cek_baterai"], "");
+      const cekAksesoris = ambilField(item, ["cek_aksesoris"], "");
+      const cekKontrol = ambilField(item, ["cek_kontrol"], "");
+      const cekFungsi = ambilField(item, ["cek_fungsi"], "");
+      const pemeliharaan = ambilField(item, ["pemeliharaan"], "");
+      const hasilInspeksi = ambilField(item, ["hasil_inspeksi"], "");
+
+      const adaDataPreventif = [
+        kolomK, kolomL, pembumian, arusBocor, voltase,
+        cekFisik, cekKelistrikan, cekBaterai, cekAksesoris,
+        cekKontrol, cekFungsi, pemeliharaan, hasilInspeksi
+      ].some((v) => v && v !== "-");
+
+      // Format waktu pengerjaan & tanggal surat
+      const tglFormatted = formatTanggalIndo(item.tanggal, true);
+      let wktPengerjaan = tglFormatted;
+      let tglSurat = formatTanggalIndo(item.tanggal, false);
+      if (tglFormatted.includes(" (")) {
+        const bagTgl = tglFormatted.split(" (")[0];
+        const bagJam = tglFormatted.split(" (")[1].replace(" WITA)", "");
+        wktPengerjaan = `${bagTgl} jam ${bagJam} WITA`;
+        tglSurat = bagTgl;
+      }
+      if (reportOpt.isHariIni) {
+        const now = new Date();
+        const bln = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+        tglSurat = `${now.getDate()} ${bln[now.getMonth()]} ${now.getFullYear()}`;
+      }
+      const tahunSurat = new Date().getFullYear();
+
+      const wrnKond = kondisi.toLowerCase() === "baik" ? "#1B5E20" : (kondisi.toLowerCase().includes("ringan") ? "#E65100" : (kondisi.toLowerCase().includes("berat") ? "#B71C1C" : "#0F172A"));
+      const wrnStat = statusAkhir.toLowerCase() === "laik pakai" ? "#1B5E20" : (statusAkhir.toLowerCase().includes("catatan") ? "#E65100" : (statusAkhir.toLowerCase().includes("tidak") ? "#B71C1C" : "#0F172A"));
+
+      let extraKorektifRows = "";
+      if (isKorektif) {
+        const wrnSp = kolomL.toLowerCase() === "selesai" ? "#1B5E20" : (kolomL.toLowerCase().includes("belum") ? "#E65100" : "#475569");
+        extraKorektifRows = `
+          <tr><td class="lbl">Tindak Lanjut</td><td style="font-weight:700;">${esc(kolomK || "-")}</td></tr>
+          <tr><td class="lbl">Status Perbaikan</td><td style="font-weight:700;color:${wrnSp};">${esc(kolomL || "-")}</td></tr>`;
+      }
+
+      // Bagian C, D, E (khusus Preventif / Kalibrasi / External PM / Uji Fungsi dengan data inspeksi)
+      let bagianInspeksiHtml = "";
+      if (!isKorektif && adaDataPreventif) {
+        const isBaterai = !pembumian && !arusBocor && !voltase;
+        let kelistrikanRows = "";
+
+        if (isBaterai) {
+          kelistrikanRows = `
+            <tr><td class="center">3</td><td>Resistansi Pembumian</td><td class="center"><strong>-</strong></td><td style="color:#475569;">Alat Baterai / N/A (&lt; 0,5 &Omega;)</td></tr>
+            <tr class="zebra"><td class="center">4</td><td>Arus Bocor</td><td class="center"><strong>-</strong></td><td style="color:#475569;">Alat Baterai / N/A (&lt; 300 &mu;A)</td></tr>
+            <tr><td class="center">5</td><td>Voltase Ruangan</td><td class="center"><strong>-</strong></td><td style="color:#475569;">Alat Baterai / N/A (220V &plusmn; 10%)</td></tr>`;
+        } else {
+          const vBumi = parseFloat(pembumian.replace(",", "."));
+          const [ketBumi, wrnBumi] = !pembumian
+            ? ["Standar < 0,5 Ω (-)", "#475569"]
+            : (!isNaN(vBumi) && vBumi < 0.5 ? ["Memenuhi Standar (< 0,5 Ω)", "#1B5E20"] : (!isNaN(vBumi) ? ["Di Luar Standar (≥ 0,5 Ω)", "#B71C1C"] : ["Standar < 0,5 Ω", "#475569"]));
+
+          const vBocor = parseFloat(arusBocor.replace(",", "."));
+          const [ketBocor, wrnBocor] = !arusBocor
+            ? ["Standar < 300 µA (-)", "#475569"]
+            : (!isNaN(vBocor) && vBocor < 300 ? ["Memenuhi Standar (< 300 µA)", "#1B5E20"] : (!isNaN(vBocor) ? ["Di Luar Standar (≥ 300 µA)", "#B71C1C"] : ["Standar < 300 µA", "#475569"]));
+
+          const vVolt = parseFloat(voltase.replace(",", "."));
+          const [ketVolt, wrnVolt] = !voltase
+            ? ["Standar 198–242 V (-)", "#475569"]
+            : (!isNaN(vVolt) && vVolt >= 198 && vVolt <= 242 ? ["Memenuhi Standar (198–242 V)", "#1B5E20"] : (!isNaN(vVolt) ? ["Di Luar Standar (220V ± 10%)", "#B71C1C"] : ["Standar 198–242 V", "#475569"]));
+
+          kelistrikanRows = `
+            <tr><td class="center">3</td><td>Resistansi Pembumian</td><td class="center"><strong>${esc(pembumian ? pembumian + " Ω" : "-")}</strong></td><td style="color:${wrnBumi};font-weight:${wrnBumi === "#475569" ? "400" : "700"};">${esc(ketBumi)}</td></tr>
+            <tr class="zebra"><td class="center">4</td><td>Arus Bocor</td><td class="center"><strong>${esc(arusBocor ? arusBocor + " µA" : "-")}</strong></td><td style="color:${wrnBocor};font-weight:${wrnBocor === "#475569" ? "400" : "700"};">${esc(ketBocor)}</td></tr>
+            <tr><td class="center">5</td><td>Voltase Ruangan</td><td class="center"><strong>${esc(voltase ? voltase + " V" : "-")}</strong></td><td style="color:${wrnVolt};font-weight:${wrnVolt === "#475569" ? "400" : "700"};">${esc(ketVolt)}</td></tr>`;
+        }
+
+        const cekItems = [
+          ["Fisik & Casing (Kebersihan, Bodi, Label)", cekFisik],
+          ["Kelistrikan & Power (Kabel, Steker, Grounding)", cekKelistrikan],
+          ["Baterai & Charger (Daya, Pengisian)", cekBaterai],
+          ["Aksesoris & Sensor (Probe, Selang, Kabel Pasien)", cekAksesoris],
+          ["Kontrol & Display (Layar, Tombol, Indikator)", cekKontrol],
+          ["Fungsi & Parameter (Uji Fungsi, Output, Alarm)", cekFungsi]
+        ];
+        const cekRows = cekItems.map(([lbl, val], idx) => {
+          const v = (val || "").toLowerCase();
+          return `<tr class="${idx % 2 === 1 ? "zebra" : ""}">
+            <td class="center">${idx + 1}</td>
+            <td>${esc(lbl)}</td>
+            <td class="center">${v === "baik" ? svgCentang("#1B5E20", 14) : ""}</td>
+            <td class="center">${v === "tidak baik" ? svgCentang("#B71C1C", 14) : ""}</td>
+            <td class="center">${v === "n/a" ? svgCentang("#475569", 14) : ""}</td>
+          </tr>`;
+        }).join("");
+
+        const aksiPmHtml = ["Cleaning", "Lubricating", "Tightening", "Calibrating", "Replacing"].map((aksi) => {
+          const ok = pemeliharaan.toLowerCase().includes(aksi.toLowerCase());
+          return `<span class="chk-item" style="font-weight:${ok ? "700" : "400"};">
+            <span class="chk-box">${ok ? svgCentang("#1B5E20", 11) : ""}</span>${aksi}
+          </span>`;
+        }).join("");
+
+        const hasilHtml = [
+          ["Passed", "#1B5E20"],
+          ["Service Required", "#E65100"],
+          ["Remove from Use", "#B71C1C"],
+          ["Not Found", "#475569"]
+        ].map(([lbl, wrn]) => {
+          const ok = hasilInspeksi.toLowerCase() === lbl.toLowerCase();
+          return `<span class="chk-item" style="font-weight:${ok ? "700" : "400"};color:${ok ? wrn : "#0F172A"};">
+            <span class="chk-box">${ok ? svgCentang(wrn, 11) : ""}</span>${lbl}
+          </span>`;
+        }).join("");
+
+        bagianInspeksiHtml = `
+          <div class="rep-sec-bar" style="background:${warnaUtama};">C. PARAMETER LINGKUNGAN &amp; PENGUKURAN KELISTRIKAN RUANGAN</div>
+          <table class="rep-table">
+            <colgroup><col style="width:36px;"><col style="width:38%;"><col style="width:18%;"><col></colgroup>
+            <thead><tr><th>No</th><th class="left">Parameter Pengukuran</th><th>Hasil Ukur</th><th class="left">Standar &amp; Status</th></tr></thead>
+            <tbody>
+              <tr><td class="center">1</td><td>Suhu Ruangan</td><td class="center"><strong>${esc(kolomK ? kolomK + " °C" : "-")}</strong></td><td style="color:#475569;">Parameter Lingkungan</td></tr>
+              <tr class="zebra"><td class="center">2</td><td>Kelembapan Ruangan</td><td class="center"><strong>${esc(kolomL ? kolomL + " %RH" : "-")}</strong></td><td style="color:#475569;">Parameter Lingkungan</td></tr>
+              ${kelistrikanRows}
+            </tbody>
+          </table>
+
+          <div class="rep-sec-bar" style="background:${warnaUtama};">D. CEKLIS INSPEKSI FISIK &amp; FUNGSI ALAT</div>
+          <table class="rep-table">
+            <colgroup><col style="width:36px;"><col><col style="width:68px;"><col style="width:76px;"><col style="width:54px;"></colgroup>
+            <thead><tr><th>No</th><th class="left">Komponen Pemeriksaan</th><th>Baik</th><th>Tidak Baik</th><th>N/A</th></tr></thead>
+            <tbody>${cekRows}</tbody>
+          </table>
+
+          <div class="rep-sec-bar" style="background:${warnaUtama};">E. TINDAKAN PEMELIHARAAN &amp; HASIL INSPEKSI</div>
+          <table class="rep-table">
+            <colgroup><col style="width:135px;"><col></colgroup>
+            <tbody>
+              <tr><td class="lbl">Pemeliharaan</td><td><div class="chk-wrap">${aksiPmHtml}</div></td></tr>
+              <tr><td class="lbl">Hasil Inspeksi</td><td><div class="chk-wrap">${hasilHtml}</div></td></tr>
+            </tbody>
+          </table>`;
+      }
+
+      // Dokumentasi Kegiatan
+      const kodeDok = isKorektif ? "C" : (adaDataPreventif ? "F" : "C");
+      let dokHtml = "";
+      if (linkFile) {
+        if (isDokumenPdf) {
+          dokHtml = `
+            <div class="rep-sec-bar" style="background:${warnaUtama};">${kodeDok}. DOKUMENTASI KEGIATAN</div>
+            <div class="dok-box">
+              <div class="dok-qr-holder" id="dok-pdf-qr"></div>
+              <div class="dok-caption">Scan QR untuk melihat lampiran dokumen PDF</div>
+              <div class="no-print" style="margin-top:8px;">
+                <a class="btn-open-doc" href="${esc(linkFile)}" target="_blank" rel="noopener">Buka Lampiran PDF</a>
+              </div>
+            </div>`;
+        } else {
+          const uFoto = getPhotoUrls(linkFile);
+          dokHtml = `
+            <div class="rep-sec-bar" style="background:${warnaUtama};">${kodeDok}. DOKUMENTASI KEGIATAN</div>
+            <div class="dok-box">
+              <img class="dok-foto" src="${esc(uFoto.thumb || linkFile)}" alt="Dokumentasi Kegiatan"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(uFoto.fallbackFull || linkFile)}';}"
+                onclick="bukaLightbox('${esc(uFoto.full || linkFile)}','${esc(uFoto.fallbackFull || "")}')" />
+            </div>`;
+        }
+      }
+
+      // Blok Tanda Tangan
+      const adaAtasan = Boolean(namaAtasan || jabatanAtasan || urlTtdAtasan);
+      const ttdAtasanUrls = getTtdUrls(urlTtdAtasan);
+      const ttdTeknisiUrls = getTtdUrls(urlTtdTeknisi);
+      const namaTeknisiFinal = (teknisi && teknisi !== "-") ? teknisi : "Kahfi Muhammad, A.Md.T.";
+
+      const colAtasanHtml = adaAtasan ? `
+        <div class="ttd-col">
+          <div>${isExternal ? "Pihak External," : "Mengetahui,"}</div>
+          <div>${esc(jabatanAtasan || "")}&nbsp;</div>
+          <div class="ttd-img-box">
+            ${ttdAtasanUrls.primary ? `<img src="${esc(ttdAtasanUrls.primary)}" alt="TTD ${isExternal ? "Pihak External" : "Mengetahui"}" onerror="if(!this.dataset.fb && '${esc(ttdAtasanUrls.fallback)}'){this.dataset.fb='1';this.src='${esc(ttdAtasanUrls.fallback)}';}else{this.style.display='none';}" />` : ""}
+          </div>
+          ${namaAtasan ? `<div class="ttd-name">${esc(namaAtasan)}</div>` : `<div>( ........................................ )</div>`}
+        </div>` : `<div class="ttd-col"></div>`;
+
+      const colTeknisiHtml = `
+        <div class="ttd-col">
+          <div>Sepaku, ${esc(tglSurat)}</div>
+          <div>Teknisi Elektromedis</div>
+          <div class="ttd-img-box">
+            ${ttdTeknisiUrls.primary ? `<img src="${esc(ttdTeknisiUrls.primary)}" alt="TTD Teknisi" onerror="if(!this.dataset.fb && '${esc(ttdTeknisiUrls.fallback)}'){this.dataset.fb='1';this.src='${esc(ttdTeknisiUrls.fallback)}';}else{this.style.display='none';}" />` : ""}
+          </div>
+          <div class="ttd-name">${esc(namaTeknisiFinal)}</div>
+        </div>`;
+
+      const paper = $("pdf-paper");
+      paper.className = `pdf-paper${reportOpt.isTimes ? " font-serif" : ""}${reportOpt.isF4 ? " size-f4" : ""}`;
+      paper.innerHTML = `
+        <div class="kop-wrap">
+          <img class="kop-logo" src="logo_rs.png" alt="Logo RSUD Sepaku" onerror="this.style.display='none'" />
+          <div class="kop-text">
+            <div class="kop-line1">PEMERINTAH KABUPATEN PENAJAM PASER UTARA</div>
+            <div class="kop-line2">RUMAH SAKIT UMUM DAERAH SEPAKU</div>
+            <div class="kop-line3">Jl. Negara Km. 38, Kec. Sepaku, Kabupaten Penajam Paser Utara, Kalimantan Timur</div>
+          </div>
+        </div>
+
+        <div class="doc-title-box">
+          <div class="doc-title-main" style="color:${warnaUtama};">${esc(judulDokumenTindakan(tindakan, adaDataPreventif))}</div>
+          <div class="doc-title-no">Nomor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/LKPP-ALATMEDIS/${tahunSurat}</div>
+        </div>
+
+        <div class="rep-sec-bar" style="background:${warnaUtama};">A. IDENTITAS ALAT MEDIS</div>
+        <table class="rep-table">
+          <colgroup><col style="width:16%;"><col style="width:34%;"><col style="width:17%;"><col style="width:33%;"></colgroup>
+          <tbody>
+            <tr>
+              <td class="lbl">ID Alat</td><td style="font-weight:700;">${esc(idAlat)}</td>
+              <td class="lbl">Ruangan</td><td style="font-weight:700;">${esc(ruangan)}</td>
+            </tr>
+            <tr>
+              <td class="lbl">Nama Alat</td><td style="font-weight:700;">${esc(namaAlat)}</td>
+              <td class="lbl">Merk / Tipe</td><td style="font-weight:700;">${esc(merkTipe)}</td>
+            </tr>
+            <tr>
+              <td class="lbl">No. Seri (SN)</td><td>${esc(sn)}</td>
+              <td class="lbl">No. Inventaris</td><td>${esc(noInv)}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="rep-sec-bar" style="background:${warnaUtama};">B. RINCIAN PEKERJAAN</div>
+        <table class="rep-table">
+          <colgroup><col style="width:135px;"><col></colgroup>
+          <tbody>
+            <tr><td class="lbl">Waktu Pengerjaan</td><td>${esc(wktPengerjaan)}</td></tr>
+            <tr><td class="lbl">Jenis Tindakan</td><td style="font-weight:700;color:${warnaUtama};">${esc(tindakan)}</td></tr>
+            <tr><td class="lbl">Teknisi Pelaksana</td><td>${esc(teknisi)}</td></tr>
+            <tr><td class="lbl">Uraian / Kendala</td><td>${esc(keterangan).replace(/\n/g, "<br>")}</td></tr>
+            <tr><td class="lbl">Suku Cadang Diganti</td><td>${esc(part)}</td></tr>
+            <tr><td class="lbl">Kondisi Akhir Alat</td><td style="font-weight:700;color:${wrnKond};">${esc(kondisi)}</td></tr>
+            <tr><td class="lbl">Status Operasional</td><td style="font-weight:700;color:${wrnStat};">${esc(statusAkhir)}</td></tr>
+            ${extraKorektifRows}
+          </tbody>
+        </table>
+
+        ${bagianInspeksiHtml}
+        ${dokHtml}
+
+        <p class="rep-closing">
+          Demikian lembar kerja ini dibuat dengan sebenar-benarnya untuk dapat dipergunakan sebagaimana mestinya sebagai bukti dokumentasi tindakan pemeliharaan/perbaikan alat medis.
+        </p>
+
+        <div class="ttd-grid">
+          ${colAtasanHtml}
+          ${colTeknisiHtml}
+        </div>
+
+        <div class="rep-footer">
+          <span>SITRA-MEDIS RSUD Sepaku • ID Alat: ${esc(idAlat)} (${esc(namaAlat)})</span>
+          <span>Dokumen Elektronik</span>
+        </div>
+      `;
+
+      // Generate QR Code untuk lampiran PDF bila ada
+      const qrDokHolder = $("dok-pdf-qr");
+      if (qrDokHolder && linkFile && isDokumenPdf) {
+        renderQRToElement(qrDokHolder, linkFile, 110);
+      }
+    }
+
+    // Event toggle opsi laporan live
+    document.querySelectorAll("#pdf-optbar .opt-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const grup = chip.dataset.opt;
+        const val = chip.dataset.val;
+        document.querySelectorAll(`#pdf-optbar .opt-chip[data-opt="${grup}"]`).forEach((c) => {
+          c.classList.toggle("active", c === chip);
+        });
+        if (grup === "kertas") reportOpt.isF4 = (val === "F4");
+        if (grup === "huruf") reportOpt.isTimes = (val === "times");
+        if (grup === "tgl") reportOpt.isHariIni = (val === "hariini");
+        renderLaporanPdf();
+      });
+    });
+
+    $("btn-close-pdf-top").onclick = tutupLaporanRekam;
+    $("btn-close-pdf-bot").onclick = tutupLaporanRekam;
+    $("btn-pdf-download").onclick = () => {
+      const judulAsli = document.title;
+      const idAlat = ambilField(stateAlat, ["id_alat"], "Alat");
+      const namaAlat = ambilField(stateAlat, ["nama_alat"], "Medis").replace(/[^A-Za-z0-9_-]+/g, "_");
+      document.title = `BUKTI_KERJA_ID${idAlat}_${namaAlat}`;
+      window.print();
+      setTimeout(() => { document.title = judulAsli; }, 1200);
+    };
+
+    // ===== SOP, KALIBRASI, BERKAS MODALS (UTUH 100%) =====
     $("btn-lihat-sop").onclick = () => {
       if (!stateAlat) return;
       const sop1 = ambilField(stateAlat, ["link_sop", "sop_penggunaan"], "");
@@ -1997,7 +3139,7 @@
       muatDataAlat(idBaru);
     });
 
-    // ===== FETCH DATA + STALE-WHILE-REVALIDATE LOCALSTORAGE CACHE =====
+    // ===== FETCH DATA + LOCALSTORAGE CACHE =====
     async function muatDataAlat(idAlat) {
       if (!idAlat) {
         $("view-loading").classList.add("hidden");
@@ -2051,11 +3193,9 @@
       }
     }
 
-    // ===== INIT ON PAGE LOAD =====
     window.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(window.location.search);
-      const idAwal = (params.get("id") || "").trim();
-      muatDataAlat(idAwal);
+      muatDataAlat((params.get("id") || "").trim());
     });
 
     window.addEventListener("popstate", () => {
